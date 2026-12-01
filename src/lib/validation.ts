@@ -7,7 +7,7 @@ import {
 const identifier = z.string().min(1).max(80).regex(/^[\p{L}\p{N}_.:/-]+$/u);
 const nonblank = (max: number) => z.string().max(max).refine((value) => value.trim().length > 0);
 
-const inputSchema: z.ZodType<ReviewInput> = z.strictObject({
+export const inputSchema: z.ZodType<ReviewInput> = z.strictObject({
   shifts: z.array(z.strictObject({
     id: identifier,
     label: nonblank(100),
@@ -47,9 +47,10 @@ const inputSchema: z.ZodType<ReviewInput> = z.strictObject({
   }
 });
 
+const reviewMode = z.enum(["direct", "graph"]).optional();
 export const reviewRequestSchema = z.union([
-  z.strictObject({ scenarioId: identifier }),
-  z.strictObject({ input: inputSchema }),
+  z.strictObject({ scenarioId: identifier, mode: reviewMode }),
+  z.strictObject({ input: inputSchema, mode: reviewMode }),
 ]);
 
 export const modelEventSchema: z.ZodType<Event> = z.strictObject({

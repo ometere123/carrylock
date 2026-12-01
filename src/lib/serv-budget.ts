@@ -3,6 +3,7 @@ import { mkdir, open, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { isIP } from "node:net";
 import { dirname, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+import type { GraphReview } from "./graph-client";
 import type { ServResult } from "./serv";
 
 const DEFAULT_TOTAL_CALLS = 20;
@@ -16,7 +17,7 @@ const PENDING_MS = 75_000;
 const LOCK_TIMEOUT_MS = 3_000;
 
 
-type Pending = { id: string; expires: number; reservedMicros: number };
+type Pending = { id: string; expires: number; reservedMicros: number; callUnits?: number };
 type CallRecord = {
   sequence: number;
   reservationId: string;
@@ -31,6 +32,8 @@ type CallRecord = {
   latencyMs?: number | null;
   estimatedListUsd?: number | null;
   reportedUsd?: number | null;
+  callUnits?: number;
+  accounting?: "settled" | "unconfirmed";
 };
 type CacheEntry = { expires: number } & ({ sealed: string } | { result: ServResult });
 type Ledger = {
@@ -43,8 +46,8 @@ type Ledger = {
   records: CallRecord[];
 };
 
-type BudgetOutcome =
-  | { kind: "cached"; result: ServResult }
+type BudgetOutcome<T> =
+  | { kind: "cached"; result: T }
   | { kind: "blocked"; reason: string; unavailable?: true }
   | { kind: "allowed"; reservation: Pending };
 
@@ -233,7 +236,7 @@ function cacheCipherKey(apiKey: string): Buffer {
   return createHash("sha256").update("carrylock-cache-v1\u0000").update(apiKey).digest();
 }
 
-function sealCache(result: ServResult, hash: string, apiKey: string): string {
+function sealCache(result: ServResult | GraphReview, hash: string, apiKey: string): string {
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", cacheCipherKey(apiKey), iv);
   cipher.setAAD(Buffer.from(hash));
@@ -241,7 +244,7 @@ function sealCache(result: ServResult, hash: string, apiKey: string): string {
   return Buffer.concat([iv, cipher.getAuthTag(), ciphertext]).toString("base64");
 }
 
-function openCache(sealed: string, hash: string, apiKey: string): ServResult {
+function openCache(sealed: string, hash: string, apiKey: string): unknown {
   const payload = Buffer.from(sealed, "base64");
   const decipher = createDecipheriv("aes-256-gcm", cacheCipherKey(apiKey), payload.subarray(0, 12));
   decipher.setAAD(Buffer.from(hash));
@@ -262,24 +265,29 @@ function cleanUp(ledger: Ledger, now: number) {
   // Unsettled calls keep both the spend reservation and the duplicate fence.
 }
 
-export async function reserveServCall(
+async function reserveCall<T>(
   hash: string,
   client: string,
   finalDemo: boolean,
   reservedMicros: number,
   model: string,
   apiKey: string,
-): Promise<BudgetOutcome> {
+  callUnits: number,
+  readCache: (value: unknown) => T,
+): Promise<BudgetOutcome<T>> {
   try {
+    if (!Number.isSafeInteger(callUnits) || callUnits < 1 || !nonnegativeInteger(reservedMicros) || reservedMicros === 0) {
+      throw new Error("Invalid SERV reservation.");
+    }
     return await withLedger((ledger) => {
       const now = Date.now();
       cleanUp(ledger, now);
       const cached = ledger.cache[hash];
       if (cached) {
-        if ("sealed" in cached) return { kind: "cached", result: openCache(cached.sealed, hash, apiKey) };
+        if ("sealed" in cached) return { kind: "cached", result: readCache(openCache(cached.sealed, hash, apiKey)) };
         // Existing pre-encryption synthetic evidence can be reused without a new billable call.
         ledger.cache[hash] = { expires: cached.expires, sealed: sealCache(cached.result, hash, apiKey) };
-        return { kind: "cached", result: cached.result };
+        return { kind: "cached", result: readCache(cached.result) };
       }
       if (ledger.pending[hash]) return {
         kind: "blocked", unavailable: ledger.pending[hash].expires <= now ? true : undefined,
@@ -292,7 +300,7 @@ export async function reserveServCall(
         ? configuredNumber(process.env.SERV_SHARED_MAX_CALLS, 0)
         : configuredNumber(process.env.SERV_DEV_MAX_CALLS, DEFAULT_TOTAL_CALLS));
       const callLimit = finalDemo ? totalCalls : Math.max(0, totalCalls - RESERVED_CALLS);
-      if (ledger.calls >= callLimit) {
+      if (ledger.calls + callUnits > callLimit) {
         return { kind: "blocked", reason: finalDemo
           ? "The total SERV request budget has been reached."
           : "The regular SERV request budget is spent. Remaining requests are reserved for the final demo." };
@@ -307,24 +315,81 @@ export async function reserveServCall(
         return { kind: "blocked", reason: "The SERV spending budget does not have capacity for this request." };
       }
 
-      const reservation = { id: randomUUID(), reservedMicros, expires: now + PENDING_MS };
+      const reservation = {
+        id: randomUUID(), reservedMicros, expires: now + PENDING_MS,
+        ...(callUnits === 1 ? {} : { callUnits }),
+      };
       ledger.pending[hash] = reservation;
-      ledger.calls += 1;
+      ledger.calls += callUnits;
       ledger.spendMicros += reservedMicros;
       ledger.clients[client] = [...clientCalls, now];
       ledger.records.push({
-        sequence: ledger.calls,
+        sequence: Math.max((ledger.records.at(-1)?.sequence ?? 0) + 1, ledger.calls),
         reservationId: reservation.id,
         at: new Date(now).toISOString(),
         requestedModel: model,
         estimatedConservativeUsd: reservedMicros / 1_000_000,
         status: "reserved",
+        ...(callUnits === 1 ? {} : { callUnits }),
       });
       return { kind: "allowed", reservation };
     });
   } catch {
     return { kind: "blocked", unavailable: true, reason: "The shared SERV budget could not be confirmed. No provider request was sent." };
   }
+}
+
+export function reserveServCall(
+  hash: string, client: string, finalDemo: boolean, reservedMicros: number, model: string, apiKey: string,
+) {
+  return reserveCall(hash, client, finalDemo, reservedMicros, model, apiKey, 1, value => {
+    if (!value || typeof value !== "object" || !("audit" in value)) throw new Error("Invalid cached SERV extraction.");
+    return value as ServResult;
+  });
+}
+
+export function reserveGraphCall(
+  hash: string, client: string, finalDemo: boolean, reservedMicros: number, apiKey: string,
+) {
+  return reserveCall(hash, client, finalDemo, reservedMicros, "CarryLock Graph Sharding", apiKey, 2, value => {
+    const result = value as GraphReview;
+    if (result?.source?.mode !== "graph" || !result.source.graph.executions.length) {
+      throw new Error("Invalid cached graph execution.");
+    }
+    return result;
+  });
+}
+
+export async function settleGraphCall(
+  hash: string, reservation: Pending, result: GraphReview, apiKey: string,
+  billing: { costMicros: number | null; callUnits: number | null },
+) {
+  if (result.source.mode === "graph_test_double" ||
+      (billing.costMicros !== null && !nonnegativeInteger(billing.costMicros)) ||
+      (billing.callUnits !== null && !nonnegativeInteger(billing.callUnits))) {
+    throw new Error("Invalid graph settlement.");
+  }
+  await withLedger((ledger) => {
+    const pending = ledger.pending[hash];
+    if (pending?.id !== reservation.id) throw new Error("Graph reservation is missing or changed.");
+    const record = ledger.records.find(entry => entry.reservationId === reservation.id);
+    if (!record) throw new Error("Graph reservation record is missing.");
+    const settled = billing.costMicros !== null && billing.callUnits !== null;
+    const chargedMicros = billing.costMicros ?? pending.reservedMicros;
+    const chargedCalls = billing.callUnits ?? pending.callUnits ?? 1;
+    ledger.spendMicros += chargedMicros - pending.reservedMicros;
+    ledger.calls += chargedCalls - (pending.callUnits ?? 1);
+    record.status = result.source.graph.status;
+    record.callUnits = chargedCalls;
+    record.reportedUsd = billing.costMicros === null ? null : billing.costMicros / 1_000_000;
+    record.accounting = settled ? "settled" : "unconfirmed";
+    if (settled) delete ledger.pending[hash];
+    else ledger.pending[hash] = { ...pending, reservedMicros: chargedMicros, callUnits: chargedCalls };
+
+    if (settled && result.source.mode === "graph") {
+      ledger.cache[hash] = { expires: Date.now() + HOUR_MS, sealed: sealCache(result, hash, apiKey) };
+    }
+  });
 }
 
 export async function settleServCall(hash: string, reservation: Pending, result: ServResult, apiKey: string) {

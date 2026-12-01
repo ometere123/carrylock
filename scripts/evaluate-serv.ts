@@ -61,7 +61,7 @@ export function score(fixture: Fixture, events: Candidate[], issues: string[], c
   };
 }
 
-function summarize(rows: ReturnType<typeof score>[]) {
+export function summarize(rows: ReturnType<typeof score>[]) {
   const count = (key: "complete" | "exactStateMatch" | "exactFindingMatch" | "verdictAgreement" | "unsafeFalseClear" | "falseHold" | "exactEquipmentPermitMatch") =>
     rows.filter(row => row[key]).length;
   const sum = (key: "matchedGroundedEvents" | "groundedEvents" | "expectedEvents") =>

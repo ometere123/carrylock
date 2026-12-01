@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { reconcile } from "../../../lib/engine";
 import { getFixture } from "../../../lib/fixtures";
+import { canRunLiveGraph, reviewGraphForWeb } from "../../../lib/graph-review";
 import { createReceipt, type ReviewResponse } from "../../../lib/receipt";
 import { canRunLiveReview, extractForWeb, SERV_MODEL } from "../../../lib/serv";
 import { canEnforceLiveBudget } from "../../../lib/serv-budget";
@@ -57,7 +58,9 @@ async function readJson(request: Request): Promise<unknown> {
 }
 
 export function GET() {
-  return NextResponse.json({ liveEnabled: canRunLiveReview(), budgetReady: canEnforceLiveBudget(), model: SERV_MODEL }, responseOptions);
+  return NextResponse.json({
+    liveEnabled: canRunLiveReview(), budgetReady: canEnforceLiveBudget(), model: SERV_MODEL, graphReady: canRunLiveGraph(),
+  }, responseOptions);
 }
 
 export async function POST(request: Request) {
@@ -76,23 +79,29 @@ export async function POST(request: Request) {
     }, { ...responseOptions, status: 400 });
   }
 
+  let input;
   if ("scenarioId" in parsed.data) {
     const fixture = getFixture(parsed.data.scenarioId);
     if (!fixture?.demoLabel) {
       return NextResponse.json({ error: "That demonstration scenario was not found." }, { ...responseOptions, status: 404 });
     }
-
-    const { input, events } = fixture;
-    const review = reconcile(input, events);
-    const receipt = createReceipt(input, review, {
-      mode: "synthetic_fixture",
-      fixtureId: fixture.id,
-      fixtureVersion: fixture.version,
-    }, events);
+    input = fixture.input;
+    if (parsed.data.mode === undefined) {
+      const review = reconcile(input, fixture.events);
+      const receipt = createReceipt(input, review, {
+        mode: "synthetic_fixture", fixtureId: fixture.id, fixtureVersion: fixture.version,
+      }, fixture.events);
+      return NextResponse.json<ReviewResponse>({ input, review, receipt }, responseOptions);
+    }
+  } else {
+    input = parsed.data.input;
+  }
+  if (parsed.data.mode === "graph") {
+    const { review, events, source } = await reviewGraphForWeb(input, request);
+    const receipt = createReceipt(input, review, source, events);
     return NextResponse.json<ReviewResponse>({ input, review, receipt }, responseOptions);
   }
 
-  const { input } = parsed.data;
   const extraction = await extractForWeb(input, request);
   const review = reconcile(input, extraction.events, { issues: extraction.issues });
   const serv = extraction.audit.status === "completed" &&

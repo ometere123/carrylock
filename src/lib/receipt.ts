@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { canonicalJson } from "./canonical-json";
+import type { GraphSource } from "./graph-client";
 import type { Event, Review, ReviewInput } from "./types";
 
 export type ServStatus =
@@ -37,26 +39,22 @@ export interface ServAudit {
   schemaVersion: string;
 }
 
-type ExtractionSource =
+export type ExtractionSource =
   | { mode: "synthetic_fixture"; fixtureId: string; fixtureVersion: string }
-  | { mode: "serv"; serv: ServAudit };
+  | { mode: "serv"; serv: ServAudit }
+  | GraphSource;
 
 export function hashInput(value: unknown): string {
   return createHash("sha256").update(canonicalJson(value), "utf8").digest("hex");
 }
 
-function canonicalJson(value: unknown): string {
-  if (Array.isArray(value)) {
-    return "[" + value.map(canonicalJson).join(",") + "]";
-  }
-  if (value !== null && typeof value === "object") {
-    const entries = Object.entries(value).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-    return "{" + entries.map(([key, item]) => JSON.stringify(key) + ":" + canonicalJson(item)).join(",") + "}";
-  }
-  return JSON.stringify(value) ?? "null";
-}
-
 export function createReceipt(input: ReviewInput, review: Review, extraction: ExtractionSource, candidates: Event[]) {
+  if (extraction.mode === "graph" && !extraction.graph.executions.some(run => run.executionId.trim())) {
+    throw new Error("Graph provenance requires an execution ID.");
+  }
+  if (extraction.mode === "graph_test_double" && (process.env.NODE_ENV === "production" || process.env.VERCEL === "1")) {
+    throw new Error("Graph test doubles are restricted to offline development and tests.");
+  }
   return {
     schemaVersion: "carrylock.review-receipt.v1",
     timestamp: new Date().toISOString(),
@@ -76,7 +74,7 @@ export function createReceipt(input: ReviewInput, review: Review, extraction: Ex
     action: input.action,
     extraction,
     extractedEvents: review.events,
-    extractedCandidateCount: candidates.length,
+    extractedCandidateCount: "graph" in extraction ? extraction.graph.evidence?.candidateCount ?? candidates.length : candidates.length,
     obligations: review.obligations,
     timeline: review.timeline,
     findings: review.findings,

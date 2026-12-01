@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { AlertCircle, ArrowDownToLine, ArrowRight, ChevronDown, CircleHelp, ClipboardList, FileSearch, GitCompareArrows, Layers3, Plus, ShieldAlert, ShieldCheck, X } from "lucide-react";
 import { EVENT_TYPES, EVIDENCE_TYPES, REGISTER_ROLES, type ReviewInput, type Finding, type State, type VerifiedEvent } from "@/lib/types";
 import type { ReviewResponse } from "@/lib/receipt";
+import type { GraphSource } from "@/lib/graph-client";
 
 const scenarios = [
   { id: "relief-reinstatement", code: "A", title: "Missing reinstatement", text: "A removed relief valve slips out of the next handover.", category: "RELIEF BARRIER" },
@@ -49,6 +50,40 @@ function FindingCard({ finding, input }: {finding: Finding; input: ReviewInput})
   </div></article>;
 }
 
+function graphSourceLabel({ mode, graph }: GraphSource) {
+  if (mode === "graph_test_double") return "Graph test double · Offline";
+  if (mode === "graph_unavailable") return "Graph Sharding unavailable";
+  return graph.cacheHit ? "Cached Graph Sharding execution" : "OpenServ Graph Sharding execution";
+}
+
+function GraphInspector({ source }: { source: GraphSource }) {
+  const { graph } = source;
+  return <section className="panel graph-inspector" aria-labelledby="graph-inspector-title">
+    <div className="panel-title">
+      <h3 id="graph-inspector-title">Graph execution</h3>
+      <p>{graphSourceLabel(source)} · {graph.status}{graph.accounting && " · accounting " + graph.accounting}</p>
+      <p>Engine advisory {label(graph.guard.engineVerdict)} · Final advisory {label(graph.guard.finalVerdict)}.
+        {graph.guard.triage && " Triage requested " + label(graph.guard.triage) + "."}</p>
+    </div>
+    {graph.executions.map((run, index) => <div className="graph-execution" key={run.executionId + ":" + index}>
+      <h4>{run.name ?? (run.stage === "evidence" ? "Evidence extraction" : "Advisory reconciliation")}</h4>
+      <p>Execution ID <code>{run.executionId}</code>{run.version && " · Version " + run.version}</p>
+      <ul className="graph-nodes">{run.nodes.map((node, index) =>
+        <li key={node.id + ":" + index}>
+          <Badge tone={node.status === "failed" ? "hold" : ""}>{node.type ?? "unknown"}</Badge>
+          <div><strong>{node.id}</strong><span>{node.status}{node.model && " · " + node.model}
+            {node.latencyMs !== null && " · " + node.latencyMs.toLocaleString("en-US") + " ms"}
+            {node.costUsd !== null && " · $" + node.costUsd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 9 })}
+            {node.cacheHit === true && " · provider cache hit"}</span></div>
+        </li>)}</ul>
+    </div>)}
+    {graph.issues.length > 0 && <details className="missing-list">
+      <summary>Execution issues <ChevronDown size={14}/></summary>
+      <ul>{graph.issues.map((issue, index) => <li key={index}>{issue}</li>)}</ul>
+    </details>}
+  </section>;
+}
+
 function Result({ data, edit }: {data: ReviewResponse; edit: () => void}) {
   const { input, review, receipt } = data;
   const [focused, setFocused] = useState(review.timeline.find(s=>s.obligations.some(o=>o.omitted))?.shiftId ?? review.timeline.at(-1)?.shiftId);
@@ -57,7 +92,8 @@ function Result({ data, edit }: {data: ReviewResponse; edit: () => void}) {
   const focusEvents = review.events.filter(e=>e.shiftId===focused);
   const copy = verdictCopy[review.verdict];
   const fixture = receipt.extraction.mode === "synthetic_fixture";
-  const provider = !fixture && receipt.extraction.mode === "serv" ? receipt.extraction.serv : null;
+  const provider = receipt.extraction.mode === "serv" ? receipt.extraction.serv : null;
+  const graph = "graph" in receipt.extraction ? receipt.extraction : null;
 
   function download() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2) + "\n"], { type: "application/json" }));
@@ -74,7 +110,8 @@ function Result({ data, edit }: {data: ReviewResponse; edit: () => void}) {
       <div className="verdict-body"><div className="eyebrow">PROPOSED ACTION / ADVISORY</div><h2>{copy.title}</h2><p className="proposed">{input.action.description}</p><p>{copy.text}</p>{review.actionReview.blockingObligationIds.length > 0 && <p className="action-blockers">Blocks this action: {review.obligations.filter(o => review.actionReview.blockingObligationIds.includes(o.id)).map(o => o.equipmentId + (o.permitId ? " / " + o.permitId : "")).join(", ")}</p>}</div>
       <div className="verdict-tools"><Badge tone={copy.theme}>{label(review.verdict)}</Badge><button className="button secondary small" onClick={download}><ArrowDownToLine size={15}/> JSON receipt</button></div>
     </div>
-    <div className="source-bar"><span><i/> {fixture ? "Synthetic annotations · No SERV request" : (provider?.cacheHit ? "Cached SERV extraction · " : provider?.attempted ? "SERV extraction · " : "No new SERV request · ") + label(provider?.status ?? "unavailable").toLowerCase()}</span><button className="inline-button" onClick={edit}>Edit inputs <ArrowRight size={14}/></button></div>
+    <div className="source-bar"><span><i/> {graph ? graphSourceLabel(graph) : fixture ? "Synthetic annotations · No SERV request" : (provider?.cacheHit ? "Cached SERV extraction · " : provider?.attempted ? "SERV extraction · " : "No new SERV request · ") + label(provider?.status ?? "unavailable").toLowerCase()}</span><button className="inline-button" onClick={edit}>Edit inputs <ArrowRight size={14}/></button></div>
+    {graph && <GraphInspector source={graph}/>}
     <div className="result-grid">
       <section className="panel timeline-panel">
         <div className="panel-title"><div className="eyebrow">01 / SHIFT TRACE</div><h3>Shift timeline</h3><p>Select a shift to inspect its evidence and any information lost.</p></div>
@@ -110,7 +147,10 @@ function SplitInput({ initial, onChange, ...props }: {initial: string[]; onChang
   return <input defaultValue={initial.join(", ")} onChange={e=>onChange(list(e.target.value))} {...props}/>;
 }
 
-function Editor({ initial, live, busy, submit }: {initial: ReviewInput; live: boolean | null; busy: boolean; submit: (input: ReviewInput)=>void}) {
+function Editor({ initial, live, graphReady, busy, submit }: {
+  initial: ReviewInput; live: boolean | null; graphReady: boolean; busy: boolean;
+  submit: (input: ReviewInput, mode?: "graph") => void;
+}) {
   const [input, setInput] = useState(initial);
   const [seq, setSeq] = useState(initial.shifts.length + 1);
   const [regSeq, setRegSeq] = useState(initial.register.length + 1);
@@ -122,7 +162,11 @@ function Editor({ initial, live, busy, submit }: {initial: ReviewInput; live: bo
   const reg = (i:number, data: Partial<ReviewInput["register"][number]>) => setInput(x=>({...x,register:x.register.map((s,j)=>j===i?{...s,...data}:s)}));
   const action = (data: Partial<ReviewInput["action"]>) => setInput(x=>({...x,action:{...x.action,...data}}));
 
-  const formSubmit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); submit(input); };
+  function formSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const button = (e.nativeEvent as SubmitEvent).submitter;
+    submit(input, button?.getAttribute("value") === "graph" ? "graph" : undefined);
+  }
   return <form className="editor" onSubmit={formSubmit}>
     <div className="editor-alert"><CircleHelp size={19}/><p>Use synthetic or de-identified data. {live === false ? "Live inference is unavailable on this deployment. Running a review will report that evidence gap." : "A live review sends the supplied notes and equipment catalog to OpenServ."}</p></div>
     <fieldset className="panel field-panel"><legend>01 / Shift notes</legend><p className="field-intro">Oldest first. Add any intervening shifts where an obligation could have been omitted.</p>
@@ -158,7 +202,11 @@ function Editor({ initial, live, busy, submit }: {initial: ReviewInput; live: bo
       <label>Next-shift action<input required maxLength={500} value={input.action.description} onChange={e=>action({description:e.target.value})} placeholder="Proposed restart of the equipment…"/></label>
       <div className="form-cols"><label>Equipment dependencies<SplitInput initial={input.action.equipmentIds} onChange={v=>action({equipmentIds:v})} placeholder="PSV-204"/></label><label>Permit dependencies<SplitInput initial={input.action.permitIds} onChange={v=>action({permitIds:v})} placeholder="PTW-204"/></label></div>
     </fieldset>
-    <button type="submit" className="button primary" disabled={busy}><FileSearch size={17}/> {busy?"Reviewing…":"Run evidence review"}</button>
+    <div className="review-actions">
+      <button type="submit" className="button primary" disabled={busy}><FileSearch size={17}/> {busy?"Reviewing…":"Run evidence review"}</button>
+      {graphReady && <button type="submit" value="graph" className="button secondary" disabled={busy}><GitCompareArrows size={17}/> Live graph run</button>}
+    </div>
+    {graphReady && <p className="field-intro">A live graph run sends the review data to OpenServ. Use synthetic or de-identified inputs.</p>}
   </form>;
 }
 
@@ -169,20 +217,26 @@ export function Workspace({ walkthrough, recordedEvidence }: { walkthrough?: Rea
   const [draft, setDraft] = useState<ReviewInput>(()=>blank());
   const [editorVersion, bumpEditor] = useState(0);
   const [live, setLive] = useState<boolean|null>(null);
+  const [graphReady, setGraphReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     let stale = false;
-    fetch("/api/review").then(r=>r.ok?r.json():null).then(r=>{if (!stale && r) setLive(r.liveEnabled === true && r.budgetReady === true);}).catch(()=>{});
+    fetch("/api/review").then(r=>r.ok?r.json():null).then(r=>{
+      if (!stale && r) {
+        setLive(r.liveEnabled === true && r.budgetReady === true);
+        setGraphReady(r.graphReady === true);
+      }
+    }).catch(()=>{});
     return ()=>{stale=true;};
   }, []);
 
-  async function run(body: {scenarioId: string} | {input: ReviewInput}) {
+  async function run(body: ({scenarioId: string} | {input: ReviewInput}) & {mode?: "graph"}) {
     setError(null);
     setBusy(true);
     setData(null);
-    setActive("scenarioId" in body ? body.scenarioId : null);
+    setActive("scenarioId" in body && body.mode !== "graph" ? body.scenarioId : null);
     try {
       const res = await fetch("/api/review", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
       const next = await res.json();
@@ -209,10 +263,18 @@ export function Workspace({ walkthrough, recordedEvidence }: { walkthrough?: Rea
       <button type="button" aria-pressed={view==="custom"} disabled={busy} onClick={()=>switchTo("custom")}><FileSearch size={17}/> Custom review</button>
     </div>
     {view==="demo" ? <section className="scenario-section" aria-label="Synthetic scenarios"><div className="scenario-header"><h2>Choose a scenario</h2><span>PRE-ANNOTATED / SYNTHETIC</span></div>
-      <div className="scenario-grid">{scenarios.map(s=><button className={"scenario " + (active===s.id?"selected":"")} aria-pressed={active===s.id} disabled={busy} key={s.id} type="button" onClick={()=>run({scenarioId:s.id})}>
-        <div className="scenario-meta"><span className="scenario-code">{s.code}</span><span>{s.category}</span><ArrowRight size={16}/></div><strong>{s.title}</strong><span className="scenario-text">{s.text}</span>
-      </button>)}</div>
-    </section> : <Editor key={editorVersion} initial={draft} live={live} busy={busy} submit={input=>{setDraft(input);void run({input});}}/>}
+      <div className="scenario-grid">{scenarios.map(s=>{
+        const preset = <button className={"scenario " + (active===s.id?"selected":"")} aria-pressed={active===s.id} disabled={busy} key={s.id} type="button" onClick={()=>run({scenarioId:s.id})}>
+          <div className="scenario-meta"><span className="scenario-code">{s.code}</span><span>{s.category}</span><ArrowRight size={16}/></div><strong>{s.title}</strong><span className="scenario-text">{s.text}</span>
+        </button>;
+        return graphReady ? <div className="scenario-actions" key={s.id}>
+          {preset}
+          <button type="button" className="button secondary small" aria-label={"Live graph run for " + s.title}
+            disabled={busy} onClick={()=>run({scenarioId:s.id, mode:"graph"})}>Live graph run</button>
+        </div> : preset;
+      })}</div>
+    </section> : <Editor key={editorVersion} initial={draft} live={live} graphReady={graphReady} busy={busy}
+      submit={(input, mode)=>{setDraft(input);void run({input, mode});}}/>}
     {busy && <p className="workspace-message" role="status">Reconciling the supplied evidence…</p>}
     {error && <p className="workspace-message error" role="alert">{error}</p>}
     {data && <div id="review-results" tabIndex={-1}><Result key={data.receipt.timestamp} data={data} edit={edit}/></div>}

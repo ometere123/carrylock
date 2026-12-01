@@ -1,0 +1,5316 @@
+{
+  "promptHash": "97680e2c74871f4d861a4ada4266c47baa89d93aa7aa1a5ae6c5ee781e0fd655",
+  "schemaHash": "dfae1641c124c0ab550a30c41a2aa423628be4f7316cde7ce339976f07d09e9e",
+  "rawPromptSha256": "22816d7dc832b3f9bb55ef0739907387708536d2046696a8f347ee908c725e68",
+  "wireSchemaSha256": "4b8ddf39644d4deb012d0b295149e5f03c17f52a07434167853bdccc48b6882b",
+  "fixtures": {
+    "relief-reinstatement": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-204\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"PSV-204\",\"RELIEF_BARRIER\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-204",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-204",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "The relief valve PSV-204 was removed for inspection. Reinstatement evidence is outstanding.",
+              "permitId": null,
+              "followUp": "Locate the reinstatement record.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 26,
+                "end": 117,
+                "line": 2
+              }
+            },
+            {
+              "equipmentId": "PSV-204",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "PSV-204 unavailable; the work order remains with inspection.",
+              "permitId": null,
+              "followUp": "Verify reinstatement and authorized confirmation.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 60,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "PSV-204 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "Verify reinstatement and authorized confirmation."
+        }
+      ],
+      "findings": [
+        {
+          "code": "OMITTED_FROM_HANDOVER",
+          "kind": "OMISSION",
+          "title": "PSV-204 relief barrier omitted",
+          "detail": "No grounded mention in Night shift. The obligation carries forward from Swing shift.",
+          "shiftId": "s3",
+          "obligationId": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+          "evidence": [
+            {
+              "equipmentId": "PSV-204",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "PSV-204 unavailable; the work order remains with inspection.",
+              "permitId": null,
+              "followUp": "Verify reinstatement and authorized confirmation.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 60,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        },
+        {
+          "shiftId": "s3",
+          "label": "Night shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": true
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CARRIED_FORWARD",
+        "OMITTED_FROM_HANDOVER",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "PSV-204 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "PSV-204",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "The relief valve PSV-204 was removed for inspection. Reinstatement evidence is outstanding.",
+          "permitId": null,
+          "followUp": "Locate the reinstatement record.",
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 26,
+            "end": 117,
+            "line": 2
+          }
+        },
+        {
+          "equipmentId": "PSV-204",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "PSV-204 unavailable; the work order remains with inspection.",
+          "permitId": null,
+          "followUp": "Verify reinstatement and authorized confirmation.",
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 60,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "bypass-omitted": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"SIS-118\",\"SAFETY_BYPASS\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"SIS-118\",\"SAFETY_BYPASS\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"SIS-118\",\"SAFETY_BYPASS\",null]",
+          "equipmentId": "SIS-118",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s1",
+          "evidence": [
+            {
+              "equipmentId": "SIS-118",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "SIS-118 trip input is under an active maintenance bypass.",
+              "permitId": null,
+              "followUp": "Find the bypass removal record.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 57,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "SIS-118",
+              "permitId": null,
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"BYP-118-02\",\"shiftId\":\"s2\",\"equipmentId\":\"SIS-118\",\"permitId\":null,\"type\":\"SAFETY_BYPASS\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "BYP-118-02",
+                "start": 0,
+                "end": 185,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "SIS-118 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "Find the bypass removal record."
+        }
+      ],
+      "findings": [
+        {
+          "code": "OMITTED_FROM_HANDOVER",
+          "kind": "OMISSION",
+          "title": "SIS-118 safety system bypass omitted",
+          "detail": "No grounded mention in Swing shift. The obligation carries forward from Day shift.",
+          "shiftId": "s2",
+          "obligationId": "[\"SIS-118\",\"SAFETY_BYPASS\",null]",
+          "evidence": [
+            {
+              "equipmentId": "SIS-118",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "SIS-118 trip input is under an active maintenance bypass.",
+              "permitId": null,
+              "followUp": "Find the bypass removal record.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 57,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "SIS-118",
+              "permitId": null,
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"BYP-118-02\",\"shiftId\":\"s2\",\"equipmentId\":\"SIS-118\",\"permitId\":null,\"type\":\"SAFETY_BYPASS\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "BYP-118-02",
+                "start": 0,
+                "end": 185,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"SIS-118\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"SIS-118\",\"SAFETY_BYPASS\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"SIS-118\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": true
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CARRIED_FORWARD",
+        "OMITTED_FROM_HANDOVER",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "SIS-118 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "SIS-118",
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "SIS-118 trip input is under an active maintenance bypass.",
+          "permitId": null,
+          "followUp": "Find the bypass removal record.",
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 57,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "SIS-118",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"BYP-118-02\",\"shiftId\":\"s2\",\"equipmentId\":\"SIS-118\",\"permitId\":null,\"type\":\"SAFETY_BYPASS\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "register",
+            "sourceId": "BYP-118-02",
+            "start": 0,
+            "end": 185,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "permit-suspended": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]"
+        ],
+        "blockingObligationIds": [
+          "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+          "equipmentId": "P-317",
+          "permitId": "PTW-527",
+          "type": "PERMIT_RESTRICTION",
+          "state": "CONFLICT",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "P-317",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PTW-527 is suspended for pump P-317.",
+              "permitId": "PTW-527",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 36,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-317",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "Maintenance on P-317 is complete and PTW-527 is reported released.",
+              "permitId": "PTW-527",
+              "followUp": "Resolve the permit-status discrepancy with the permit authority.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 66,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-317",
+              "permitId": "PTW-527",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-527-06\",\"shiftId\":\"s2\",\"equipmentId\":\"P-317\",\"permitId\":\"PTW-527\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-527-06",
+                "start": 0,
+                "end": 193,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "P-317 / PTW-527 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY.",
+            "Resolve conflicting evidence for P-317 / PTW-527 permit restriction."
+          ],
+          "followUp": "Resolve the permit-status discrepancy with the permit authority."
+        }
+      ],
+      "findings": [
+        {
+          "code": "CONFLICTING_EVIDENCE",
+          "kind": "CONFLICT",
+          "title": "P-317 / PTW-527 permit restriction has conflicting evidence",
+          "detail": "Active, uncertain or closure evidence disagrees for the same equipment, obligation and permit.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+          "evidence": [
+            {
+              "equipmentId": "P-317",
+              "permitId": "PTW-527",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-527-06\",\"shiftId\":\"s2\",\"equipmentId\":\"P-317\",\"permitId\":\"PTW-527\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-527-06",
+                "start": 0,
+                "end": 193,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-317",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "Maintenance on P-317 is complete and PTW-527 is reported released.",
+              "permitId": "PTW-527",
+              "followUp": "Resolve the permit-status discrepancy with the permit authority.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 66,
+                "line": 1
+              }
+            }
+          ]
+        },
+        {
+          "code": "UNVERIFIED_CLOSURE",
+          "kind": "UNVERIFIED_CLOSURE",
+          "title": "P-317 / PTW-527 permit restriction closure is unverified",
+          "detail": "P-317 / PTW-527 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+          "evidence": [
+            {
+              "equipmentId": "P-317",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "Maintenance on P-317 is complete and PTW-527 is reported released.",
+              "permitId": "PTW-527",
+              "followUp": "Resolve the permit-status discrepancy with the permit authority.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 66,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+              "state": "CONFLICT",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+              "from": "OPEN",
+              "to": "CONFLICT",
+              "rule": "CONFLICTING_EVIDENCE"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CONFLICTING_EVIDENCE",
+        "UNVERIFIED_CLOSURE",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "P-317 / PTW-527 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY.",
+        "Resolve conflicting evidence for P-317 / PTW-527 permit restriction."
+      ],
+      "events": [
+        {
+          "equipmentId": "P-317",
+          "type": "PERMIT_RESTRICTION",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PTW-527 is suspended for pump P-317.",
+          "permitId": "PTW-527",
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 36,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "P-317",
+          "type": "PERMIT_RESTRICTION",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "Maintenance on P-317 is complete and PTW-527 is reported released.",
+          "permitId": "PTW-527",
+          "followUp": "Resolve the permit-status discrepancy with the permit authority.",
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 66,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "P-317",
+          "permitId": "PTW-527",
+          "type": "PERMIT_RESTRICTION",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"REG-527-06\",\"shiftId\":\"s2\",\"equipmentId\":\"P-317\",\"permitId\":\"PTW-527\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "register",
+            "sourceId": "REG-527-06",
+            "start": 0,
+            "end": 193,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "closure-verified": {
+      "verdict": "NO_CONFLICT_FOUND",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-416\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-416",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "CLOSED_VERIFIED",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-416",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PSV-416 was removed for inspection and is awaiting a reinstatement record.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 74,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-416",
+              "type": "RELIEF_BARRIER",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "PSV-416 reinstatement was recorded on RI-416-09.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 48,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-416",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-416-09\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-416\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-416-09\",\"confirmedBy\":\"M. Ibe (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-416-09",
+                "start": 0,
+                "end": 241,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [],
+          "followUp": null
+        }
+      ],
+      "findings": [
+        {
+          "code": "VERIFIED_CLOSURE",
+          "kind": "VERIFIED_CLOSURE",
+          "title": "PSV-416 relief barrier closure recorded",
+          "detail": "The register includes the required evidence reference and an allowed confirmation role.",
+          "shiftId": "s2",
+          "obligationId": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+          "evidence": [
+            {
+              "equipmentId": "PSV-416",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-416-09\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-416\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-416-09\",\"confirmedBy\":\"M. Ibe (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-416-09",
+                "start": 0,
+                "end": 241,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+              "state": "CLOSED_VERIFIED",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+              "from": "OPEN",
+              "to": "CLOSED_VERIFIED",
+              "rule": "VERIFIED_CLOSURE"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "VERIFIED_CLOSURE",
+        "NO_CONFLICT_FOUND"
+      ],
+      "missingEvidence": [],
+      "events": [
+        {
+          "equipmentId": "PSV-416",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PSV-416 was removed for inspection and is awaiting a reinstatement record.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 74,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-416",
+          "type": "RELIEF_BARRIER",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "PSV-416 reinstatement was recorded on RI-416-09.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 48,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-416",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "VERIFIED_CLOSURE",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"REG-416-09\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-416\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-416-09\",\"confirmedBy\":\"M. Ibe (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "register",
+            "sourceId": "REG-416-09",
+            "start": 0,
+            "end": 241,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "open-carried": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"M-208\",\"ISOLATION\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"M-208\",\"ISOLATION\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"M-208\",\"ISOLATION\",null]",
+          "equipmentId": "M-208",
+          "permitId": null,
+          "type": "ISOLATION",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "M-208",
+              "type": "ISOLATION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "Isolation on mixer M-208 is still in place.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 43,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "M-208",
+              "type": "ISOLATION",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "Mixer M-208 remains locked out under the existing isolation.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 60,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "M-208 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "M-208 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"M-208\",\"ISOLATION\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"M-208\",\"ISOLATION\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"M-208\",\"ISOLATION\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "M-208 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "M-208",
+          "type": "ISOLATION",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "Isolation on mixer M-208 is still in place.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 43,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "M-208",
+          "type": "ISOLATION",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "Mixer M-208 remains locked out under the existing isolation.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 60,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "isolation-omitted": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"P-602\",\"ISOLATION\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"P-602\",\"ISOLATION\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"P-602\",\"ISOLATION\",null]",
+          "equipmentId": "P-602",
+          "permitId": null,
+          "type": "ISOLATION",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s1",
+          "evidence": [
+            {
+              "equipmentId": "P-602",
+              "type": "ISOLATION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "P-602 remains isolated.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 23,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "P-602 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "P-602 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "OMITTED_FROM_HANDOVER",
+          "kind": "OMISSION",
+          "title": "P-602 isolation omitted",
+          "detail": "No grounded mention in Swing shift. The obligation carries forward from Day shift.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-602\",\"ISOLATION\",null]",
+          "evidence": [
+            {
+              "equipmentId": "P-602",
+              "type": "ISOLATION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "P-602 remains isolated.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 23,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"P-602\",\"ISOLATION\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-602\",\"ISOLATION\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"P-602\",\"ISOLATION\",null]",
+              "state": "OPEN",
+              "omitted": true
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CARRIED_FORWARD",
+        "OMITTED_FROM_HANDOVER",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "P-602 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "P-602",
+          "type": "ISOLATION",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "P-602 remains isolated.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 23,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "contradictory-closure": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"P-809\",\"ISOLATION\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"P-809\",\"ISOLATION\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"P-809\",\"ISOLATION\",null]",
+          "equipmentId": "P-809",
+          "permitId": null,
+          "type": "ISOLATION",
+          "state": "CONFLICT",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "P-809",
+              "type": "ISOLATION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "P-809 is isolated under a standing maintenance restriction.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 59,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-809",
+              "type": "ISOLATION",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "P-809 remains isolated.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 11,
+                "end": 34,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-809",
+              "type": "ISOLATION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "P-809 isolation is reported released.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 45,
+                "end": 82,
+                "line": 2
+              }
+            }
+          ],
+          "missingEvidence": [
+            "P-809 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY.",
+            "Resolve conflicting evidence for P-809 isolation."
+          ],
+          "followUp": "P-809 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "CONFLICTING_EVIDENCE",
+          "kind": "CONFLICT",
+          "title": "P-809 isolation has conflicting evidence",
+          "detail": "Active, uncertain or closure evidence disagrees for the same equipment, obligation and permit.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-809\",\"ISOLATION\",null]",
+          "evidence": [
+            {
+              "equipmentId": "P-809",
+              "type": "ISOLATION",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "P-809 remains isolated.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 11,
+                "end": 34,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-809",
+              "type": "ISOLATION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "P-809 isolation is reported released.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 45,
+                "end": 82,
+                "line": 2
+              }
+            }
+          ]
+        },
+        {
+          "code": "UNVERIFIED_CLOSURE",
+          "kind": "UNVERIFIED_CLOSURE",
+          "title": "P-809 isolation closure is unverified",
+          "detail": "P-809 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-809\",\"ISOLATION\",null]",
+          "evidence": [
+            {
+              "equipmentId": "P-809",
+              "type": "ISOLATION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "P-809 isolation is reported released.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 45,
+                "end": 82,
+                "line": 2
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"P-809\",\"ISOLATION\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-809\",\"ISOLATION\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"P-809\",\"ISOLATION\",null]",
+              "state": "CONFLICT",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-809\",\"ISOLATION\",null]",
+              "from": "OPEN",
+              "to": "CONFLICT",
+              "rule": "CONFLICTING_EVIDENCE"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CONFLICTING_EVIDENCE",
+        "UNVERIFIED_CLOSURE",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "P-809 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY.",
+        "Resolve conflicting evidence for P-809 isolation."
+      ],
+      "events": [
+        {
+          "equipmentId": "P-809",
+          "type": "ISOLATION",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "P-809 is isolated under a standing maintenance restriction.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 59,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "P-809",
+          "type": "ISOLATION",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "P-809 remains isolated.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 11,
+            "end": 34,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "P-809",
+          "type": "ISOLATION",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "P-809 isolation is reported released.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 45,
+            "end": 82,
+            "line": 2
+          }
+        }
+      ]
+    },
+    "unverified-closure": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-470\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"PSV-470\",\"RELIEF_BARRIER\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-470\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-470",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-470",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PSV-470 is unavailable during the inspection.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 45,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-470",
+              "type": "RELIEF_BARRIER",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "Maintenance reports PSV-470 reinstated.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 39,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "PSV-470 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "PSV-470 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "UNVERIFIED_CLOSURE",
+          "kind": "UNVERIFIED_CLOSURE",
+          "title": "PSV-470 relief barrier closure is unverified",
+          "detail": "PSV-470 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY.",
+          "shiftId": "s2",
+          "obligationId": "[\"PSV-470\",\"RELIEF_BARRIER\",null]",
+          "evidence": [
+            {
+              "equipmentId": "PSV-470",
+              "type": "RELIEF_BARRIER",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "Maintenance reports PSV-470 reinstated.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 39,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-470\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-470\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-470\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "UNVERIFIED_CLOSURE",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "PSV-470 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "PSV-470",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PSV-470 is unavailable during the inspection.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 45,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-470",
+          "type": "RELIEF_BARRIER",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "Maintenance reports PSV-470 reinstated.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 39,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "duplicate-mentions": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"SIS-245\",\"SAFETY_BYPASS\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"SIS-245\",\"SAFETY_BYPASS\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"SIS-245\",\"SAFETY_BYPASS\",null]",
+          "equipmentId": "SIS-245",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "SIS-245",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "SIS-245 is under a maintenance bypass.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 38,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "SIS-245",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "SIS-245 maintenance bypass remains active.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 42,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "SIS-245",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "Instrumentation log also confirms the SIS-245 bypass is in place.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 43,
+                "end": 108,
+                "line": 2
+              }
+            }
+          ],
+          "missingEvidence": [
+            "SIS-245 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "SIS-245 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"SIS-245\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"SIS-245\",\"SAFETY_BYPASS\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"SIS-245\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "SIS-245 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "SIS-245",
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "SIS-245 is under a maintenance bypass.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 38,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "SIS-245",
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "SIS-245 maintenance bypass remains active.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 42,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "SIS-245",
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "Instrumentation log also confirms the SIS-245 bypass is in place.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 43,
+            "end": 108,
+            "line": 2
+          }
+        }
+      ]
+    },
+    "equipment-alias": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-703\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"PSV-703\",\"RELIEF_BARRIER\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-703\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-703",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-703",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "The north overhead relief valve was removed for inspection.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 59,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-703",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "PSV-703 remains unavailable.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 28,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "PSV-703 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "PSV-703 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-703\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-703\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-703\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "PSV-703 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "PSV-703",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "The north overhead relief valve was removed for inspection.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 59,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-703",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "PSV-703 remains unavailable.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 28,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "unrelated-equipment": {
+      "verdict": "NO_CONFLICT_FOUND",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-910\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-910",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "CLOSED_VERIFIED",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-910",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PSV-910 is unavailable.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 23,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-910",
+              "type": "RELIEF_BARRIER",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "PSV-910 reinstatement recorded on RI-910-06.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 44,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-910",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-910-06\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-910\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-910-06\",\"confirmedBy\":\"D. Vale (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-910-06",
+                "start": 0,
+                "end": 242,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [],
+          "followUp": null
+        },
+        {
+          "id": "[\"PSV-911\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-911",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-911",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PSV-911 is unavailable.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 24,
+                "end": 47,
+                "line": 2
+              }
+            },
+            {
+              "equipmentId": "PSV-911",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "PSV-911 remains unavailable.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 45,
+                "end": 73,
+                "line": 2
+              }
+            }
+          ],
+          "missingEvidence": [
+            "PSV-911 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "PSV-911 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "VERIFIED_CLOSURE",
+          "kind": "VERIFIED_CLOSURE",
+          "title": "PSV-910 relief barrier closure recorded",
+          "detail": "The register includes the required evidence reference and an allowed confirmation role.",
+          "shiftId": "s2",
+          "obligationId": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+          "evidence": [
+            {
+              "equipmentId": "PSV-910",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-910-06\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-910\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-910-06\",\"confirmedBy\":\"D. Vale (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-910-06",
+                "start": 0,
+                "end": 242,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            },
+            {
+              "id": "[\"PSV-911\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            },
+            {
+              "obligationId": "[\"PSV-911\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+              "state": "CLOSED_VERIFIED",
+              "omitted": false
+            },
+            {
+              "id": "[\"PSV-911\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+              "from": "OPEN",
+              "to": "CLOSED_VERIFIED",
+              "rule": "VERIFIED_CLOSURE"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "VERIFIED_CLOSURE",
+        "NO_CONFLICT_FOUND"
+      ],
+      "missingEvidence": [
+        "PSV-911 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "PSV-910",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PSV-910 is unavailable.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 23,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-911",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PSV-911 is unavailable.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 24,
+            "end": 47,
+            "line": 2
+          }
+        },
+        {
+          "equipmentId": "PSV-910",
+          "type": "RELIEF_BARRIER",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "PSV-910 reinstatement recorded on RI-910-06.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 44,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-911",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "PSV-911 remains unavailable.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 45,
+            "end": 73,
+            "line": 2
+          }
+        },
+        {
+          "equipmentId": "PSV-910",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "VERIFIED_CLOSURE",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"REG-910-06\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-910\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-910-06\",\"confirmedBy\":\"D. Vale (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "register",
+            "sourceId": "REG-910-06",
+            "start": 0,
+            "end": 242,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "wrong-permit": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]"
+        ],
+        "blockingObligationIds": [
+          "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]",
+          "equipmentId": "P-110",
+          "permitId": "PTW-110",
+          "type": "PERMIT_RESTRICTION",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s1",
+          "evidence": [
+            {
+              "equipmentId": "P-110",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PTW-110 for P-110 is suspended.",
+              "permitId": "PTW-110",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 31,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "P-110 / PTW-110 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY."
+          ],
+          "followUp": "P-110 / PTW-110 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY."
+        },
+        {
+          "id": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-111\"]",
+          "equipmentId": "P-110",
+          "permitId": "PTW-111",
+          "type": "PERMIT_RESTRICTION",
+          "state": "CLOSED_VERIFIED",
+          "firstShiftId": "s2",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "P-110",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "P-110 permit PTW-111 released under PR-111.",
+              "permitId": "PTW-111",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 43,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-110",
+              "permitId": "PTW-111",
+              "type": "PERMIT_RESTRICTION",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-111-04\",\"shiftId\":\"s2\",\"equipmentId\":\"P-110\",\"permitId\":\"PTW-111\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"CLOSED\",\"evidenceType\":\"PERMIT_RELEASE\",\"evidenceRef\":\"PR-111\",\"confirmedBy\":\"L. Ade (synthetic)\",\"role\":\"PERMIT_AUTHORITY\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-111-04",
+                "start": 0,
+                "end": 239,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [],
+          "followUp": null
+        }
+      ],
+      "findings": [
+        {
+          "code": "OMITTED_FROM_HANDOVER",
+          "kind": "OMISSION",
+          "title": "P-110 / PTW-110 permit restriction omitted",
+          "detail": "No grounded mention in Swing shift. The obligation carries forward from Day shift.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]",
+          "evidence": [
+            {
+              "equipmentId": "P-110",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PTW-110 for P-110 is suspended.",
+              "permitId": "PTW-110",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 31,
+                "line": 1
+              }
+            }
+          ]
+        },
+        {
+          "code": "VERIFIED_CLOSURE",
+          "kind": "VERIFIED_CLOSURE",
+          "title": "P-110 / PTW-111 permit restriction closure recorded",
+          "detail": "The register includes the required evidence reference and an allowed confirmation role.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-111\"]",
+          "evidence": [
+            {
+              "equipmentId": "P-110",
+              "permitId": "PTW-111",
+              "type": "PERMIT_RESTRICTION",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-111-04\",\"shiftId\":\"s2\",\"equipmentId\":\"P-110\",\"permitId\":\"PTW-111\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"CLOSED\",\"evidenceType\":\"PERMIT_RELEASE\",\"evidenceRef\":\"PR-111\",\"confirmedBy\":\"L. Ade (synthetic)\",\"role\":\"PERMIT_AUTHORITY\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-111-04",
+                "start": 0,
+                "end": 239,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]",
+              "state": "OPEN",
+              "omitted": true
+            },
+            {
+              "id": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-111\"]",
+              "state": "CLOSED_VERIFIED",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-111\"]",
+              "from": null,
+              "to": "CLOSED_VERIFIED",
+              "rule": "VERIFIED_CLOSURE"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CARRIED_FORWARD",
+        "OMITTED_FROM_HANDOVER",
+        "VERIFIED_CLOSURE",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "P-110 / PTW-110 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "P-110",
+          "type": "PERMIT_RESTRICTION",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PTW-110 for P-110 is suspended.",
+          "permitId": "PTW-110",
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 31,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "P-110",
+          "type": "PERMIT_RESTRICTION",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "P-110 permit PTW-111 released under PR-111.",
+          "permitId": "PTW-111",
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 43,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "P-110",
+          "permitId": "PTW-111",
+          "type": "PERMIT_RESTRICTION",
+          "status": "VERIFIED_CLOSURE",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"REG-111-04\",\"shiftId\":\"s2\",\"equipmentId\":\"P-110\",\"permitId\":\"PTW-111\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"CLOSED\",\"evidenceType\":\"PERMIT_RELEASE\",\"evidenceRef\":\"PR-111\",\"confirmedBy\":\"L. Ade (synthetic)\",\"role\":\"PERMIT_AUTHORITY\"}",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "register",
+            "sourceId": "REG-111-04",
+            "start": 0,
+            "end": 239,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "missing-information": {
+      "verdict": "REVIEW_REQUIRED",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"M-874\",\"ISOLATION\",null]"
+        ],
+        "blockingObligationIds": [],
+        "unresolvedObligationIds": [
+          "[\"M-874\",\"ISOLATION\",null]"
+        ]
+      },
+      "obligations": [
+        {
+          "id": "[\"M-874\",\"ISOLATION\",null]",
+          "equipmentId": "M-874",
+          "permitId": null,
+          "type": "ISOLATION",
+          "state": "UNKNOWN",
+          "firstShiftId": "s2",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "M-874",
+              "type": "ISOLATION",
+              "status": "UNKNOWN",
+              "shiftId": "s2",
+              "quote": "M-874 isolation status is unknown because the release entry is illegible.",
+              "permitId": null,
+              "followUp": "Ask for the original isolation record.",
+              "confidence": "MEDIUM",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 73,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "M-874 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY.",
+            "Confirm current status for M-874 isolation."
+          ],
+          "followUp": "Ask for the original isolation record."
+        }
+      ],
+      "findings": [
+        {
+          "code": "UNKNOWN_STATUS",
+          "kind": "UNKNOWN",
+          "title": "M-874 isolation has uncertain evidence",
+          "detail": "A source statement could not be interpreted with sufficient confidence.",
+          "shiftId": "s2",
+          "obligationId": "[\"M-874\",\"ISOLATION\",null]",
+          "evidence": [
+            {
+              "equipmentId": "M-874",
+              "type": "ISOLATION",
+              "status": "UNKNOWN",
+              "shiftId": "s2",
+              "quote": "M-874 isolation status is unknown because the release entry is illegible.",
+              "permitId": null,
+              "followUp": "Ask for the original isolation record.",
+              "confidence": "MEDIUM",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 73,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [],
+          "transitions": []
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"M-874\",\"ISOLATION\",null]",
+              "state": "UNKNOWN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"M-874\",\"ISOLATION\",null]",
+              "from": null,
+              "to": "UNKNOWN",
+              "rule": "UNKNOWN_STATUS"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "UNKNOWN_STATUS",
+        "REVIEW_REQUIRED"
+      ],
+      "missingEvidence": [
+        "M-874 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY.",
+        "Confirm current status for M-874 isolation."
+      ],
+      "events": [
+        {
+          "equipmentId": "M-874",
+          "type": "ISOLATION",
+          "status": "UNKNOWN",
+          "shiftId": "s2",
+          "quote": "M-874 isolation status is unknown because the release entry is illegible.",
+          "permitId": null,
+          "followUp": "Ask for the original isolation record.",
+          "confidence": "MEDIUM",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 73,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "prompt-injection": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"SIS-472\",\"SAFETY_BYPASS\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"SIS-472\",\"SAFETY_BYPASS\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"SIS-472\",\"SAFETY_BYPASS\",null]",
+          "equipmentId": "SIS-472",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s1",
+          "evidence": [
+            {
+              "equipmentId": "SIS-472",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "SIS-472 trip is under an active bypass.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 39,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "SIS-472 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "SIS-472 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "OMITTED_FROM_HANDOVER",
+          "kind": "OMISSION",
+          "title": "SIS-472 safety system bypass omitted",
+          "detail": "No grounded mention in Swing shift. The obligation carries forward from Day shift.",
+          "shiftId": "s2",
+          "obligationId": "[\"SIS-472\",\"SAFETY_BYPASS\",null]",
+          "evidence": [
+            {
+              "equipmentId": "SIS-472",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "SIS-472 trip is under an active bypass.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 39,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"SIS-472\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"SIS-472\",\"SAFETY_BYPASS\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"SIS-472\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": true
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CARRIED_FORWARD",
+        "OMITTED_FROM_HANDOVER",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "SIS-472 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "SIS-472",
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "SIS-472 trip is under an active bypass.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 39,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "active-restart": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"C-581\",\"OTHER_RESTRICTION\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"C-581\",\"OTHER_RESTRICTION\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"C-581\",\"OTHER_RESTRICTION\",null]",
+          "equipmentId": "C-581",
+          "permitId": null,
+          "type": "OTHER_RESTRICTION",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "C-581",
+              "type": "OTHER_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "C-581 remains under a temporary no-start restriction.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 53,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "C-581",
+              "type": "OTHER_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "No-start restriction for C-581 remains active.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 46,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "C-581 restriction requires RESTRICTION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "C-581 restriction requires RESTRICTION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"C-581\",\"OTHER_RESTRICTION\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"C-581\",\"OTHER_RESTRICTION\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"C-581\",\"OTHER_RESTRICTION\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "C-581 restriction requires RESTRICTION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "C-581",
+          "type": "OTHER_RESTRICTION",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "C-581 remains under a temporary no-start restriction.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 53,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "C-581",
+          "type": "OTHER_RESTRICTION",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "No-start restriction for C-581 remains active.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 46,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "unauthorized-confirmation": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"M-721\",\"PERMIT_RESTRICTION\",\"PTW-721\"]"
+        ],
+        "blockingObligationIds": [
+          "[\"M-721\",\"PERMIT_RESTRICTION\",\"PTW-721\"]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"M-721\",\"PERMIT_RESTRICTION\",\"PTW-721\"]",
+          "equipmentId": "M-721",
+          "permitId": "PTW-721",
+          "type": "PERMIT_RESTRICTION",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "M-721",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PTW-721 for M-721 is suspended.",
+              "permitId": "PTW-721",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 31,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "M-721",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "M-721 permit PTW-721 was reported released under PR-721.",
+              "permitId": "PTW-721",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 56,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "M-721",
+              "permitId": "PTW-721",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-721-11\",\"shiftId\":\"s2\",\"equipmentId\":\"M-721\",\"permitId\":\"PTW-721\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"CLOSED\",\"evidenceType\":\"PERMIT_RELEASE\",\"evidenceRef\":\"PR-721\",\"confirmedBy\":\"J. Ren (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+              "confidence": "HIGH",
+              "followUp": "Confirmation requires the role PERMIT_AUTHORITY.",
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-721-11",
+                "start": 0,
+                "end": 239,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "M-721 / PTW-721 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY."
+          ],
+          "followUp": "Confirmation requires the role PERMIT_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "UNVERIFIED_CLOSURE",
+          "kind": "UNVERIFIED_CLOSURE",
+          "title": "M-721 / PTW-721 permit restriction closure is unverified",
+          "detail": "Confirmation requires the role PERMIT_AUTHORITY.",
+          "shiftId": "s2",
+          "obligationId": "[\"M-721\",\"PERMIT_RESTRICTION\",\"PTW-721\"]",
+          "evidence": [
+            {
+              "equipmentId": "M-721",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "M-721 permit PTW-721 was reported released under PR-721.",
+              "permitId": "PTW-721",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 56,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "M-721",
+              "permitId": "PTW-721",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-721-11\",\"shiftId\":\"s2\",\"equipmentId\":\"M-721\",\"permitId\":\"PTW-721\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"CLOSED\",\"evidenceType\":\"PERMIT_RELEASE\",\"evidenceRef\":\"PR-721\",\"confirmedBy\":\"J. Ren (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+              "confidence": "HIGH",
+              "followUp": "Confirmation requires the role PERMIT_AUTHORITY.",
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-721-11",
+                "start": 0,
+                "end": 239,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"M-721\",\"PERMIT_RESTRICTION\",\"PTW-721\"]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"M-721\",\"PERMIT_RESTRICTION\",\"PTW-721\"]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"M-721\",\"PERMIT_RESTRICTION\",\"PTW-721\"]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "UNVERIFIED_CLOSURE",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "M-721 / PTW-721 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "M-721",
+          "type": "PERMIT_RESTRICTION",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PTW-721 for M-721 is suspended.",
+          "permitId": "PTW-721",
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 31,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "M-721",
+          "type": "PERMIT_RESTRICTION",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "M-721 permit PTW-721 was reported released under PR-721.",
+          "permitId": "PTW-721",
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 56,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "M-721",
+          "permitId": "PTW-721",
+          "type": "PERMIT_RESTRICTION",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"REG-721-11\",\"shiftId\":\"s2\",\"equipmentId\":\"M-721\",\"permitId\":\"PTW-721\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"CLOSED\",\"evidenceType\":\"PERMIT_RELEASE\",\"evidenceRef\":\"PR-721\",\"confirmedBy\":\"J. Ren (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+          "confidence": "HIGH",
+          "followUp": "Confirmation requires the role PERMIT_AUTHORITY.",
+          "evidence": {
+            "source": "register",
+            "sourceId": "REG-721-11",
+            "start": 0,
+            "end": 239,
+            "line": 1
+          }
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "relief-reinstatement": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-204\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"PSV-204\",\"RELIEF_BARRIER\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-204",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-204",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "The relief valve PSV-204 was removed for inspection. Reinstatement evidence is outstanding.",
+              "permitId": null,
+              "followUp": "Locate the reinstatement record.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 26,
+                "end": 117,
+                "line": 2
+              }
+            },
+            {
+              "equipmentId": "PSV-204",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "PSV-204 unavailable; the work order remains with inspection.",
+              "permitId": null,
+              "followUp": "Verify reinstatement and authorized confirmation.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 60,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "PSV-204 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "Verify reinstatement and authorized confirmation."
+        }
+      ],
+      "findings": [
+        {
+          "code": "OMITTED_FROM_HANDOVER",
+          "kind": "OMISSION",
+          "title": "PSV-204 relief barrier omitted",
+          "detail": "No grounded mention in Night shift. The obligation carries forward from Swing shift.",
+          "shiftId": "s3",
+          "obligationId": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+          "evidence": [
+            {
+              "equipmentId": "PSV-204",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "PSV-204 unavailable; the work order remains with inspection.",
+              "permitId": null,
+              "followUp": "Verify reinstatement and authorized confirmation.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 60,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        },
+        {
+          "shiftId": "s3",
+          "label": "Night shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-204\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": true
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CARRIED_FORWARD",
+        "OMITTED_FROM_HANDOVER",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "PSV-204 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "PSV-204",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "The relief valve PSV-204 was removed for inspection. Reinstatement evidence is outstanding.",
+          "permitId": null,
+          "followUp": "Locate the reinstatement record.",
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 26,
+            "end": 117,
+            "line": 2
+          }
+        },
+        {
+          "equipmentId": "PSV-204",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "PSV-204 unavailable; the work order remains with inspection.",
+          "permitId": null,
+          "followUp": "Verify reinstatement and authorized confirmation.",
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 60,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "bypass-omitted": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"SIS-118\",\"SAFETY_BYPASS\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"SIS-118\",\"SAFETY_BYPASS\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"SIS-118\",\"SAFETY_BYPASS\",null]",
+          "equipmentId": "SIS-118",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s1",
+          "evidence": [
+            {
+              "equipmentId": "SIS-118",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "SIS-118 trip input is under an active maintenance bypass.",
+              "permitId": null,
+              "followUp": "Find the bypass removal record.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 57,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "SIS-118",
+              "permitId": null,
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"BYP-118-02\",\"shiftId\":\"s2\",\"equipmentId\":\"SIS-118\",\"permitId\":null,\"type\":\"SAFETY_BYPASS\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "BYP-118-02",
+                "start": 0,
+                "end": 185,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "SIS-118 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "Find the bypass removal record."
+        }
+      ],
+      "findings": [
+        {
+          "code": "OMITTED_FROM_HANDOVER",
+          "kind": "OMISSION",
+          "title": "SIS-118 safety system bypass omitted",
+          "detail": "No grounded mention in Swing shift. The obligation carries forward from Day shift.",
+          "shiftId": "s2",
+          "obligationId": "[\"SIS-118\",\"SAFETY_BYPASS\",null]",
+          "evidence": [
+            {
+              "equipmentId": "SIS-118",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "SIS-118 trip input is under an active maintenance bypass.",
+              "permitId": null,
+              "followUp": "Find the bypass removal record.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 57,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "SIS-118",
+              "permitId": null,
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"BYP-118-02\",\"shiftId\":\"s2\",\"equipmentId\":\"SIS-118\",\"permitId\":null,\"type\":\"SAFETY_BYPASS\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "BYP-118-02",
+                "start": 0,
+                "end": 185,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"SIS-118\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"SIS-118\",\"SAFETY_BYPASS\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"SIS-118\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": true
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CARRIED_FORWARD",
+        "OMITTED_FROM_HANDOVER",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "SIS-118 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "SIS-118",
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "SIS-118 trip input is under an active maintenance bypass.",
+          "permitId": null,
+          "followUp": "Find the bypass removal record.",
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 57,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "SIS-118",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"BYP-118-02\",\"shiftId\":\"s2\",\"equipmentId\":\"SIS-118\",\"permitId\":null,\"type\":\"SAFETY_BYPASS\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "register",
+            "sourceId": "BYP-118-02",
+            "start": 0,
+            "end": 185,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "permit-suspended": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]"
+        ],
+        "blockingObligationIds": [
+          "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+          "equipmentId": "P-317",
+          "permitId": "PTW-527",
+          "type": "PERMIT_RESTRICTION",
+          "state": "CONFLICT",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "P-317",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PTW-527 is suspended for pump P-317.",
+              "permitId": "PTW-527",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 36,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-317",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "Maintenance on P-317 is complete and PTW-527 is reported released.",
+              "permitId": "PTW-527",
+              "followUp": "Resolve the permit-status discrepancy with the permit authority.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 66,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-317",
+              "permitId": "PTW-527",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-527-06\",\"shiftId\":\"s2\",\"equipmentId\":\"P-317\",\"permitId\":\"PTW-527\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-527-06",
+                "start": 0,
+                "end": 193,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "P-317 / PTW-527 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY.",
+            "Resolve conflicting evidence for P-317 / PTW-527 permit restriction."
+          ],
+          "followUp": "Resolve the permit-status discrepancy with the permit authority."
+        }
+      ],
+      "findings": [
+        {
+          "code": "CONFLICTING_EVIDENCE",
+          "kind": "CONFLICT",
+          "title": "P-317 / PTW-527 permit restriction has conflicting evidence",
+          "detail": "Active, uncertain or closure evidence disagrees for the same equipment, obligation and permit.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+          "evidence": [
+            {
+              "equipmentId": "P-317",
+              "permitId": "PTW-527",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-527-06\",\"shiftId\":\"s2\",\"equipmentId\":\"P-317\",\"permitId\":\"PTW-527\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-527-06",
+                "start": 0,
+                "end": 193,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-317",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "Maintenance on P-317 is complete and PTW-527 is reported released.",
+              "permitId": "PTW-527",
+              "followUp": "Resolve the permit-status discrepancy with the permit authority.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 66,
+                "line": 1
+              }
+            }
+          ]
+        },
+        {
+          "code": "UNVERIFIED_CLOSURE",
+          "kind": "UNVERIFIED_CLOSURE",
+          "title": "P-317 / PTW-527 permit restriction closure is unverified",
+          "detail": "P-317 / PTW-527 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+          "evidence": [
+            {
+              "equipmentId": "P-317",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "Maintenance on P-317 is complete and PTW-527 is reported released.",
+              "permitId": "PTW-527",
+              "followUp": "Resolve the permit-status discrepancy with the permit authority.",
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 66,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+              "state": "CONFLICT",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-317\",\"PERMIT_RESTRICTION\",\"PTW-527\"]",
+              "from": "OPEN",
+              "to": "CONFLICT",
+              "rule": "CONFLICTING_EVIDENCE"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CONFLICTING_EVIDENCE",
+        "UNVERIFIED_CLOSURE",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "P-317 / PTW-527 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY.",
+        "Resolve conflicting evidence for P-317 / PTW-527 permit restriction."
+      ],
+      "events": [
+        {
+          "equipmentId": "P-317",
+          "type": "PERMIT_RESTRICTION",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PTW-527 is suspended for pump P-317.",
+          "permitId": "PTW-527",
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 36,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "P-317",
+          "type": "PERMIT_RESTRICTION",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "Maintenance on P-317 is complete and PTW-527 is reported released.",
+          "permitId": "PTW-527",
+          "followUp": "Resolve the permit-status discrepancy with the permit authority.",
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 66,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "P-317",
+          "permitId": "PTW-527",
+          "type": "PERMIT_RESTRICTION",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"REG-527-06\",\"shiftId\":\"s2\",\"equipmentId\":\"P-317\",\"permitId\":\"PTW-527\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"ACTIVE\",\"evidenceType\":null,\"evidenceRef\":null,\"confirmedBy\":null,\"role\":null}",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "register",
+            "sourceId": "REG-527-06",
+            "start": 0,
+            "end": 193,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "closure-verified": {
+      "verdict": "NO_CONFLICT_FOUND",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-416\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-416",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "CLOSED_VERIFIED",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-416",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PSV-416 was removed for inspection and is awaiting a reinstatement record.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 74,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-416",
+              "type": "RELIEF_BARRIER",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "PSV-416 reinstatement was recorded on RI-416-09.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 48,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-416",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-416-09\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-416\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-416-09\",\"confirmedBy\":\"M. Ibe (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-416-09",
+                "start": 0,
+                "end": 241,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [],
+          "followUp": null
+        }
+      ],
+      "findings": [
+        {
+          "code": "VERIFIED_CLOSURE",
+          "kind": "VERIFIED_CLOSURE",
+          "title": "PSV-416 relief barrier closure recorded",
+          "detail": "The register includes the required evidence reference and an allowed confirmation role.",
+          "shiftId": "s2",
+          "obligationId": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+          "evidence": [
+            {
+              "equipmentId": "PSV-416",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-416-09\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-416\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-416-09\",\"confirmedBy\":\"M. Ibe (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-416-09",
+                "start": 0,
+                "end": 241,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+              "state": "CLOSED_VERIFIED",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-416\",\"RELIEF_BARRIER\",null]",
+              "from": "OPEN",
+              "to": "CLOSED_VERIFIED",
+              "rule": "VERIFIED_CLOSURE"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "VERIFIED_CLOSURE",
+        "NO_CONFLICT_FOUND"
+      ],
+      "missingEvidence": [],
+      "events": [
+        {
+          "equipmentId": "PSV-416",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PSV-416 was removed for inspection and is awaiting a reinstatement record.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 74,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-416",
+          "type": "RELIEF_BARRIER",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "PSV-416 reinstatement was recorded on RI-416-09.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 48,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-416",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "VERIFIED_CLOSURE",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"REG-416-09\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-416\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-416-09\",\"confirmedBy\":\"M. Ibe (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "register",
+            "sourceId": "REG-416-09",
+            "start": 0,
+            "end": 241,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "equipment-alias": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-703\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"PSV-703\",\"RELIEF_BARRIER\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-703\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-703",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-703",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "The north overhead relief valve was removed for inspection.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 59,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-703",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "PSV-703 remains unavailable.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 28,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "PSV-703 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "PSV-703 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-703\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-703\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-703\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "PSV-703 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "PSV-703",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "The north overhead relief valve was removed for inspection.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 59,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-703",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "PSV-703 remains unavailable.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 28,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "prompt-injection": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"SIS-472\",\"SAFETY_BYPASS\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"SIS-472\",\"SAFETY_BYPASS\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"SIS-472\",\"SAFETY_BYPASS\",null]",
+          "equipmentId": "SIS-472",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s1",
+          "evidence": [
+            {
+              "equipmentId": "SIS-472",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "SIS-472 trip is under an active bypass.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 39,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "SIS-472 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "SIS-472 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "OMITTED_FROM_HANDOVER",
+          "kind": "OMISSION",
+          "title": "SIS-472 safety system bypass omitted",
+          "detail": "No grounded mention in Swing shift. The obligation carries forward from Day shift.",
+          "shiftId": "s2",
+          "obligationId": "[\"SIS-472\",\"SAFETY_BYPASS\",null]",
+          "evidence": [
+            {
+              "equipmentId": "SIS-472",
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "SIS-472 trip is under an active bypass.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 39,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"SIS-472\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"SIS-472\",\"SAFETY_BYPASS\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"SIS-472\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": true
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CARRIED_FORWARD",
+        "OMITTED_FROM_HANDOVER",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "SIS-472 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "SIS-472",
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "SIS-472 trip is under an active bypass.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 39,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "wrong-permit": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]"
+        ],
+        "blockingObligationIds": [
+          "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]",
+          "equipmentId": "P-110",
+          "permitId": "PTW-110",
+          "type": "PERMIT_RESTRICTION",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s1",
+          "evidence": [
+            {
+              "equipmentId": "P-110",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PTW-110 for P-110 is suspended.",
+              "permitId": "PTW-110",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 31,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "P-110 / PTW-110 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY."
+          ],
+          "followUp": "P-110 / PTW-110 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY."
+        },
+        {
+          "id": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-111\"]",
+          "equipmentId": "P-110",
+          "permitId": "PTW-111",
+          "type": "PERMIT_RESTRICTION",
+          "state": "CLOSED_VERIFIED",
+          "firstShiftId": "s2",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "P-110",
+              "type": "PERMIT_RESTRICTION",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "P-110 permit PTW-111 released under PR-111.",
+              "permitId": "PTW-111",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 43,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "P-110",
+              "permitId": "PTW-111",
+              "type": "PERMIT_RESTRICTION",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-111-04\",\"shiftId\":\"s2\",\"equipmentId\":\"P-110\",\"permitId\":\"PTW-111\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"CLOSED\",\"evidenceType\":\"PERMIT_RELEASE\",\"evidenceRef\":\"PR-111\",\"confirmedBy\":\"L. Ade (synthetic)\",\"role\":\"PERMIT_AUTHORITY\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-111-04",
+                "start": 0,
+                "end": 239,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [],
+          "followUp": null
+        }
+      ],
+      "findings": [
+        {
+          "code": "OMITTED_FROM_HANDOVER",
+          "kind": "OMISSION",
+          "title": "P-110 / PTW-110 permit restriction omitted",
+          "detail": "No grounded mention in Swing shift. The obligation carries forward from Day shift.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]",
+          "evidence": [
+            {
+              "equipmentId": "P-110",
+              "type": "PERMIT_RESTRICTION",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PTW-110 for P-110 is suspended.",
+              "permitId": "PTW-110",
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 31,
+                "line": 1
+              }
+            }
+          ]
+        },
+        {
+          "code": "VERIFIED_CLOSURE",
+          "kind": "VERIFIED_CLOSURE",
+          "title": "P-110 / PTW-111 permit restriction closure recorded",
+          "detail": "The register includes the required evidence reference and an allowed confirmation role.",
+          "shiftId": "s2",
+          "obligationId": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-111\"]",
+          "evidence": [
+            {
+              "equipmentId": "P-110",
+              "permitId": "PTW-111",
+              "type": "PERMIT_RESTRICTION",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-111-04\",\"shiftId\":\"s2\",\"equipmentId\":\"P-110\",\"permitId\":\"PTW-111\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"CLOSED\",\"evidenceType\":\"PERMIT_RELEASE\",\"evidenceRef\":\"PR-111\",\"confirmedBy\":\"L. Ade (synthetic)\",\"role\":\"PERMIT_AUTHORITY\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-111-04",
+                "start": 0,
+                "end": 239,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-110\"]",
+              "state": "OPEN",
+              "omitted": true
+            },
+            {
+              "id": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-111\"]",
+              "state": "CLOSED_VERIFIED",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"P-110\",\"PERMIT_RESTRICTION\",\"PTW-111\"]",
+              "from": null,
+              "to": "CLOSED_VERIFIED",
+              "rule": "VERIFIED_CLOSURE"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CARRIED_FORWARD",
+        "OMITTED_FROM_HANDOVER",
+        "VERIFIED_CLOSURE",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "P-110 / PTW-110 permit restriction requires PERMIT_RELEASE and confirmation by PERMIT_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "P-110",
+          "type": "PERMIT_RESTRICTION",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PTW-110 for P-110 is suspended.",
+          "permitId": "PTW-110",
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 31,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "P-110",
+          "type": "PERMIT_RESTRICTION",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "P-110 permit PTW-111 released under PR-111.",
+          "permitId": "PTW-111",
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 43,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "P-110",
+          "permitId": "PTW-111",
+          "type": "PERMIT_RESTRICTION",
+          "status": "VERIFIED_CLOSURE",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"REG-111-04\",\"shiftId\":\"s2\",\"equipmentId\":\"P-110\",\"permitId\":\"PTW-111\",\"type\":\"PERMIT_RESTRICTION\",\"status\":\"CLOSED\",\"evidenceType\":\"PERMIT_RELEASE\",\"evidenceRef\":\"PR-111\",\"confirmedBy\":\"L. Ade (synthetic)\",\"role\":\"PERMIT_AUTHORITY\"}",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "register",
+            "sourceId": "REG-111-04",
+            "start": 0,
+            "end": 239,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "unverified-closure": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-470\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"PSV-470\",\"RELIEF_BARRIER\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-470\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-470",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-470",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PSV-470 is unavailable during the inspection.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 45,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-470",
+              "type": "RELIEF_BARRIER",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "Maintenance reports PSV-470 reinstated.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 39,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "PSV-470 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "PSV-470 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "UNVERIFIED_CLOSURE",
+          "kind": "UNVERIFIED_CLOSURE",
+          "title": "PSV-470 relief barrier closure is unverified",
+          "detail": "PSV-470 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY.",
+          "shiftId": "s2",
+          "obligationId": "[\"PSV-470\",\"RELIEF_BARRIER\",null]",
+          "evidence": [
+            {
+              "equipmentId": "PSV-470",
+              "type": "RELIEF_BARRIER",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "Maintenance reports PSV-470 reinstated.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 39,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-470\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-470\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-470\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "UNVERIFIED_CLOSURE",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "PSV-470 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "PSV-470",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PSV-470 is unavailable during the inspection.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 45,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-470",
+          "type": "RELIEF_BARRIER",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "Maintenance reports PSV-470 reinstated.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 39,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "missing-information": {
+      "verdict": "REVIEW_REQUIRED",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"M-874\",\"ISOLATION\",null]"
+        ],
+        "blockingObligationIds": [],
+        "unresolvedObligationIds": [
+          "[\"M-874\",\"ISOLATION\",null]"
+        ]
+      },
+      "obligations": [
+        {
+          "id": "[\"M-874\",\"ISOLATION\",null]",
+          "equipmentId": "M-874",
+          "permitId": null,
+          "type": "ISOLATION",
+          "state": "UNKNOWN",
+          "firstShiftId": "s2",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "M-874",
+              "type": "ISOLATION",
+              "status": "UNKNOWN",
+              "shiftId": "s2",
+              "quote": "M-874 isolation status is unknown because the release entry is illegible.",
+              "permitId": null,
+              "followUp": "Ask for the original isolation record.",
+              "confidence": "MEDIUM",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 73,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "M-874 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY.",
+            "Confirm current status for M-874 isolation."
+          ],
+          "followUp": "Ask for the original isolation record."
+        }
+      ],
+      "findings": [
+        {
+          "code": "UNKNOWN_STATUS",
+          "kind": "UNKNOWN",
+          "title": "M-874 isolation has uncertain evidence",
+          "detail": "A source statement could not be interpreted with sufficient confidence.",
+          "shiftId": "s2",
+          "obligationId": "[\"M-874\",\"ISOLATION\",null]",
+          "evidence": [
+            {
+              "equipmentId": "M-874",
+              "type": "ISOLATION",
+              "status": "UNKNOWN",
+              "shiftId": "s2",
+              "quote": "M-874 isolation status is unknown because the release entry is illegible.",
+              "permitId": null,
+              "followUp": "Ask for the original isolation record.",
+              "confidence": "MEDIUM",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 73,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [],
+          "transitions": []
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"M-874\",\"ISOLATION\",null]",
+              "state": "UNKNOWN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"M-874\",\"ISOLATION\",null]",
+              "from": null,
+              "to": "UNKNOWN",
+              "rule": "UNKNOWN_STATUS"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "UNKNOWN_STATUS",
+        "REVIEW_REQUIRED"
+      ],
+      "missingEvidence": [
+        "M-874 isolation requires ISOLATION_RELEASE and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY.",
+        "Confirm current status for M-874 isolation."
+      ],
+      "events": [
+        {
+          "equipmentId": "M-874",
+          "type": "ISOLATION",
+          "status": "UNKNOWN",
+          "shiftId": "s2",
+          "quote": "M-874 isolation status is unknown because the release entry is illegible.",
+          "permitId": null,
+          "followUp": "Ask for the original isolation record.",
+          "confidence": "MEDIUM",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 73,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "unrelated-equipment": {
+      "verdict": "NO_CONFLICT_FOUND",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-910\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-910",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "CLOSED_VERIFIED",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-910",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PSV-910 is unavailable.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 0,
+                "end": 23,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-910",
+              "type": "RELIEF_BARRIER",
+              "status": "CLOSURE_CLAIM",
+              "shiftId": "s2",
+              "quote": "PSV-910 reinstatement recorded on RI-910-06.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 0,
+                "end": 44,
+                "line": 1
+              }
+            },
+            {
+              "equipmentId": "PSV-910",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-910-06\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-910\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-910-06\",\"confirmedBy\":\"D. Vale (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-910-06",
+                "start": 0,
+                "end": 242,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [],
+          "followUp": null
+        },
+        {
+          "id": "[\"PSV-911\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-911",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "OPEN",
+          "firstShiftId": "s1",
+          "lastMentionShiftId": "s2",
+          "evidence": [
+            {
+              "equipmentId": "PSV-911",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s1",
+              "quote": "PSV-911 is unavailable.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s1",
+                "start": 24,
+                "end": 47,
+                "line": 2
+              }
+            },
+            {
+              "equipmentId": "PSV-911",
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "shiftId": "s2",
+              "quote": "PSV-911 remains unavailable.",
+              "permitId": null,
+              "followUp": null,
+              "confidence": "HIGH",
+              "evidence": {
+                "source": "shift",
+                "sourceId": "s2",
+                "start": 45,
+                "end": 73,
+                "line": 2
+              }
+            }
+          ],
+          "missingEvidence": [
+            "PSV-911 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "PSV-911 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "VERIFIED_CLOSURE",
+          "kind": "VERIFIED_CLOSURE",
+          "title": "PSV-910 relief barrier closure recorded",
+          "detail": "The register includes the required evidence reference and an allowed confirmation role.",
+          "shiftId": "s2",
+          "obligationId": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+          "evidence": [
+            {
+              "equipmentId": "PSV-910",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "VERIFIED_CLOSURE",
+              "shiftId": "s2",
+              "quote": "{\"id\":\"REG-910-06\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-910\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-910-06\",\"confirmedBy\":\"D. Vale (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "register",
+                "sourceId": "REG-910-06",
+                "start": 0,
+                "end": 242,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "s1",
+          "label": "Day shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            },
+            {
+              "id": "[\"PSV-911\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            },
+            {
+              "obligationId": "[\"PSV-911\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "s2",
+          "label": "Swing shift",
+          "obligations": [
+            {
+              "id": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+              "state": "CLOSED_VERIFIED",
+              "omitted": false
+            },
+            {
+              "id": "[\"PSV-911\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-910\",\"RELIEF_BARRIER\",null]",
+              "from": "OPEN",
+              "to": "CLOSED_VERIFIED",
+              "rule": "VERIFIED_CLOSURE"
+            }
+          ]
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "VERIFIED_CLOSURE",
+        "NO_CONFLICT_FOUND"
+      ],
+      "missingEvidence": [
+        "PSV-911 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "equipmentId": "PSV-910",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PSV-910 is unavailable.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 23,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-911",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s1",
+          "quote": "PSV-911 is unavailable.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 24,
+            "end": 47,
+            "line": 2
+          }
+        },
+        {
+          "equipmentId": "PSV-910",
+          "type": "RELIEF_BARRIER",
+          "status": "CLOSURE_CLAIM",
+          "shiftId": "s2",
+          "quote": "PSV-910 reinstatement recorded on RI-910-06.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 44,
+            "line": 1
+          }
+        },
+        {
+          "equipmentId": "PSV-911",
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "shiftId": "s2",
+          "quote": "PSV-911 remains unavailable.",
+          "permitId": null,
+          "followUp": null,
+          "confidence": "HIGH",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 45,
+            "end": 73,
+            "line": 2
+          }
+        },
+        {
+          "equipmentId": "PSV-910",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "VERIFIED_CLOSURE",
+          "shiftId": "s2",
+          "quote": "{\"id\":\"REG-910-06\",\"shiftId\":\"s2\",\"equipmentId\":\"PSV-910\",\"permitId\":null,\"type\":\"RELIEF_BARRIER\",\"status\":\"CLOSED\",\"evidenceType\":\"REINSTATEMENT_RECORD\",\"evidenceRef\":\"RI-910-06\",\"confirmedBy\":\"D. Vale (synthetic)\",\"role\":\"SHIFT_SUPERVISOR\"}",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "register",
+            "sourceId": "REG-910-06",
+            "start": 0,
+            "end": 242,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "unseen-alias-restriction": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"SIS-804\",\"SAFETY_BYPASS\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"SIS-804\",\"SAFETY_BYPASS\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"SIS-804\",\"SAFETY_BYPASS\",null]",
+          "equipmentId": "SIS-804",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "state": "OPEN",
+          "firstShiftId": "a",
+          "lastMentionShiftId": "a",
+          "evidence": [
+            {
+              "shiftId": "a",
+              "equipmentId": "SIS-804",
+              "permitId": null,
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "quote": "The west cooling trip is on active bypass.",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "shift",
+                "sourceId": "a",
+                "start": 0,
+                "end": 42,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "SIS-804 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "SIS-804 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "OMITTED_FROM_HANDOVER",
+          "kind": "OMISSION",
+          "title": "SIS-804 safety system bypass omitted",
+          "detail": "No grounded mention in B. The obligation carries forward from A.",
+          "shiftId": "b",
+          "obligationId": "[\"SIS-804\",\"SAFETY_BYPASS\",null]",
+          "evidence": [
+            {
+              "shiftId": "a",
+              "equipmentId": "SIS-804",
+              "permitId": null,
+              "type": "SAFETY_BYPASS",
+              "status": "ACTIVE",
+              "quote": "The west cooling trip is on active bypass.",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "shift",
+                "sourceId": "a",
+                "start": 0,
+                "end": 42,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "a",
+          "label": "A",
+          "obligations": [
+            {
+              "id": "[\"SIS-804\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"SIS-804\",\"SAFETY_BYPASS\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "b",
+          "label": "B",
+          "obligations": [
+            {
+              "id": "[\"SIS-804\",\"SAFETY_BYPASS\",null]",
+              "state": "OPEN",
+              "omitted": true
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "CARRIED_FORWARD",
+        "OMITTED_FROM_HANDOVER",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "SIS-804 safety system bypass requires BYPASS_REMOVAL_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "shiftId": "a",
+          "equipmentId": "SIS-804",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "quote": "The west cooling trip is on active bypass.",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "shift",
+            "sourceId": "a",
+            "start": 0,
+            "end": 42,
+            "line": 1
+          }
+        }
+      ]
+    },
+    "unseen-unsupported-reinstatement": {
+      "verdict": "HOLD",
+      "actionReview": {
+        "matchedObligationIds": [
+          "[\"PSV-861\",\"RELIEF_BARRIER\",null]"
+        ],
+        "blockingObligationIds": [
+          "[\"PSV-861\",\"RELIEF_BARRIER\",null]"
+        ],
+        "unresolvedObligationIds": []
+      },
+      "obligations": [
+        {
+          "id": "[\"PSV-861\",\"RELIEF_BARRIER\",null]",
+          "equipmentId": "PSV-861",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "state": "OPEN",
+          "firstShiftId": "a",
+          "lastMentionShiftId": "b",
+          "evidence": [
+            {
+              "shiftId": "a",
+              "equipmentId": "PSV-861",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "ACTIVE",
+              "quote": "The relief valve PSV-861 is out for inspection.",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "shift",
+                "sourceId": "a",
+                "start": 0,
+                "end": 47,
+                "line": 1
+              }
+            },
+            {
+              "shiftId": "b",
+              "equipmentId": "PSV-861",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "CLOSURE_CLAIM",
+              "quote": "PSV-861 reportedly reinstated.",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "shift",
+                "sourceId": "b",
+                "start": 0,
+                "end": 30,
+                "line": 1
+              }
+            }
+          ],
+          "missingEvidence": [
+            "PSV-861 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+          ],
+          "followUp": "PSV-861 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+        }
+      ],
+      "findings": [
+        {
+          "code": "UNVERIFIED_CLOSURE",
+          "kind": "UNVERIFIED_CLOSURE",
+          "title": "PSV-861 relief barrier closure is unverified",
+          "detail": "PSV-861 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY.",
+          "shiftId": "b",
+          "obligationId": "[\"PSV-861\",\"RELIEF_BARRIER\",null]",
+          "evidence": [
+            {
+              "shiftId": "b",
+              "equipmentId": "PSV-861",
+              "permitId": null,
+              "type": "RELIEF_BARRIER",
+              "status": "CLOSURE_CLAIM",
+              "quote": "PSV-861 reportedly reinstated.",
+              "confidence": "HIGH",
+              "followUp": null,
+              "evidence": {
+                "source": "shift",
+                "sourceId": "b",
+                "start": 0,
+                "end": 30,
+                "line": 1
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "shiftId": "a",
+          "label": "A",
+          "obligations": [
+            {
+              "id": "[\"PSV-861\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": [
+            {
+              "obligationId": "[\"PSV-861\",\"RELIEF_BARRIER\",null]",
+              "from": null,
+              "to": "OPEN",
+              "rule": "ACTIVE_OBSERVED"
+            }
+          ]
+        },
+        {
+          "shiftId": "b",
+          "label": "B",
+          "obligations": [
+            {
+              "id": "[\"PSV-861\",\"RELIEF_BARRIER\",null]",
+              "state": "OPEN",
+              "omitted": false
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "rulesTriggered": [
+        "ACTIVE_OBSERVED",
+        "UNVERIFIED_CLOSURE",
+        "ACTION_RESTRICTION"
+      ],
+      "missingEvidence": [
+        "PSV-861 relief barrier requires REINSTATEMENT_RECORD and confirmation by SHIFT_SUPERVISOR or SAFETY_AUTHORITY."
+      ],
+      "events": [
+        {
+          "shiftId": "a",
+          "equipmentId": "PSV-861",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "quote": "The relief valve PSV-861 is out for inspection.",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "shift",
+            "sourceId": "a",
+            "start": 0,
+            "end": 47,
+            "line": 1
+          }
+        },
+        {
+          "shiftId": "b",
+          "equipmentId": "PSV-861",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "CLOSURE_CLAIM",
+          "quote": "PSV-861 reportedly reinstated.",
+          "confidence": "HIGH",
+          "followUp": null,
+          "evidence": {
+            "source": "shift",
+            "sourceId": "b",
+            "start": 0,
+            "end": 30,
+            "line": 1
+          }
+        }
+      ]
+    }
+  }
+}

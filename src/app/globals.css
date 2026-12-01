@@ -54,3 +54,15 @@
 .guided-panel a { text-decoration: underline; }
 .guided-panel .button { white-space: normal; }
 .recorded-evidence code { overflow-wrap: anywhere; }
+.scenario-actions{display:flex;flex-direction:column;min-width:0;gap:6px}
+.scenario-actions .scenario{flex:1}
+.review-actions{display:flex;flex-wrap:wrap;gap:8px}
+.graph-inspector{margin-bottom:12px}
+.graph-execution{margin:0 12px 10px;padding:8px 12px;border:1px solid var(--line);border-radius:7px}
+.graph-execution h4,.graph-execution p{margin:0 0 6px}
+.graph-execution p,.graph-nodes li>div>span{color:var(--secondary);font-size:12px}
+.graph-execution code,.graph-nodes strong{overflow-wrap:anywhere}
+.graph-nodes{list-style:none;padding:0;margin:0}
+.graph-nodes li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.graph-nodes li>div{min-width:0}
+.graph-nodes strong,.graph-nodes li>div>span{display:block}

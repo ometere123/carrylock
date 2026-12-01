@@ -115,6 +115,87 @@ async function verifyCustomEditor(target) {
   };
 }
 
+async function verifyGraphInspector() {
+  const url = new URL("/api/review", origin);
+  assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(url.hostname), "Graph test doubles require a local development server.");
+  const { getFixture } = await import("../src/lib/fixtures.ts");
+  const { graphRequest, runGraphReview } = await import("../src/lib/graph-client.ts");
+  const { createReceipt } = await import("../src/lib/receipt.ts");
+  const { FakeGraphClient, fakePins } = await import("../tests/support/fake-graph-client.ts");
+  const graphContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+  const target = await graphContext.newPage();
+  const touched = [];
+  let externalRequests = 0;
+  target.on("pageerror", error => errors.push(error.message));
+  try {
+    await graphContext.route("**/*", route => {
+      if (new URL(route.request().url()).origin === url.origin) return route.continue();
+      externalRequests++;
+      return route.abort();
+    });
+    for (const scenario of cases) {
+      const response = await graphContext.request.post(url.href, { data: { scenarioId: scenario.id, mode: "graph" } });
+      const { receipt, review } = await response.json();
+      assert.equal(receipt.extraction.mode, "graph_unavailable");
+      assert.equal(receipt.extraction.graph.attempted, false);
+      assert.notEqual(review.verdict, "NO_CONFLICT_FOUND");
+    }
+    await target.route(url.href, async route => {
+      const request = route.request();
+      if (request.method() === "GET") {
+        const actual = await route.fetch();
+        const health = await actual.json();
+        assert.equal(health.graphReady, false);
+        return route.fulfill({ response: actual, json: { ...health, graphReady: true } });
+      }
+      const body = request.postDataJSON();
+      if (body.mode !== "graph") return route.continue();
+      assert.equal(request.method(), "POST");
+      const fixture = getFixture(body.scenarioId ?? "closure-verified");
+      assert.ok(fixture?.demoLabel);
+      assert.deepEqual(Object.keys(body).sort(), body.scenarioId ? ["mode", "scenarioId"] : ["input", "mode"]);
+      const input = body.input ?? fixture.input;
+      assert.deepEqual(input, fixture.input);
+      const fake = new FakeGraphClient({ events: fixture.events });
+      const { review, source, events } = await runGraphReview(fake, graphRequest(input, fakePins));
+      assert.equal(source.mode, "graph_test_double");
+      touched.push(body.scenarioId ?? "custom");
+      return route.fulfill({ json: { input, review, receipt: createReceipt(input, review, source, events) } });
+    });
+    await visit(target, "/app", "Review workspace");
+    const inspector = target.getByRole("region", { name: "Graph execution" });
+    async function showGraph(button) {
+      const finished = target.waitForResponse(response => response.url() === url.href &&
+        response.request().method() === "POST" && response.request().postDataJSON()?.mode === "graph");
+      await button.click();
+      const result = await (await finished).json();
+      assert.equal(result.receipt.extraction.mode, "graph_test_double");
+      await inspector.getByText(/Graph test double · Offline/).waitFor();
+      await inspector.getByText("test-execution-evidence-1", { exact: true }).waitFor();
+      return result.receipt;
+    }
+    for (const scenario of cases) {
+      const receipt = await showGraph(target.getByRole("button", { name: new RegExp("Live graph run for " + scenario.title.source) }));
+      assert.equal(receipt.verdict, scenario.verdict);
+    }
+    await inspector.screenshot({ path: resolve(artifactDir, "graph-test-double.png"), animations: "disabled" });
+    await target.setViewportSize({ width: 320, height: 844 });
+    await checkOverflow(target, 320, "/app (graph test double)");
+    await target.getByRole("button", { name: "Edit inputs" }).click();
+    const receipt = await showGraph(target.getByRole("button", { name: "Live graph run", exact: true }));
+    const waiting = target.waitForEvent("download");
+    await target.getByRole("button", { name: "JSON receipt" }).click();
+    const saved = resolve(artifactDir, "graph-test-double-receipt.json");
+    await (await waiting).saveAs(saved);
+    assert.deepEqual(JSON.parse(await readFile(saved, "utf8")), receipt);
+    assert.deepEqual(touched, [...cases.map(item => item.id), "custom"]);
+    assert.equal(externalRequests, 0);
+    verified.graph = { mode: "graph_test_double", actions: touched, externalRequests, download: true };
+  } finally {
+    await graphContext.close();
+  }
+}
+
 try {
   await rejectNonFixturePosts(page);
   const routes = [
@@ -237,6 +318,7 @@ try {
   verified.requests.unknownFixture = badFixture.status();
 
   if (checkCustomEditor) await verifyCustomEditor(page);
+  if (process.env.CARRYLOCK_CHECK_GRAPH === "1") await verifyGraphInspector();
 
   assert.deepEqual(errors, [], "Unexpected JavaScript page errors");
   await writeFile(resolve(artifactDir, "smoke-results.json"), JSON.stringify(verified, null, 2) + "\n");

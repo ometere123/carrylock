@@ -1,0 +1,82 @@
+import { z } from "zod";
+import { reconcile } from "./engine";
+import { decodeExtraction, recoverCandidateQuotes } from "./extraction";
+import { groundedShiftEvent } from "./grounding";
+import type { Event, Review, ReviewInput, Verdict } from "./types";
+
+export const triageLabels = ["escalate", "request_register_record", "human_review"] as const;
+export type TriageLabel = typeof triageLabels[number];
+
+// The adapter must map the provider's documented confidence scale before calling this step.
+const triageSchema = z.strictObject({ label: z.enum(triageLabels), confidence: z.number().min(0).max(1) });
+export const MIN_TRIAGE_CONFIDENCE = 0.8;
+export const MAX_EXTRACTION_LENGTH = 250_000;
+
+export function prepareGraphEvidence(input: ReviewInput, content: string) {
+  const decoded = decodeExtraction(input, content);
+  const events = recoverCandidateQuotes(input, decoded.events);
+  return {
+    ...decoded,
+    events,
+    rejectedGroundingIndices: events.flatMap((event, index) =>
+      groundedShiftEvent(input, event) ? [] : [decoded.eventCandidateIndices[index]],
+    ),
+  };
+}
+
+export function needsTriage(review: Review): boolean {
+  return review.findings.some(({ code }) =>
+    code === "UNKNOWN_STATUS" || code === "INPUT_INCOMPLETE" || code === "ACTION_DEPENDENCY_UNKNOWN",
+  ) || review.events.some(event => event.confidence === "LOW") || review.actionReview.unresolvedObligationIds.length > 0;
+}
+
+export type AdvisoryGuard = {
+  engineVerdict: Verdict;
+  finalVerdict: Verdict;
+  triage: TriageLabel | null;
+  triageStatus: "not_run" | "not_needed" | "accepted" | "missing" | "invalid" | "low_confidence" | "unexpected";
+  notWeakened: boolean;
+};
+
+const severity: Record<Verdict, number> = { NO_CONFLICT_FOUND: 0, REVIEW_REQUIRED: 1, HOLD: 2 };
+
+export function guardGraphAdvisory(
+  input: ReviewInput,
+  events: Event[],
+  extractionIssues: string[],
+  executionIssues: string[],
+  triage: unknown,
+): { review: Review; guard: AdvisoryGuard; issues: string[] } {
+  const baseline = reconcile(input, events, { issues: extractionIssues });
+  const issues = [...executionIssues];
+  let triageStatus: AdvisoryGuard["triageStatus"] = "not_needed";
+  let label: TriageLabel | null = null;
+  const ambiguous = needsTriage(baseline);
+  if (triage != null || ambiguous) {
+    const parsed = triageSchema.safeParse(triage);
+    if (triage == null) triageStatus = "missing";
+    else if (!ambiguous) triageStatus = "unexpected";
+    else if (!parsed.success) triageStatus = "invalid";
+    else if (parsed.data.confidence < MIN_TRIAGE_CONFIDENCE) triageStatus = "low_confidence";
+    else {
+      triageStatus = "accepted";
+      label = parsed.data.label;
+    }
+    if (triageStatus !== "accepted") {
+      issues.push({
+        missing: "Graph triage did not return a decision for ambiguous evidence.",
+        invalid: "Graph triage returned an invalid decision.",
+        low_confidence: "Graph triage confidence was below the configured threshold.",
+        unexpected: "Graph triage ran outside the deterministic ambiguity branch.",
+      }[triageStatus]);
+    }
+  }
+  const guarded = issues.length ? reconcile(input, events, { issues: [...extractionIssues, ...issues] }) : baseline;
+  const review = severity[guarded.verdict] >= severity[baseline.verdict] ? guarded : baseline;
+  return {
+    review,
+    guard: { engineVerdict: baseline.verdict, finalVerdict: review.verdict, triage: label, triageStatus,
+      notWeakened: severity[review.verdict] >= severity[baseline.verdict] },
+    issues,
+  };
+}
