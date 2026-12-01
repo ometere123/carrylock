@@ -61,22 +61,32 @@ function GraphInspector({ source }: { source: GraphSource }) {
   return <section className="panel graph-inspector" aria-labelledby="graph-inspector-title">
     <div className="panel-title">
       <h3 id="graph-inspector-title">Graph execution</h3>
-      <p>{graphSourceLabel(source)} · {graph.status}{graph.accounting && " · accounting " + graph.accounting}</p>
+      <p>{graphSourceLabel(source)} · {graph.status}{graph.accounting && " · accounting " + graph.accounting}
+        {" · Trace " + graph.traceIntegrity}</p>
       <p>Engine advisory {label(graph.guard.engineVerdict)} · Final advisory {label(graph.guard.finalVerdict)}.
         {graph.guard.triage && " Triage requested " + label(graph.guard.triage) + "."}</p>
     </div>
     {graph.executions.map((run, index) => <div className="graph-execution" key={run.executionId + ":" + index}>
       <h4>{run.name ?? (run.stage === "evidence" ? "Evidence extraction" : "Advisory reconciliation")}</h4>
       <p>Execution ID <code>{run.executionId}</code>{run.version && " · Version " + run.version}</p>
+      {run.graphId && <p>Graph ID <code>{run.graphId}</code>{run.requestId && <> · Request <code>{run.requestId}</code></>}</p>}
       <ul className="graph-nodes">{run.nodes.map((node, index) =>
         <li key={node.id + ":" + index}>
           <Badge tone={node.status === "failed" ? "hold" : ""}>{node.type ?? "unknown"}</Badge>
           <div><strong>{node.id}</strong><span>{node.status}{node.model && " · " + node.model}
             {node.latencyMs !== null && " · " + node.latencyMs.toLocaleString("en-US") + " ms"}
             {node.costUsd !== null && " · $" + node.costUsd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 9 })}
-            {node.cacheHit === true && " · provider cache hit"}</span></div>
+            {node.cacheHit === true && " · provider cache hit"}</span>
+            {node.usage && <span>Tokens {node.usage.inputTokens ?? "—"} in · {node.usage.outputTokens ?? "—"} out
+              {node.usage.totalTokens !== null && " · " + node.usage.totalTokens + " total"}</span>}</div>
         </li>)}</ul>
     </div>)}
+    {graph.evidence && <div className="graph-execution">
+      <h4>Evidence grounding</h4>
+      <p>{graph.evidence.candidateCount ?? "Unknown"} candidates · {graph.evidence.rejectedCandidateIndices.length} structurally rejected
+        {" · "}{graph.evidence.rejectedGroundingIndices.length} failed grounding</p>
+      <p>{graph.evidence.coverage.map(({shiftId, status}) => shiftId + " " + status.toLowerCase()).join(" · ")}</p>
+    </div>}
     {graph.issues.length > 0 && <details className="missing-list">
       <summary>Execution issues <ChevronDown size={14}/></summary>
       <ul>{graph.issues.map((issue, index) => <li key={index}>{issue}</li>)}</ul>
@@ -84,7 +94,7 @@ function GraphInspector({ source }: { source: GraphSource }) {
   </section>;
 }
 
-function Result({ data, edit }: {data: ReviewResponse; edit: () => void}) {
+export function Result({ data, edit }: {data: ReviewResponse; edit?: () => void}) {
   const { input, review, receipt } = data;
   const [focused, setFocused] = useState(review.timeline.find(s=>s.obligations.some(o=>o.omitted))?.shiftId ?? review.timeline.at(-1)?.shiftId);
   const focus = review.timeline.find(s=>s.shiftId === focused);
@@ -110,7 +120,7 @@ function Result({ data, edit }: {data: ReviewResponse; edit: () => void}) {
       <div className="verdict-body"><div className="eyebrow">PROPOSED ACTION / ADVISORY</div><h2>{copy.title}</h2><p className="proposed">{input.action.description}</p><p>{copy.text}</p>{review.actionReview.blockingObligationIds.length > 0 && <p className="action-blockers">Blocks this action: {review.obligations.filter(o => review.actionReview.blockingObligationIds.includes(o.id)).map(o => o.equipmentId + (o.permitId ? " / " + o.permitId : "")).join(", ")}</p>}</div>
       <div className="verdict-tools"><Badge tone={copy.theme}>{label(review.verdict)}</Badge><button className="button secondary small" onClick={download}><ArrowDownToLine size={15}/> JSON receipt</button></div>
     </div>
-    <div className="source-bar"><span><i/> {graph ? graphSourceLabel(graph) : fixture ? "Synthetic annotations · No SERV request" : (provider?.cacheHit ? "Cached SERV extraction · " : provider?.attempted ? "SERV extraction · " : "No new SERV request · ") + label(provider?.status ?? "unavailable").toLowerCase()}</span><button className="inline-button" onClick={edit}>Edit inputs <ArrowRight size={14}/></button></div>
+    <div className="source-bar"><span><i/> {graph ? graphSourceLabel(graph) : fixture ? "Synthetic annotations · No SERV request" : (provider?.cacheHit ? "Cached direct SERV extraction · " : provider?.attempted ? "Direct SERV extraction · " : "No new SERV request · ") + label(provider?.status ?? "unavailable").toLowerCase()}</span>{edit && <button className="inline-button" onClick={edit}>Edit inputs <ArrowRight size={14}/></button>}</div>
     {graph && <GraphInspector source={graph}/>}
     <div className="result-grid">
       <section className="panel timeline-panel">

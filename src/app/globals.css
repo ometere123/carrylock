@@ -66,3 +66,21 @@
 .graph-nodes li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
 .graph-nodes li>div{min-width:0}
 .graph-nodes strong,.graph-nodes li>div>span{display:block}
+.judge-page h1{max-width:17ch}
+.judge-step{margin-top:22px}
+.judge-step h2,.adversarial-card h2{font-size:20px;margin:0 0 8px}
+.judge-step>p,.adversarial-card p,.adversarial-card li,.proof-details li{color:var(--secondary)}
+.judge-step>.review-actions{margin:12px 0}
+.judge-comparison{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.judge-comparison span{padding:7px 10px;border:1px solid var(--line);border-radius:5px;color:var(--secondary)}
+.judge-comparison strong{margin-left:5px;color:var(--accent)}
+.adversarial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.adversarial-card li,.proof-details li{margin-bottom:6px;overflow-wrap:anywhere}
+.proof-table{margin:14px 0;overflow:auto}
+.proof-table table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+.proof-table caption{padding:10px 12px;color:var(--secondary);text-align:left}
+.proof-table th,.proof-table td{padding:8px 12px;vertical-align:top;border-top:1px solid var(--line)}
+.proof-pending{color:var(--review);min-width:105px}
+.proof-details{margin:14px 0}
+@media(max-width:580px){.header-inner{height:auto;min-height:61px;flex-wrap:wrap;gap:0;padding-block:8px}.header-inner nav{width:100%;gap:15px}.header-inner nav a{padding-block:7px}}
+@media(max-width:490px){.adversarial-grid{grid-template-columns:1fr}.proof-table th,.proof-table td{padding:6px}}

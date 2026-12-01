@@ -196,6 +196,53 @@ async function verifyGraphInspector() {
   }
 }
 
+async function verifyCompetitionPages() {
+  const competition = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+  const target = await competition.newPage();
+  const routeOrigin = new URL(origin).origin;
+  let externalRequests = 0;
+  target.on("pageerror", error => errors.push(error.message));
+  await competition.route("**/*", route => {
+    if (new URL(route.request().url()).origin === routeOrigin) return route.continue();
+    externalRequests++;
+    return route.abort();
+  });
+  try {
+    const started = Date.now();
+    await visit(target, "/judge", "The valve went missing from the notes.");
+    await target.getByText("Missing from handover", { exact: true }).waitFor();
+    const live = target.getByRole("button", { name: "Run live graph" });
+    await target.getByText(/Live Graph Sharding is unavailable/).waitFor();
+    assert.equal(await live.isEnabled(), false);
+    await target.getByRole("button", { name: "Run offline review" }).click();
+    await target.getByRole("region", { name: "Review results" }).getByText("HOLD", { exact: true }).waitFor();
+    await target.getByText(/Synthetic annotations.*No SERV request/).waitFor();
+    await target.getByRole("link", { name: "See measured proof" }).click();
+    await target.getByRole("heading", { name: "Measure the review." }).waitFor();
+    await target.getByRole("cell", { name: "24 / 24", exact: true }).first().waitFor();
+    await target.getByText("Awaiting beta access and metered runs", { exact: true }).waitFor();
+    const judgeToProofMs = Date.now() - started;
+    await visit(target, "/break", "Try to break the advisory.");
+    const checks = target.getByRole("button", { name: /Run check for/ });
+    assert.equal(await checks.count(), 6);
+    for (const button of await checks.all()) {
+      await button.click();
+      await button.locator("..").getByText("PASS", { exact: true }).waitFor();
+    }
+    await capture("adversarial-checks.png", target);
+    await target.setViewportSize({ width: 320, height: 844 });
+    for (const [route, heading] of [["/judge", "The valve went missing from the notes."], ["/proof", "Measure the review."], ["/break", "Try to break the advisory."]]) {
+      await visit(target, route, heading);
+      await checkOverflow(target, 320, route);
+      await capture(route.slice(1) + "-mobile.png", target);
+    }
+    assert.equal(externalRequests, 0);
+    verified.competition = { judgeToProofMs, checksPassed: 6, externalRequests };
+  } finally {
+    await competition.close();
+  }
+}
+
 try {
   await rejectNonFixturePosts(page);
   const routes = [
@@ -319,6 +366,7 @@ try {
 
   if (checkCustomEditor) await verifyCustomEditor(page);
   if (process.env.CARRYLOCK_CHECK_GRAPH === "1") await verifyGraphInspector();
+  if (process.env.CARRYLOCK_CHECK_COMPETITION === "1") await verifyCompetitionPages();
 
   assert.deepEqual(errors, [], "Unexpected JavaScript page errors");
   await writeFile(resolve(artifactDir, "smoke-results.json"), JSON.stringify(verified, null, 2) + "\n");

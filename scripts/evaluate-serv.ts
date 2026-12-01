@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { reconcile } from "../src/lib/engine";
 import { FIXTURE_VERSION, type Fixture } from "../src/lib/fixtures";
 import { extractWithServ, PROMPT_VERSION, REVISED_PROMPT_VERSION, SCHEMA_VERSION, SERV_MODEL, type ServPipeline } from "../src/lib/serv";
-import { inspectLocalEvaluationBudget } from "../src/lib/serv-budget";
+import { budgetAccount, inspectLocalEvaluationBudget } from "../src/lib/serv-budget";
 import { PASSAGE_PROMPT_VERSION, PASSAGE_SCHEMA_VERSION } from "../src/lib/serv-passages";
 import type { Event } from "../src/lib/types";
 import previous from "../docs/serv-run-2026-11-15T23-28-52Z.json";
@@ -113,7 +113,7 @@ async function main() {
 
   const key = process.env.SERV_API_KEY?.trim();
   const credits = Number(process.env.SERV_EVAL_VERIFIED_CREDITS_USD);
-  const ceiling = Number(process.env.SERV_MAX_SPEND_USD);
+  const ceiling = Number(budgetAccount() === "expansion" ? process.env.SERV_EXPANSION_MAX_SPEND_USD : process.env.SERV_MAX_SPEND_USD);
   const pipelineOption = process.argv.find(arg => arg.startsWith("--pipeline="))?.slice(11) ?? "v2";
   if (pipelineOption !== "v2" && pipelineOption !== "v2.2" && pipelineOption !== "v3") throw new Error("Unknown pipeline");
   const pipeline: ServPipeline = pipelineOption;
@@ -130,7 +130,9 @@ async function main() {
     try {
       ledger = await inspectLocalEvaluationBudget();
       const spend = ledger.spendMicros / 1_000_000;
-      if (ledger.calls < 18 || ledger.spendMicros < 262_480) blockers.push("The local ledger omits previously recorded attempts or spending.");
+      if (ledger.account === "legacy" && (ledger.calls < 18 || ledger.spendMicros < 262_480)) {
+        blockers.push("The local ledger omits previously recorded attempts or spending.");
+      }
       if (ledger.regularRemaining < 1) blockers.push("The local regular allowance is exhausted.");
       if (ceiling <= spend || ceiling - spend > credits + 0.000001) blockers.push("The local ceiling exceeds the verified remaining allowance or has no headroom.");
     } catch {

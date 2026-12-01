@@ -7,11 +7,12 @@ export function Brand() {
   </Link>;
 }
 
-export function SiteHeader({ current = "home" }: {current?: "home"|"app"|"methodology"}) {
+export function SiteHeader({ current = "home" }: {current?: "home"|"app"|"methodology"|"judge"|"proof"|"break"}) {
   return <header className="site-header"><div className="shell header-inner">
     <Brand/><nav aria-label="Main navigation">
       <Link aria-current={current === "app" ? "page" : undefined} href="/app">Workspace</Link>
       <Link aria-current={current === "methodology" ? "page" : undefined} href="/methodology">Methodology</Link>
+      <Link aria-current={current === "judge" ? "page" : undefined} href="/judge">Judge demo</Link>
     </nav><span className="edition"><i/> SERV HACKATHON 02</span>
   </div></header>;
 }

@@ -15,6 +15,8 @@ const BASELINE_MICROS = 262_480;
 const HOUR_MS = 3_600_000;
 const PENDING_MS = 75_000;
 const LOCK_TIMEOUT_MS = 3_000;
+const LEGACY_REDIS_KEY = "carrylock:serv-budget:v1";
+const EXPANSION_REDIS_KEY = "carrylock:serv-budget:expansion:v1";
 
 
 type Pending = { id: string; expires: number; reservedMicros: number; callUnits?: number };
@@ -61,7 +63,29 @@ function configuredNumber(value: string | undefined, fallback: number) {
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
 }
 
+export function budgetAccount(): "legacy" | "expansion" {
+  const account = process.env.SERV_BUDGET_ACCOUNT?.trim() || "legacy";
+  if (account === "legacy" || account === "expansion") return account;
+  throw new Error("Unknown SERV budget account.");
+}
+
+function totalCallLimit(shared: boolean) {
+  return Math.floor(budgetAccount() === "expansion"
+    ? configuredNumber(process.env.SERV_EXPANSION_MAX_CALLS, 0)
+    : shared ? configuredNumber(process.env.SERV_SHARED_MAX_CALLS, 0)
+      : configuredNumber(process.env.SERV_DEV_MAX_CALLS, DEFAULT_TOTAL_CALLS));
+}
+
+function spendLimitUsd() {
+  return budgetAccount() === "expansion"
+    ? configuredNumber(process.env.SERV_EXPANSION_MAX_SPEND_USD, 0)
+    : configuredNumber(process.env.SERV_MAX_SPEND_USD, DEFAULT_MAX_SPEND_USD);
+}
+
 function initialLedger(shared: boolean): Ledger {
+  if (budgetAccount() === "expansion") {
+    return { version: 1, calls: 0, spendMicros: 0, clients: {}, pending: {}, cache: {}, records: [] };
+  }
   const calls = Math.max(shared ? BASELINE_CALLS : 0, Math.ceil(configuredNumber(process.env.SERV_BUDGET_USED_CALLS, BASELINE_CALLS)));
   const spendMicros = Math.max(shared ? BASELINE_MICROS : 0,
     Math.ceil(configuredNumber(process.env.SERV_BUDGET_USED_USD, BASELINE_MICROS / 1_000_000) * 1_000_000));
@@ -88,19 +112,22 @@ function readLedger(raw: string | null, shared = false): Ledger {
 }
 
 function redisConfig() {
-  const address = process.env.SERV_BUDGET_REDIS_URL?.trim();
-  const token = process.env.SERV_BUDGET_REDIS_TOKEN?.trim();
+  const expansion = budgetAccount() === "expansion";
+  const address = (expansion ? process.env.SERV_EXPANSION_REDIS_URL : process.env.SERV_BUDGET_REDIS_URL)?.trim();
+  const token = (expansion ? process.env.SERV_EXPANSION_REDIS_TOKEN : process.env.SERV_BUDGET_REDIS_TOKEN)?.trim();
   if (!address || !token) return null;
+  const legacyKey = process.env.SERV_BUDGET_REDIS_KEY?.trim() || LEGACY_REDIS_KEY;
+  if (legacyKey === EXPANSION_REDIS_KEY) throw new Error("The legacy and expansion ledger keys must be distinct.");
   const url = new URL(address);
   if (url.protocol !== "https:" || url.username || url.password) throw new Error("Invalid SERV budget store URL.");
-  return { url, token };
+  return { url, token, ledgerKey: expansion ? EXPANSION_REDIS_KEY : legacyKey };
 }
 
 async function withRedisLedger<T>(
   config: NonNullable<ReturnType<typeof redisConfig>>,
   operation: (ledger: Ledger) => T,
 ): Promise<T> {
-  const ledgerKey = process.env.SERV_BUDGET_REDIS_KEY?.trim() || "carrylock:serv-budget:v1";
+  const { ledgerKey } = config;
   const lockKey = ledgerKey + ":lock";
   const token = randomUUID();
 
@@ -152,7 +179,11 @@ function missingFile(error: unknown) {
 }
 
 async function withLocalLedger<T>(operation: (ledger: Ledger) => T): Promise<T> {
-  const ledgerPath = resolve(/* turbopackIgnore: true */ process.env.SERV_BUDGET_LEDGER_PATH || ".carrylock/serv-ledger.json");
+  const legacyPath = resolve(/* turbopackIgnore: true */ process.env.SERV_BUDGET_LEDGER_PATH || ".carrylock/serv-ledger.json");
+  const expansionPath = resolve(/* turbopackIgnore: true */ process.env.SERV_EXPANSION_LEDGER_PATH || ".carrylock/serv-expansion-ledger.json");
+  const ledgerPath = budgetAccount() === "expansion" ? expansionPath : legacyPath;
+  const pathKey = (path: string) => process.platform === "win32" ? path.toLowerCase() : path;
+  if (pathKey(expansionPath) === pathKey(legacyPath)) throw new Error("The legacy and expansion ledger paths must be distinct.");
   const lockPath = ledgerPath + ".lock";
   const ledgerDirectory = dirname(ledgerPath);
   await mkdir(/* turbopackIgnore: true */ ledgerDirectory, { recursive: true });
@@ -195,7 +226,11 @@ async function withLedger<T>(operation: (ledger: Ledger) => T): Promise<T> {
 
 export function canEnforceLiveBudget(): boolean {
   try {
-    if (redisConfig()) return configuredNumber(process.env.SERV_SHARED_MAX_CALLS, 0) > 0;
+    const shared = redisConfig() !== null;
+    if (budgetAccount() === "expansion") {
+      return (shared || process.env.VERCEL !== "1") && totalCallLimit(shared) > RESERVED_CALLS && spendLimitUsd() > 0;
+    }
+    if (shared) return totalCallLimit(true) > 0;
     return process.env.VERCEL !== "1";
   } catch {
     return false;
@@ -205,10 +240,10 @@ export function canEnforceLiveBudget(): boolean {
 export async function inspectLocalEvaluationBudget() {
   if (process.env.VERCEL === "1" || redisConfig()) throw new Error("Local evaluation requires the locked local ledger.");
   return withLocalLedger(ledger => ({
+    account: budgetAccount(),
     calls: ledger.calls,
     spendMicros: ledger.spendMicros,
-    regularRemaining: Math.max(0, Math.floor(configuredNumber(process.env.SERV_DEV_MAX_CALLS, DEFAULT_TOTAL_CALLS))
-      - RESERVED_CALLS - ledger.calls),
+    regularRemaining: Math.max(0, totalCallLimit(false) - RESERVED_CALLS - ledger.calls),
   }));
 }
 
@@ -296,9 +331,7 @@ async function reserveCall<T>(
           : "An identical request has unresolved accounting. No provider retry was sent.",
       };
       const shared = redisConfig() !== null;
-      const totalCalls = Math.floor(shared
-        ? configuredNumber(process.env.SERV_SHARED_MAX_CALLS, 0)
-        : configuredNumber(process.env.SERV_DEV_MAX_CALLS, DEFAULT_TOTAL_CALLS));
+      const totalCalls = totalCallLimit(shared);
       const callLimit = finalDemo ? totalCalls : Math.max(0, totalCalls - RESERVED_CALLS);
       if (ledger.calls + callUnits > callLimit) {
         return { kind: "blocked", reason: finalDemo
@@ -310,7 +343,7 @@ async function reserveCall<T>(
       if (clientCalls.length >= hourlyLimit) {
         return { kind: "blocked", reason: "This client has reached its limit of " + hourlyLimit + " live requests in one hour." };
       }
-      const spendLimit = configuredNumber(process.env.SERV_MAX_SPEND_USD, DEFAULT_MAX_SPEND_USD) * 1_000_000;
+      const spendLimit = spendLimitUsd() * 1_000_000;
       if (ledger.spendMicros + reservedMicros > spendLimit) {
         return { kind: "blocked", reason: "The SERV spending budget does not have capacity for this request." };
       }
