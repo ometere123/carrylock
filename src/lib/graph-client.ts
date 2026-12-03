@@ -200,7 +200,7 @@ function inspectResponsesTrace(executions: GraphExecution[], pins: GraphPins, tr
 }
 
 export async function runGraphReview(
-  client: GraphClient, request: GraphRunRequest, requestSignal?: AbortSignal,
+  client: GraphClient, request: GraphRunRequest, requestSignal?: AbortSignal, timeoutMs = 35_000,
 ): Promise<GraphReview> {
   const unavailable = (issue: string, attempted = false) => {
     const result = graphUnavailable(request.input, issue, client.kind);
@@ -211,7 +211,7 @@ export async function runGraphReview(
     return graphUnavailable(request.input, "Graph test doubles are restricted to offline development and tests.");
   }
 
-  const timeout = AbortSignal.timeout(35_000);
+  const timeout = AbortSignal.timeout(timeoutMs);
   const signal = requestSignal ? AbortSignal.any([requestSignal, timeout]) : timeout;
   if (signal.aborted) return unavailable("The graph review was cancelled before execution started.");
   let reply: GraphReply;

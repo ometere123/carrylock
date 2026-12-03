@@ -66,11 +66,15 @@ function completeText(body: z.infer<typeof responseSchema>): string | null {
 export class OpenServGraphClient implements GraphClient {
   readonly kind = "openserv";
 
-  constructor(private readonly apiKey: string, private readonly fetchResponse = globalThis.fetch) {}
+  constructor(
+    private readonly apiKey: string,
+    private readonly fetchResponse = globalThis.fetch,
+    private readonly evidenceTimeoutMs = 20_000,
+  ) {}
 
   private async invoke(stage: GraphExecution["stage"], pin: NonNullable<GraphPins[typeof stage]>, instructions: string, signal: AbortSignal) {
     if (!savedGraphId.test(pin.id)) throw new Error("Invalid saved graph ID.");
-    signal = AbortSignal.any([signal, AbortSignal.timeout(stage === "evidence" ? 20_000 : 12_000)]);
+    signal = AbortSignal.any([signal, AbortSignal.timeout(stage === "evidence" ? this.evidenceTimeoutMs : 12_000)]);
     const started = performance.now();
     const response = await this.fetchResponse(endpoint, {
       method: "POST",

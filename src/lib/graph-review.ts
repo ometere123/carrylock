@@ -12,9 +12,10 @@ type GraphConfiguration = {
   // Set from a verified bound including all billable features and the longest allowed path.
   reservationMicros: (request: ReturnType<typeof graphRequest>) => number;
   maxModelCalls?: number;
+  timeoutMs?: number;
 };
 
-function verifiedGraphConfiguration(): GraphConfiguration | null {
+function verifiedGraphConfiguration(localEvaluation: boolean): GraphConfiguration | null {
   if (process.env.SERV_BUDGET_ACCOUNT?.trim() !== "expansion") return null;
   const apiKey = process.env.SERV_API_KEY?.trim();
   const evidenceId = process.env.SERV_GRAPH_EVIDENCE_ID?.trim() ?? "";
@@ -37,12 +38,18 @@ function verifiedGraphConfiguration(): GraphConfiguration | null {
   if (advisoryId) pins.advisory = {
     id: advisoryId, version: advisoryRevision, ...(advisoryInput === "native-v1" ? { input: advisoryInput } : {}),
   };
-  return { apiKey, pins, client: new OpenServGraphClient(apiKey), maxModelCalls, reservationMicros: () => reservationMicros };
+  const client = localEvaluation
+    ? new OpenServGraphClient(apiKey, globalThis.fetch, 105_000)
+    : new OpenServGraphClient(apiKey);
+  return {
+    apiKey, pins, client, maxModelCalls, reservationMicros: () => reservationMicros,
+    timeoutMs: localEvaluation ? 120_000 : undefined,
+  };
 }
 
-function liveConfiguration() {
+function liveConfiguration(localEvaluation = false) {
   if (!liveGraphRuntimeAllowed()) return null;
-  return verifiedGraphConfiguration();
+  return verifiedGraphConfiguration(localEvaluation);
 }
 
 function liveGraphRuntimeAllowed() {
@@ -70,7 +77,7 @@ export async function reviewGraphForWeb(input: ReviewInput, request: Request, sy
 }
 
 export async function reviewGraphForEvaluation(input: ReviewInput, batch: string): Promise<GraphReview> {
-  const config = liveConfiguration();
+  const config = liveConfiguration(true);
   if (!config || process.env.VERCEL === "1") throw new Error("Local metered Graph Sharding is not configured.");
   return reviewMeteredGraph(input, new Request("http://localhost/api/review"), config, batch);
 }
@@ -103,7 +110,7 @@ export async function reviewMeteredGraph(
     };
   }
 
-  const result = await runGraphReview(config.client, execution, request.signal);
+  const result = await runGraphReview(config.client, execution, request.signal, config.timeoutMs);
   const graph = result.source.graph;
   const nodes = graph.traceComplete ? graph.executions.flatMap(run => run.nodes).filter(node => node.status !== "skipped") : null;
   const callUnits = !graph.attempted ? 0 : nodes?.filter(node => node.type !== "script").length ?? null;
