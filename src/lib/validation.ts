@@ -87,6 +87,11 @@ const strictObject = (properties: Record<string, unknown>) => ({
 });
 const list = (items: Record<string, unknown>) => ({ type: "array", items });
 
+export const graphEvidenceInputJsonSchema = strictObject({
+  shifts: list(strictObject({ id: string, label: string, notes: string })),
+  equipment: list(strictObject({ id: string, aliases: list(string), permitIds: list(string) })),
+});
+
 export const servResponseFormat = {
   type: "json_schema",
   json_schema: {

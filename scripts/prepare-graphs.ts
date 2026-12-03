@@ -6,7 +6,7 @@ import { buildExtractionRequest } from "../src/lib/extraction";
 import { getFixture } from "../src/lib/fixtures";
 import { triageLabels } from "../src/lib/graph-steps";
 import { hashInput } from "../src/lib/receipt";
-import { servResponseFormat } from "../src/lib/validation";
+import { graphEvidenceInputJsonSchema, servResponseFormat } from "../src/lib/validation";
 
 export async function bundleAdvisoryScript() {
   const result = await build({
@@ -41,13 +41,14 @@ async function main() {
   await mkdir(output, { recursive: true });
   const files = {
     "evidence-system-prompt.txt": prompt,
+    "evidence-input-schema.json": JSON.stringify(graphEvidenceInputJsonSchema, null, 2),
     "evidence-output-schema.json": schemaText,
     "evidence-synthetic-smoke.json": request.messages[1].content,
     "advisory-decision-prompt.txt": advisoryPrompt,
     "advisory-output-schema.json": JSON.stringify(advisorySchema, null, 2),
     "advisory-script.js": script,
     "local-revisions.json": JSON.stringify({
-      evidence: hashInput([prompt, schema]),
+      evidence: hashInput([prompt, graphEvidenceInputJsonSchema, schema]),
       advisorySignals: hashInput([advisoryPrompt, advisorySchema]),
       advisoryNative: hashInput([advisoryPrompt, advisorySchema, script]),
     }, null, 2),
