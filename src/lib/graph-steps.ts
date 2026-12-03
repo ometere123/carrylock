@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { reconcile } from "./engine";
 import { decodeExtraction, recoverCandidateQuotes } from "./extraction";
-import { groundedShiftEvent } from "./grounding";
+import { groundedShiftEvent, mentionsEquipment, mentionsIdentifier } from "./grounding";
 import type { Event, Review, ReviewInput, Verdict } from "./types";
 
 export const triageLabels = ["escalate", "request_register_record", "human_review"] as const;
@@ -30,6 +30,28 @@ export function needsTriage(review: Review): boolean {
   ) || review.events.some(event => event.confidence === "LOW") || review.actionReview.unresolvedObligationIds.length > 0;
 }
 
+// Coverage is the model's claim. Compare common restriction wording with verbatim,
+// grounded candidates even when the model reports COMPLETE for every shift.
+export function uncoveredRestrictionIssues(input: ReviewInput, events: Event[]): string[] {
+  const grounded = events.flatMap(event => groundedShiftEvent(input, event) ?? []);
+  const cue = /\b(?:isolated|locked out|tagged out|unavailable|out of service|(?:removed|out) for inspection|reinstatement pending|not (?:yet )?reinstated|active (?:maintenance )?bypass|bypass(?:ed| (?:is )?(?:still )?active)|(?:permit\s+)?(?:suspended|on hold)|restriction (?:active|remains)|isolation status (?:is )?unknown)\b/gi;
+  return input.shifts.flatMap(shift => {
+    const candidates = grounded.filter(event => event.shiftId === shift.id && event.status !== "CLOSURE_CLAIM");
+    const uncovered = shift.notes.split(/\r?\n|(?<=[.!?;])\s+/).some(statement =>
+      [...statement.matchAll(cue)].some(([phrase]) =>
+        input.equipment.some(equipment => {
+          const permits = equipment.permitIds.filter(permit => mentionsIdentifier(statement, permit));
+          return (mentionsEquipment(input, statement, equipment) || permits.length > 0) &&
+            !candidates.some(event => event.equipmentId === equipment.id &&
+              (!permits.length || (event.permitId !== null && permits.includes(event.permitId))) &&
+              statement.includes(event.quote) && event.quote.toLowerCase().includes(phrase.toLowerCase()));
+        }),
+      ),
+    );
+    return uncovered ? ["Shift " + shift.id + " contains a restriction phrase without a grounded restriction candidate."] : [];
+  });
+}
+
 export type AdvisoryGuard = {
   engineVerdict: Verdict;
   finalVerdict: Verdict;
@@ -46,13 +68,14 @@ export function guardGraphAdvisory(
   extractionIssues: string[],
   executionIssues: string[],
   triage: unknown,
+  triageConfigured = true,
 ): { review: Review; guard: AdvisoryGuard; issues: string[] } {
   const baseline = reconcile(input, events, { issues: extractionIssues });
   const issues = [...executionIssues];
-  let triageStatus: AdvisoryGuard["triageStatus"] = "not_needed";
+  let triageStatus: AdvisoryGuard["triageStatus"] = triageConfigured ? "not_needed" : "not_run";
   let label: TriageLabel | null = null;
   const ambiguous = needsTriage(baseline);
-  if (triage != null || ambiguous) {
+  if (triage != null || (triageConfigured && ambiguous)) {
     const parsed = triageSchema.safeParse(triage);
     if (triage == null) triageStatus = "missing";
     else if (!ambiguous) triageStatus = "unexpected";

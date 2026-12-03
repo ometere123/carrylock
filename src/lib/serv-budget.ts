@@ -35,7 +35,7 @@ type CallRecord = {
   estimatedListUsd?: number | null;
   reportedUsd?: number | null;
   callUnits?: number;
-  accounting?: "settled" | "unconfirmed";
+  accounting?: "settled" | "bounded" | "unconfirmed";
 };
 type CacheEntry = { expires: number } & ({ sealed: string } | { result: ServResult });
 type Ledger = {
@@ -382,9 +382,9 @@ export function reserveServCall(
 }
 
 export function reserveGraphCall(
-  hash: string, client: string, finalDemo: boolean, reservedMicros: number, apiKey: string,
+  hash: string, client: string, finalDemo: boolean, reservedMicros: number, apiKey: string, callUnits = 2,
 ) {
-  return reserveCall(hash, client, finalDemo, reservedMicros, "CarryLock Graph Sharding", apiKey, 2, value => {
+  return reserveCall(hash, client, finalDemo, reservedMicros, "CarryLock Graph Sharding", apiKey, callUnits, value => {
     const result = value as GraphReview;
     if (result?.source?.mode !== "graph" || !result.source.graph.executions.length) {
       throw new Error("Invalid cached graph execution.");
@@ -395,11 +395,12 @@ export function reserveGraphCall(
 
 export async function settleGraphCall(
   hash: string, reservation: Pending, result: GraphReview, apiKey: string,
-  billing: { costMicros: number | null; callUnits: number | null },
+  billing: { costMicros: number | null; callUnits: number | null; bounded?: boolean },
 ) {
   if (result.source.mode === "graph_test_double" ||
       (billing.costMicros !== null && !nonnegativeInteger(billing.costMicros)) ||
-      (billing.callUnits !== null && !nonnegativeInteger(billing.callUnits))) {
+      (billing.callUnits !== null && !nonnegativeInteger(billing.callUnits)) ||
+      (billing.bounded && (result.source.mode !== "graph" || billing.costMicros !== null || billing.callUnits !== null))) {
     throw new Error("Invalid graph settlement.");
   }
   await withLedger((ledger) => {
@@ -415,11 +416,11 @@ export async function settleGraphCall(
     record.status = result.source.graph.status;
     record.callUnits = chargedCalls;
     record.reportedUsd = billing.costMicros === null ? null : billing.costMicros / 1_000_000;
-    record.accounting = settled ? "settled" : "unconfirmed";
-    if (settled) delete ledger.pending[hash];
+    record.accounting = settled ? "settled" : billing.bounded ? "bounded" : "unconfirmed";
+    if (settled || billing.bounded) delete ledger.pending[hash];
     else ledger.pending[hash] = { ...pending, reservedMicros: chargedMicros, callUnits: chargedCalls };
 
-    if (settled && result.source.mode === "graph") {
+    if ((settled || billing.bounded) && result.source.mode === "graph") {
       ledger.cache[hash] = { expires: Date.now() + HOUR_MS, sealed: sealCache(result, hash, apiKey) };
     }
   });

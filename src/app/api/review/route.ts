@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { reconcile } from "../../../lib/engine";
 import { getFixture } from "../../../lib/fixtures";
-import { canRunLiveGraph, reviewGraphForWeb } from "../../../lib/graph-review";
+import { canRunCustomLiveGraph, canRunLiveGraph, reviewGraphForWeb } from "../../../lib/graph-review";
 import { createReceipt, type ReviewResponse } from "../../../lib/receipt";
 import { canRunLiveReview, extractForWeb, SERV_MODEL } from "../../../lib/serv";
 import { canEnforceLiveBudget } from "../../../lib/serv-budget";
@@ -60,6 +60,7 @@ async function readJson(request: Request): Promise<unknown> {
 export function GET() {
   return NextResponse.json({
     liveEnabled: canRunLiveReview(), budgetReady: canEnforceLiveBudget(), model: SERV_MODEL, graphReady: canRunLiveGraph(),
+    graphCustomReady: canRunCustomLiveGraph(),
   }, responseOptions);
 }
 
@@ -97,7 +98,7 @@ export async function POST(request: Request) {
     input = parsed.data.input;
   }
   if (parsed.data.mode === "graph") {
-    const { review, events, source } = await reviewGraphForWeb(input, request);
+    const { review, events, source } = await reviewGraphForWeb(input, request, "scenarioId" in parsed.data);
     const receipt = createReceipt(input, review, source, events);
     return NextResponse.json<ReviewResponse>({ input, review, receipt }, responseOptions);
   }

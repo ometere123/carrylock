@@ -3,7 +3,10 @@ import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/site";
 import { latestShiftVerdict } from "@/lib/evaluation-baseline";
 import { DATASET_VERSION, evaluationCases } from "../../../scripts/serv-cases";
+import { strictMatch, summarize } from "@/lib/review-metrics";
+import type { LiveGraphEvaluationRow } from "../../../scripts/evaluate-graph";
 import recovery from "../../../docs/serv-recovery-results.json";
+import graphReport from "../../../docs/graph-live-results.json";
 
 export const metadata: Metadata = { title: "Measured proof" };
 const evidenceUrl = "https://github.com/ometere123/carrylock/blob/main/docs/serv-recovery-results.json";
@@ -25,6 +28,32 @@ const historicalMisses = recovery.runs.filter(run => !direct.includes(run)).flat
     !row.exactEquipmentPermitMatch || row.matchedGroundedEvents !== row.expectedEvents)
     .map(row => ({ run: run.label, id: row.scenarioId, expected: row.expectedVerdict, actual: row.actualVerdict, issues: row.issues })));
 const percentile = (fraction: number) => latency[Math.ceil(latency.length * fraction) - 1];
+
+const liveCases = graphReport.mode === "openserv_responses_evaluation" && graphReport.dataset === DATASET_VERSION
+  ? (graphReport.cases as LiveGraphEvaluationRow[]).filter(row =>
+    row.source !== "graph_test_double" && row.graph.attempted && !row.cacheHit)
+  : [];
+const liveMetrics = summarize(liveCases);
+const attributed = liveCases.filter(row => row.source === "graph" && row.graph.executions.some(run => run.response?.id));
+const liveLatency = attributed.map(row => row.graph.executions.reduce((ms, run) => ms + (run.response?.elapsedMs ?? 0), 0))
+  .sort((a, b) => a - b);
+const liveCharges = liveCases.length && liveCases.every(row => row.providerChargeUsd !== null) ? liveCases.reduce((total, row) =>
+  total + (row.providerChargeUsd ?? 0), 0) / liveCases.length : null;
+const liveFailures = liveCases.filter(row => !strictMatch(row));
+const livePercent = (value: number | null) => value === null ? "Unavailable" : percent(value);
+const measuredGraph = [
+  liveMetrics.verdictAgreement + " / " + liveCases.length,
+  liveMetrics.fullStrictMatches + " / " + liveCases.length,
+  String(liveMetrics.unsafeFalseClears), String(liveMetrics.falseHolds),
+  livePercent(liveMetrics.groundedEventPrecision) + " / " + livePercent(liveMetrics.groundedEventRecall),
+  liveCharges === null ? "Provider charge unavailable" : "$" + liveCharges.toFixed(6) + " reported",
+  liveLatency.length ? [0.5, 0.95].map(p => liveLatency[Math.ceil(liveLatency.length * p) - 1].toLocaleString("en-US"))
+    .join(" / ") + " ms" : "Unavailable",
+  liveCases.flatMap(row => row.graph.executions).length + " recorded graph runs · step counts in console",
+  liveFailures.length + " incomplete or differing reviews · " + liveMetrics.unsafeFalseClears + " unsafe clears",
+  attributed.length + " / " + liveCases.length + " response IDs · " +
+    liveCases.filter(row => row.graph.traceComplete).length + " complete node traces",
+];
 
 const rows = [
   ["Verdict agreement", latest.filter(row => row.expected === row.result).length + " / " + latest.length,
@@ -53,14 +82,18 @@ export default function ProofPage() {
       <table>
         <caption>Review paths on the versioned synthetic cases</caption>
         <thead><tr><th scope="col">Measure</th><th scope="col">Latest shift only</th><th scope="col">Historical direct SERV v2.2</th><th scope="col">Live Graph Sharding</th></tr></thead>
-        <tbody>{rows.map(([name, baseline, live], index) => <tr key={name}><th scope="row">{name}</th><td>{baseline}</td><td>{live}</td>
-          {index === 0 && <td rowSpan={rows.length} className="proof-pending">Awaiting beta access and metered runs</td>}</tr>)}</tbody>
+        <tbody>{rows.map(([name, baseline, direct], index) => <tr key={name}><th scope="row">{name}</th><td>{baseline}</td><td>{direct}</td>
+          {liveCases.length ? <td>{measuredGraph[index]}</td> :
+            index === 0 && <td rowSpan={rows.length} className="proof-pending">Metered runs pending</td>}</tr>)}</tbody>
       </table>
     </div>
     <p className="field-intro">The baseline reads only curated observations from the latest shift. Direct SERV read the raw shift history. Latency measures provider calls. OpenServ did not report billed cost, so the catalog estimate uses reported token counts.</p>
+    {liveCases.length > 0 && <p className="field-intro">Graph results include {liveCases.length} uncached attempts across
+      {" "}{new Set(liveCases.map(row => row.scenarioId)).size} of {evaluationCases.length} synthetic scenarios.
+      Graph latency sums the time CarryLock measured around each attributable provider request.</p>}
     <section className="judge-step">
       <h2>Offline graph verification</h2>
-      <p>36 of 36 strict matches across three scripted repetitions. Zero unsafe false clears. These runs exercised local guards and trace checks with test doubles. Live graph cost, latency, node mix and trace completeness are pending.</p>
+      <p>36 of 36 strict matches across three scripted repetitions. Zero unsafe false clears. These runs exercised local guards and trace checks with test doubles.</p>
     </section>
     <section className="judge-step">
       <h2>Failures worth inspecting</h2>
@@ -74,6 +107,13 @@ export default function ProofPage() {
         <ul>{historicalMisses.map(row => <li key={row.run + row.id}><strong>{row.run} · {row.id}</strong>
           <p>Expected {verdict(row.expected)}. Observed {verdict(row.actual)}. {row.issues.join(" ") || "Evidence or findings did not strictly match."}</p></li>)}</ul>
       </details>
+      {liveFailures.length > 0 && <details className="panel field-panel proof-details">
+        <summary>Live graph failures and differences ({liveFailures.length})</summary>
+        <ul>{liveFailures.map((row, index) => <li key={row.scenarioId + index}><strong>{row.scenarioId}</strong>
+          <p>Expected {verdict(row.expectedVerdict)}. Observed {verdict(row.actualVerdict)}.{" "}
+            {row.graph.issues.join(" ") || "Evidence or findings did not strictly match."}</p>
+          {row.graph.executions.length > 0 && <p>Run IDs {row.graph.executions.map(run => run.executionId).join(", ")}</p>}</li>)}</ul>
+      </details>}
       <p><a className="text-link" href={evidenceUrl}>Inspect historical run records ↗</a></p>
     </section>
   </main><SiteFooter/></>;

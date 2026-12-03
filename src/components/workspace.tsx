@@ -63,14 +63,29 @@ function GraphInspector({ source }: { source: GraphSource }) {
       <h3 id="graph-inspector-title">Graph execution</h3>
       <p>{graphSourceLabel(source)} · {graph.status}{graph.accounting && " · accounting " + graph.accounting}
         {" · Trace " + graph.traceIntegrity}</p>
+      {graph.budgetUpperBoundUsd !== undefined && <p>
+        {graph.cacheHit ? "Original budget bound " : "Budget bound "}
+        ${graph.budgetUpperBoundUsd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 })}
+        {" · Provider charge unavailable in this response"}
+      </p>}
       <p>Engine advisory {label(graph.guard.engineVerdict)} · Final advisory {label(graph.guard.finalVerdict)}.
         {graph.guard.triage && " Triage requested " + label(graph.guard.triage) + "."}</p>
     </div>
     {graph.executions.map((run, index) => <div className="graph-execution" key={run.executionId + ":" + index}>
       <h4>{run.name ?? (run.stage === "evidence" ? "Evidence extraction" : "Advisory reconciliation")}</h4>
-      <p>Execution ID <code>{run.executionId}</code>{run.version && " · Version " + run.version}</p>
-      {run.graphId && <p>Graph ID <code>{run.graphId}</code>{run.requestId && <> · Request <code>{run.requestId}</code></>}</p>}
-      <ul className="graph-nodes">{run.nodes.map((node, index) =>
+      <p>Run ID <code>{run.executionId}</code>{run.version && " · Version " + run.version}</p>
+      {run.graphId && <p>{run.response ? "Requested graph ID" : "Graph ID"} <code>{run.graphId}</code>
+        {run.requestId && run.requestId !== run.executionId && <> · Request <code>{run.requestId}</code></>}</p>}
+      {run.response && <>
+        <p>HTTP {run.response.httpStatus} · {run.response.elapsedMs.toLocaleString("en-US")} ms observed by CarryLock
+          {run.response.id && <> · Response <code>{run.response.id}</code></>}</p>
+        <p>Configured revision <code>{run.response.configuredRevision}</code>
+          {run.response.model && run.response.model !== run.graphId && <> · Reported model <code>{run.response.model}</code></>}</p>
+        {run.response.usage && <p>Provider tokens {run.response.usage.inputTokens ?? "—"} in · {run.response.usage.outputTokens ?? "—"} out
+          {run.response.usage.totalTokens !== null && " · " + run.response.usage.totalTokens + " total"}</p>}
+        {run.nodes.length === 0 && <p>Find the step trace and recorded charge under Runs in the <a href="https://console.openserv.ai/graphs" target="_blank" rel="noreferrer">OpenServ console</a> using the run ID.</p>}
+      </>}
+      {run.nodes.length > 0 && <ul className="graph-nodes">{run.nodes.map((node, index) =>
         <li key={node.id + ":" + index}>
           <Badge tone={node.status === "failed" ? "hold" : ""}>{node.type ?? "unknown"}</Badge>
           <div><strong>{node.id}</strong><span>{node.status}{node.model && " · " + node.model}
@@ -79,7 +94,7 @@ function GraphInspector({ source }: { source: GraphSource }) {
             {node.cacheHit === true && " · provider cache hit"}</span>
             {node.usage && <span>Tokens {node.usage.inputTokens ?? "—"} in · {node.usage.outputTokens ?? "—"} out
               {node.usage.totalTokens !== null && " · " + node.usage.totalTokens + " total"}</span>}</div>
-        </li>)}</ul>
+        </li>)}</ul>}
     </div>)}
     {graph.evidence && <div className="graph-execution">
       <h4>Evidence grounding</h4>
@@ -227,7 +242,7 @@ export function Workspace({ walkthrough, recordedEvidence }: { walkthrough?: Rea
   const [draft, setDraft] = useState<ReviewInput>(()=>blank());
   const [editorVersion, bumpEditor] = useState(0);
   const [live, setLive] = useState<boolean|null>(null);
-  const [graphReady, setGraphReady] = useState(false);
+  const [graph, setGraph] = useState({ preset: false, custom: false });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -236,7 +251,7 @@ export function Workspace({ walkthrough, recordedEvidence }: { walkthrough?: Rea
     fetch("/api/review").then(r=>r.ok?r.json():null).then(r=>{
       if (!stale && r) {
         setLive(r.liveEnabled === true && r.budgetReady === true);
-        setGraphReady(r.graphReady === true);
+        setGraph({ preset: r.graphReady === true, custom: r.graphCustomReady === true });
       }
     }).catch(()=>{});
     return ()=>{stale=true;};
@@ -277,13 +292,13 @@ export function Workspace({ walkthrough, recordedEvidence }: { walkthrough?: Rea
         const preset = <button className={"scenario " + (active===s.id?"selected":"")} aria-pressed={active===s.id} disabled={busy} key={s.id} type="button" onClick={()=>run({scenarioId:s.id})}>
           <div className="scenario-meta"><span className="scenario-code">{s.code}</span><span>{s.category}</span><ArrowRight size={16}/></div><strong>{s.title}</strong><span className="scenario-text">{s.text}</span>
         </button>;
-        return graphReady ? <div className="scenario-actions" key={s.id}>
+        return graph.preset ? <div className="scenario-actions" key={s.id}>
           {preset}
           <button type="button" className="button secondary small" aria-label={"Live graph run for " + s.title}
             disabled={busy} onClick={()=>run({scenarioId:s.id, mode:"graph"})}>Live graph run</button>
         </div> : preset;
       })}</div>
-    </section> : <Editor key={editorVersion} initial={draft} live={live} graphReady={graphReady} busy={busy}
+    </section> : <Editor key={editorVersion} initial={draft} live={live} graphReady={graph.custom} busy={busy}
       submit={(input, mode)=>{setDraft(input);void run({input, mode});}}/>}
     {busy && <p className="workspace-message" role="status">Reconciling the supplied evidence…</p>}
     {error && <p className="workspace-message error" role="alert">{error}</p>}

@@ -33,6 +33,8 @@ export class FakeGraphClient implements GraphClient {
     this.requests.push(request);
     await this.options.wait?.(signal);
     signal.throwIfAborted();
+    if (!request.pins.advisory) throw new Error("The two-graph test double requires an advisory graph pin.");
+    const pins = { evidence: request.pins.evidence, advisory: request.pins.advisory };
     const input = inputSchema.parse(request.input);
     const content = this.options.content ?? modelOutput(input, this.options.events ?? []);
     const evidence = prepareGraphEvidence(input, content);
@@ -70,7 +72,7 @@ export class FakeGraphClient implements GraphClient {
       extraction: { content, complete: true },
       triage,
       executions: (["evidence", "advisory"] as const).map((stage, index) => ({
-        stage, name: null, graphId: request.pins[stage].id, version: request.pins[stage].version,
+        stage, name: null, graphId: pins[stage].id, version: pins[stage].version,
         executionId: "test-execution-" + stage + "-" + this.requests.length, requestId: null,
         nodes: index === 0 ? evidenceNodes : advisoryNodes,
       })),

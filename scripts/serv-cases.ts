@@ -1,5 +1,4 @@
 import { getFixture, type Fixture } from "../src/lib/fixtures";
-import type { Event } from "../src/lib/types";
 
 export const DATASET_VERSION = "carrylock.serv-eval.v2.0.0";
 
@@ -69,7 +68,3 @@ export const evaluationCases = [
   }),
   ...heldOut,
 ];
-
-export function eventKey(event: Pick<Event, "shiftId" | "equipmentId" | "permitId" | "type" | "status">) {
-  return JSON.stringify([event.shiftId, event.equipmentId, event.permitId, event.type, event.status]);
-}

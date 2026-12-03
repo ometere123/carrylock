@@ -146,7 +146,7 @@ async function verifyGraphInspector() {
         const actual = await route.fetch();
         const health = await actual.json();
         assert.equal(health.graphReady, false);
-        return route.fulfill({ response: actual, json: { ...health, graphReady: true } });
+        return route.fulfill({ response: actual, json: { ...health, graphReady: true, graphCustomReady: true } });
       }
       const body = request.postDataJSON();
       if (body.mode !== "graph") return route.continue();
@@ -220,7 +220,7 @@ async function verifyCompetitionPages() {
     await target.getByRole("link", { name: "See measured proof" }).click();
     await target.getByRole("heading", { name: "Measure the review." }).waitFor();
     await target.getByRole("cell", { name: "24 / 24", exact: true }).first().waitFor();
-    await target.getByText("Awaiting beta access and metered runs", { exact: true }).waitFor();
+    await target.getByText("Metered runs pending", { exact: true }).waitFor();
     const judgeToProofMs = Date.now() - started;
     await visit(target, "/break", "Try to break the advisory.");
     const checks = target.getByRole("button", { name: /Run check for/ });

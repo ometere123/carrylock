@@ -1,12 +1,17 @@
 import { z } from "zod";
 import { reconcile } from "./engine";
 import { buildExtractionRequest, REVISED_PROMPT_VERSION, SCHEMA_VERSION } from "./extraction";
-import { guardGraphAdvisory, MAX_EXTRACTION_LENGTH, needsTriage, prepareGraphEvidence, type AdvisoryGuard } from "./graph-steps";
+import { guardGraphAdvisory, MAX_EXTRACTION_LENGTH, needsTriage, prepareGraphEvidence, uncoveredRestrictionIssues, type AdvisoryGuard } from "./graph-steps";
 import { hashInput } from "./receipt";
 import type { Event, Review, ReviewInput } from "./types";
 
 const identity = z.string().trim().min(1).max(240);
 const digest = z.string().regex(/^[a-f0-9]{64}$/);
+const usageSchema = z.strictObject({
+  inputTokens: z.number().int().nonnegative().nullable(),
+  outputTokens: z.number().int().nonnegative().nullable(),
+  totalTokens: z.number().int().nonnegative().nullable(),
+});
 const nodeTypes = {
   validate: "script", extract: "agent", decode: "script", reconcile: "script",
   ambiguity: "script", triage: "decision", guard: "script",
@@ -17,11 +22,7 @@ const nodeSchema = z.strictObject({
   status: z.enum(["completed", "failed", "skipped", "unknown"]),
   inputHash: digest.nullable(), outputHash: digest.nullable(),
   latencyMs: z.number().nonnegative().nullable(), model: identity.nullable(),
-  usage: z.strictObject({
-    inputTokens: z.number().int().nonnegative().nullable(),
-    outputTokens: z.number().int().nonnegative().nullable(),
-    totalTokens: z.number().int().nonnegative().nullable(),
-  }).nullable(),
+  usage: usageSchema.nullable(),
   costUsd: z.number().min(0).max(1_000_000).nullable(), cacheHit: z.boolean().nullable(),
 });
 
@@ -29,11 +30,17 @@ const executionSchema = z.strictObject({
   stage: z.enum(["evidence", "advisory"]),
   name: identity.nullable(), graphId: identity.nullable(), version: identity.nullable(),
   executionId: identity, requestId: identity.nullable(), nodes: z.array(z.unknown()).max(32),
+  response: z.strictObject({
+    id: identity.nullable(), model: identity.nullable(), configuredRevision: identity,
+    httpStatus: z.number().int().min(100).max(599), elapsedMs: z.number().nonnegative(),
+    usage: usageSchema.nullable(), completed: z.boolean(),
+  }).optional(),
 });
 
 export type GraphNode = z.infer<typeof nodeSchema>;
 export type GraphExecution = Omit<z.infer<typeof executionSchema>, "nodes"> & { nodes: GraphNode[] };
-export type GraphPins = Record<GraphExecution["stage"], { id: string; version: string }>;
+type GraphPin = { id: string; version: string };
+export type GraphPins = { evidence: GraphPin; advisory?: GraphPin & { input?: "native-v1" } };
 type NodeRole = z.infer<typeof nodeRole>;
 
 type ExtractionRequest = ReturnType<typeof buildExtractionRequest>;
@@ -50,6 +57,8 @@ export type GraphReply = {
   executions: GraphExecution[];
   extraction: { content: string; complete: boolean } | null;
   triage: unknown;
+  transport?: "openserv_responses";
+  issues?: string[];
 };
 
 export interface GraphClient {
@@ -69,7 +78,9 @@ export type GraphAudit = Provenance & {
   status: "completed" | "partial" | "unavailable";
   attempted: boolean;
   cacheHit: boolean;
-  accounting: "settled" | "unconfirmed" | null;
+  accounting: "settled" | "bounded" | "unconfirmed" | null;
+  budgetUpperBoundUsd?: number;
+  responsesComplete?: boolean;
   executions: GraphExecution[];
   evidence: GraphEvidence | null;
   guard: AdvisoryGuard;
@@ -125,7 +136,7 @@ function inspectTrace(
   for (const run of executions) {
     const pin = pins[run.stage];
     if (stages.has(run.stage) || executionIds.has(run.executionId) ||
-        run.graphId !== pin.id || run.version !== pin.version) {
+        !pin || run.graphId !== pin.id || run.version !== pin.version) {
       issues.push("Graph execution identity or version did not match its pinned stage.");
     }
     stages.add(run.stage);
@@ -172,6 +183,22 @@ function inspectTrace(
   };
 }
 
+function inspectResponsesTrace(executions: GraphExecution[], pins: GraphPins, triageNeeded: boolean) {
+  const expected = triageNeeded && pins.advisory ? ["evidence", "advisory"] : ["evidence"];
+  const matching = expected.length === executions.length &&
+    new Set(executions.map(run => run.executionId)).size === executions.length &&
+    executions.every((run, index) => {
+      const pin = pins[run.stage];
+      return run.stage === expected[index] && pin && run.graphId === pin.id &&
+        run.response?.configuredRevision === pin.version && run.nodes.length === 0;
+    });
+  return {
+    issues: matching ? [] : ["The saved graph response did not match the configured execution path."],
+    complete: false,
+    integrity: "incomplete" as const,
+  };
+}
+
 export async function runGraphReview(
   client: GraphClient, request: GraphRunRequest, requestSignal?: AbortSignal,
 ): Promise<GraphReview> {
@@ -202,7 +229,8 @@ export async function runGraphReview(
     if (abort) signal.removeEventListener("abort", abort);
   }
 
-  const executionIssues: string[] = [];
+  const responses = client.kind === "openserv" && reply?.transport === "openserv_responses";
+  const executionIssues: string[] = responses ? [...(reply.issues ?? [])] : [];
   const executions: GraphExecution[] = [];
   const runs = Array.isArray(reply?.executions) ? reply.executions : [];
   if (runs.length > 2) executionIssues.push("The graph returned more executions than requested.");
@@ -229,11 +257,16 @@ export async function runGraphReview(
   if (!hasContent || extraction?.complete !== true) executionIssues.push("Graph extraction was missing, oversized, or truncated.");
   const evidence = hasContent && extraction?.complete === true ? prepareGraphEvidence(request.input, extraction.content) : null;
   const events = evidence?.events ?? [];
-  const extractionIssues = evidence?.issues ?? [];
+  const extractionIssues = [
+    ...(evidence?.issues ?? []),
+    ...(responses && evidence ? uncoveredRestrictionIssues(request.input, events) : []),
+  ];
   const baseline = reconcile(request.input, events, { issues: extractionIssues });
-  const trace = inspectTrace(executions, request.pins, needsTriage(baseline), request.input);
+  const trace = responses ? inspectResponsesTrace(executions, request.pins, Boolean(evidence) && needsTriage(baseline))
+    : inspectTrace(executions, request.pins, needsTriage(baseline), request.input);
   const { review, guard, issues } = guardGraphAdvisory(
     request.input, events, extractionIssues, [...executionIssues, ...trace.issues], reply?.triage,
+    !responses || Boolean(request.pins.advisory),
   );
   const rejectedEvidence = review.findings.some(({ code }) => code === "EVIDENCE_REJECTED");
   const status = !executions.length ? "unavailable" : issues.length || extractionIssues.length || rejectedEvidence ? "partial" : "completed";
@@ -245,6 +278,7 @@ export async function runGraphReview(
         ...provenance(request.extractionRequest), status, attempted: true, cacheHit: false, accounting: null,
         executions, guard, issues: [...extractionIssues, ...issues], traceIntegrity: trace.integrity,
         traceComplete: executionMetadataComplete && trace.complete,
+        ...(responses ? { responsesComplete: executionMetadataComplete && trace.issues.length === 0 } : {}),
         evidence: evidence && {
           candidateCount: evidence.candidateCount, rejectedCandidateIndices: evidence.rejectedCandidateIndices,
           rejectedGroundingIndices: evidence.rejectedGroundingIndices,
