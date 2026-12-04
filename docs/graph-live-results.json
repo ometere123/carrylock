@@ -1,5 +1,154 @@
 {
   "mode": "openserv_responses_evaluation",
   "dataset": "carrylock.serv-eval.v2.0.0",
-  "cases": []
+  "batch": "first-openserv-2026-12-03",
+  "sourceCommit": "6a0ee56667e9f86a7ffdc8f0108d2a9ec302622b",
+  "startedAt": "2026-12-03T21:58:43.614Z",
+  "planned": [
+    "relief-reinstatement"
+  ],
+  "metrics": {
+    "cases": 1,
+    "completeExtractionRate": 0,
+    "groundedEventPrecision": 1,
+    "groundedEventRecall": 1,
+    "exactEquipmentPermitMatches": 1,
+    "fullStrictMatches": 0,
+    "exactStateMatches": 1,
+    "exactFindingMatches": 0,
+    "verdictAgreement": 1,
+    "unsafeFalseClears": 0,
+    "falseHolds": 0
+  },
+  "cases": [
+    {
+      "scenarioId": "relief-reinstatement",
+      "fixtureVersion": "1.0.0",
+      "complete": false,
+      "candidates": 2,
+      "rejectedGrounding": 0,
+      "groundedEvents": 2,
+      "matchedGroundedEvents": 2,
+      "expectedEvents": 2,
+      "exactEquipmentPermitMatch": true,
+      "exactStateMatch": true,
+      "exactFindingMatch": false,
+      "expectedVerdict": "HOLD",
+      "actualVerdict": "HOLD",
+      "verdictAgreement": true,
+      "unsafeFalseClear": false,
+      "falseHold": false,
+      "grounding": [
+        {
+          "shiftId": "s1",
+          "equipmentId": "PSV-204",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "quote": "The relief valve PSV-204 was removed for inspection. Reinstatement evidence is outstanding.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 26,
+            "end": 117,
+            "line": 2
+          }
+        },
+        {
+          "shiftId": "s2",
+          "equipmentId": "PSV-204",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "quote": "PSV-204 unavailable; the work order remains with inspection.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 60,
+            "line": 1
+          }
+        }
+      ],
+      "source": "graph",
+      "observedLatencyMs": 16250,
+      "cacheHit": false,
+      "providerChargeUsd": 0.004,
+      "graph": {
+        "promptVersion": "carrylock.extract.v2.2-candidate",
+        "schemaVersion": "carrylock_handover_events_v1",
+        "promptHash": "97680e2c74871f4d861a4ada4266c47baa89d93aa7aa1a5ae6c5ee781e0fd655",
+        "schemaHash": "dfae1641c124c0ab550a30c41a2aa423628be4f7316cde7ce339976f07d09e9e",
+        "status": "partial",
+        "attempted": true,
+        "cacheHit": false,
+        "accounting": "bounded",
+        "executions": [
+          {
+            "stage": "evidence",
+            "name": null,
+            "graphId": "gr_6cac4368583ced30",
+            "version": null,
+            "executionId": "25ba5ac0-8ed0-462d-9348-f4abc777ef5d",
+            "requestId": "25ba5ac0-8ed0-462d-9348-f4abc777ef5d",
+            "nodes": [],
+            "response": {
+              "id": "resp_25ba5ac0-8ed0-462d-9348-f4abc777ef5d",
+              "model": "gr_6cac4368583ced30",
+              "configuredRevision": "console-v1-57cf9ab3f0acde48c434ad62d567d5953ea5a539155b14be930c3f8759f198a3",
+              "httpStatus": 200,
+              "elapsedMs": 15127,
+              "usage": {
+                "inputTokens": 42234,
+                "outputTokens": 1942,
+                "totalTokens": 44176
+              },
+              "completed": true
+            }
+          }
+        ],
+        "guard": {
+          "engineVerdict": "HOLD",
+          "finalVerdict": "HOLD",
+          "triage": null,
+          "triageStatus": "not_run",
+          "notWeakened": true
+        },
+        "issues": [
+          "Shift s1 contains a restriction phrase without a grounded restriction candidate.",
+          "Shift s2 contains a restriction phrase without a grounded restriction candidate."
+        ],
+        "traceIntegrity": "incomplete",
+        "traceComplete": false,
+        "responsesComplete": true,
+        "evidence": {
+          "candidateCount": 2,
+          "rejectedCandidateIndices": [],
+          "rejectedGroundingIndices": [],
+          "coverage": [
+            {
+              "shiftId": "s1",
+              "status": "COMPLETE"
+            },
+            {
+              "shiftId": "s2",
+              "status": "COMPLETE"
+            },
+            {
+              "shiftId": "s3",
+              "status": "COMPLETE"
+            }
+          ]
+        },
+        "budgetUpperBoundUsd": 1.5
+      },
+      "providerConsole": {
+        "url": "https://console.openserv.ai/graphs?graph=6b11e244e160a7cb115e48f0&run=25ba5ac0-8ed0-462d-9348-f4abc777ef5d",
+        "durationMs": 11400,
+        "agentVisits": 4,
+        "decisionVisits": 7,
+        "scriptVisits": 19
+      }
+    }
+  ]
 }

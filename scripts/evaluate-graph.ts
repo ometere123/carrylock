@@ -6,11 +6,13 @@ import { graphRequest, runGraphReview, type GraphReview } from "../src/lib/graph
 import { canRunLiveGraph, reviewGraphForEvaluation } from "../src/lib/graph-review";
 import { FakeGraphClient, fakePins } from "../tests/support/fake-graph-client";
 import { score, summarize } from "../src/lib/review-metrics";
+import { reconcileLocalGraphCharge } from "../src/lib/serv-budget";
 import { DATASET_VERSION, evaluationCases } from "./serv-cases";
 
 export type LiveGraphEvaluationRow = ReturnType<typeof score> & {
   source: GraphReview["source"]["mode"]; observedLatencyMs: number; cacheHit: boolean;
   providerChargeUsd: number | null; graph: GraphReview["source"]["graph"];
+  providerConsole?: { url: string; durationMs: number; agentVisits: number; decisionVisits: number; scriptVisits: number };
 };
 
 async function evaluateLive(args: string[]) {
@@ -56,6 +58,14 @@ async function evaluateLive(args: string[]) {
 
 async function main() {
   const args = process.argv.slice(2);
+  if (args[0] === "--reconcile-charge") {
+    if (args.length !== 3 || !/^\d+$/.test(args[2])) {
+      throw new Error("Supply the completed run ID and its verified OpenServ Usage charge upper bound in USD micros.");
+    }
+    const result = await reconcileLocalGraphCharge(args[1], Number(args[2]), process.env.SERV_API_KEY ?? "");
+    console.log(JSON.stringify(result));
+    return;
+  }
   if (args.includes("--live")) return evaluateLive(args);
   const repetitions = args.length === 0 ? 1 : args.length === 2 && args[0] === "--repeat" ? Number(args[1]) : NaN;
   if (!Number.isInteger(repetitions) || repetitions < 1 || repetitions > 10) {

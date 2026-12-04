@@ -40,6 +40,7 @@ const liveLatency = attributed.map(row => row.graph.executions.reduce((ms, run) 
 const liveCharges = liveCases.length && liveCases.every(row => row.providerChargeUsd !== null) ? liveCases.reduce((total, row) =>
   total + (row.providerChargeUsd ?? 0), 0) / liveCases.length : null;
 const liveFailures = liveCases.filter(row => !strictMatch(row));
+const consoleTraces = liveCases.flatMap(row => row.providerConsole ? [row.providerConsole] : []);
 const livePercent = (value: number | null) => value === null ? "Unavailable" : percent(value);
 const measuredGraph = [
   liveMetrics.verdictAgreement + " / " + liveCases.length,
@@ -87,10 +88,17 @@ export default function ProofPage() {
             index === 0 && <td rowSpan={rows.length} className="proof-pending">Metered runs pending</td>}</tr>)}</tbody>
       </table>
     </div>
-    <p className="field-intro">The baseline reads only curated observations from the latest shift. Direct SERV read the raw shift history. Latency measures provider calls. OpenServ did not report billed cost, so the catalog estimate uses reported token counts.</p>
-    {liveCases.length > 0 && <p className="field-intro">Graph results include {liveCases.length} uncached attempts across
+    <p className="field-intro">The baseline reads curated observations from the latest shift. Direct SERV read the raw shift history. The direct SERV cost estimate uses reported token counts and the catalog rates.</p>
+    {liveCases.length > 0 && <p className="field-intro">Graph results include {liveCases.length} uncached {liveCases.length === 1 ? "attempt" : "attempts"} across
       {" "}{new Set(liveCases.map(row => row.scenarioId)).size} of {evaluationCases.length} synthetic scenarios.
       Graph latency sums the time CarryLock measured around each attributable provider request.</p>}
+    {consoleTraces.length > 0 && <ul className="field-intro">
+      {consoleTraces.map(trace => <li key={trace.url}>
+        {trace.agentVisits} Agent visits, {trace.decisionVisits} Decision visits, and {trace.scriptVisits} Script visits.
+        OpenServ measured {(trace.durationMs / 1000).toLocaleString("en-US")} seconds.{" "}
+        <a href={trace.url} target="_blank" rel="noreferrer">OpenServ run trace ↗</a>
+      </li>)}
+    </ul>}
     <section className="judge-step">
       <h2>Offline graph verification</h2>
       <p>36 of 36 strict matches across three scripted repetitions. Zero unsafe false clears. These runs exercised local guards and trace checks with test doubles.</p>

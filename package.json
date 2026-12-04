@@ -16,6 +16,7 @@
     "eval:engine": "tsx scripts/evaluate-engine.ts",
     "eval:graph": "tsx scripts/evaluate-graph.ts",
     "eval:graph:live": "tsx --env-file-if-exists=.env.local scripts/evaluate-graph.ts --live",
+    "eval:graph:reconcile": "tsx --env-file-if-exists=.env.local scripts/evaluate-graph.ts --reconcile-charge",
     "graph:assets": "tsx scripts/prepare-graphs.ts",
     "eval:serv": "tsx --env-file-if-exists=.env.local scripts/evaluate-serv.ts"
   },

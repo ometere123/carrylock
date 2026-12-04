@@ -37,17 +37,23 @@ export function uncoveredRestrictionIssues(input: ReviewInput, events: Event[]):
   const cue = /\b(?:isolated|locked out|tagged out|unavailable|out of service|(?:removed|out) for inspection|reinstatement pending|not (?:yet )?reinstated|active (?:maintenance )?bypass|bypass(?:ed| (?:is )?(?:still )?active)|(?:permit\s+)?(?:suspended|on hold)|restriction (?:active|remains)|isolation status (?:is )?unknown)\b/gi;
   return input.shifts.flatMap(shift => {
     const candidates = grounded.filter(event => event.shiftId === shift.id && event.status !== "CLOSURE_CLAIM");
-    const uncovered = shift.notes.split(/\r?\n|(?<=[.!?;])\s+/).some(statement =>
-      [...statement.matchAll(cue)].some(([phrase]) =>
-        input.equipment.some(equipment => {
+    let statementStart = 0;
+    const uncovered = [...shift.notes.matchAll(/\r?\n|(?<=[.!?;])\s+|$/g)].some(separator => {
+      const start = statementStart;
+      const statement = shift.notes.slice(start, separator.index);
+      statementStart = separator.index + separator[0].length;
+      return [...statement.matchAll(cue)].some(match => {
+        const cueStart = start + match.index;
+        const cueEnd = cueStart + match[0].length;
+        return input.equipment.some(equipment => {
           const permits = equipment.permitIds.filter(permit => mentionsIdentifier(statement, permit));
           return (mentionsEquipment(input, statement, equipment) || permits.length > 0) &&
             !candidates.some(event => event.equipmentId === equipment.id &&
               (!permits.length || (event.permitId !== null && permits.includes(event.permitId))) &&
-              statement.includes(event.quote) && event.quote.toLowerCase().includes(phrase.toLowerCase()));
-        }),
-      ),
-    );
+              event.evidence.start <= cueStart && event.evidence.end >= cueEnd);
+        });
+      });
+    });
     return uncovered ? ["Shift " + shift.id + " contains a restriction phrase without a grounded restriction candidate."] : [];
   });
 }

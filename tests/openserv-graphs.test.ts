@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, rmdir } from "node:fs/promises";
+import { mkdtemp, readFile, rm, rmdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -12,6 +12,7 @@ import { reconcile } from "../src/lib/engine";
 import { graphRequest, runGraphReview } from "../src/lib/graph-client";
 import { advisorySignals } from "../src/lib/graph-native";
 import { OpenServGraphClient } from "../src/lib/openserv-graphs";
+import { reconcileLocalGraphCharge } from "../src/lib/serv-budget";
 import { modelOutput } from "./support/fake-graph-client";
 
 const hold = getFixture("relief-reinstatement")!;
@@ -79,6 +80,24 @@ test("a disappearing restriction triggers the independent check before triage", 
   assert.match(result.source.graph.issues.join(" "), /without a grounded restriction candidate/);
   assert.equal(result.source.graph.guard.triage, "human_review");
   assert.deepEqual(result.source.graph.executions.map(item => item.executionId), ["run_evidence", "run_advisory"]);
+});
+
+test("grounded multi-sentence quotes cover the exact restriction cue without covering a separate occurrence", async () => {
+  const client = new OpenServGraphClient("offline", async () =>
+    response(evidence.id, modelOutput(hold.input, hold.events), "long-quotes"),
+  );
+  const original = await runGraphReview(client, graphRequest(hold.input, { evidence }));
+  assert.equal(original.review.verdict, "HOLD");
+  assert.equal(original.source.graph.status, "completed");
+  assert.deepEqual(original.source.graph.issues, []);
+
+  const laterNote = "PSV-204 unavailable at handover.";
+  const input = { ...hold.input, shifts: hold.input.shifts.map((shift, index) =>
+    index === 1 ? { ...shift, notes: shift.notes + "\n" + laterNote } : shift,
+  ) };
+  const later = await runGraphReview(client, graphRequest(input, { evidence }));
+  assert.equal(later.review.verdict, "HOLD");
+  assert.match(later.source.graph.issues.join(" "), /s2 contains a restriction phrase/);
 });
 
 test("wire-format replay preserves expected advisories throughout the synthetic evaluation suite", async () => {
@@ -192,8 +211,26 @@ test("the configured web route reserves the approved path and caches a genuine-f
   assert.equal(ledger.spendMicros, 10_000);
   assert.equal(ledger.records[0].reportedUsd, null);
   assert.equal(ledger.records[0].accounting, "bounded");
+  assert.deepEqual(ledger.records[0].providerRunIds, ["run_metered"]);
   assert.deepEqual(ledger.pending, {});
   assert.ok(!JSON.stringify(ledger.cache).includes("run_metered"));
+  await assert.rejects(reconcileLocalGraphCharge("run_unknown", 400, "offline"), /reservation/);
+  await assert.rejects(reconcileLocalGraphCharge("run_metered", 10_001, "offline"), /cannot reconcile/);
+
+  // Before run IDs were recorded on the ledger, the encrypted result was the only source.
+  delete ledger.records[0].providerRunIds;
+  await writeFile(ledgerFile, JSON.stringify(ledger));
+  await assert.rejects(reconcileLocalGraphCharge("run_metered", 400, "wrong-key"), /reservation/);
+  assert.deepEqual(await reconcileLocalGraphCharge("run_metered", 400, "offline"), { spendMicros: 400, upperMicros: 400 });
+  assert.deepEqual(await reconcileLocalGraphCharge("run_metered", 400, "offline"), { spendMicros: 400, upperMicros: 400 });
+  await assert.rejects(reconcileLocalGraphCharge("run_metered", 399, "offline"), /already has/);
+  const reconciled = JSON.parse(await readFile(ledgerFile, "utf8"));
+  assert.equal(reconciled.calls, 3);
+  assert.equal(reconciled.records[0].estimatedConservativeUsd, 0.01);
+  assert.equal(reconciled.records[0].reportedUsd, null);
+  assert.equal(reconciled.records[0].providerChargeUpperMicros, 400);
+  assert.equal((await invoke()).receipt.extraction.graph.cacheHit, true);
+  assert.equal(network.mock.callCount(), 1);
 
   setEnv({ VERCEL_ENV: "production", VERCEL: "1", SERV_GRAPH_PUBLIC_DEMO_ENABLED: "1" });
   assert.equal((await GET().json()).graphReady, false, "Production requires the shared account ledger.");

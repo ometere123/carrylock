@@ -17,7 +17,7 @@ const PENDING_MS = 75_000;
 const LOCK_TIMEOUT_MS = 3_000;
 const LEGACY_REDIS_KEY = "carrylock:serv-budget:v1";
 const EXPANSION_REDIS_KEY = "carrylock:serv-budget:expansion:v1";
-
+const GRAPH_BUDGET_MODEL = "CarryLock Graph Sharding";
 
 type Pending = { id: string; expires: number; reservedMicros: number; callUnits?: number };
 type CallRecord = {
@@ -36,6 +36,9 @@ type CallRecord = {
   reportedUsd?: number | null;
   callUnits?: number;
   accounting?: "settled" | "bounded" | "unconfirmed";
+  providerRunIds?: string[];
+  providerChargeUpperMicros?: number;
+  providerChargeVerifiedAt?: string;
 };
 type CacheEntry = { expires: number } & ({ sealed: string } | { result: ServResult });
 type Ledger = {
@@ -384,7 +387,7 @@ export function reserveServCall(
 export function reserveGraphCall(
   hash: string, client: string, finalDemo: boolean, reservedMicros: number, apiKey: string, callUnits = 2,
 ) {
-  return reserveCall(hash, client, finalDemo, reservedMicros, "CarryLock Graph Sharding", apiKey, callUnits, value => {
+  return reserveCall(hash, client, finalDemo, reservedMicros, GRAPH_BUDGET_MODEL, apiKey, callUnits, value => {
     const result = value as GraphReview;
     if (result?.source?.mode !== "graph" || !result.source.graph.executions.length) {
       throw new Error("Invalid cached graph execution.");
@@ -417,12 +420,52 @@ export async function settleGraphCall(
     record.callUnits = chargedCalls;
     record.reportedUsd = billing.costMicros === null ? null : billing.costMicros / 1_000_000;
     record.accounting = settled ? "settled" : billing.bounded ? "bounded" : "unconfirmed";
+    if (billing.bounded) record.providerRunIds = result.source.graph.executions.map(run => run.executionId);
     if (settled || billing.bounded) delete ledger.pending[hash];
     else ledger.pending[hash] = { ...pending, reservedMicros: chargedMicros, callUnits: chargedCalls };
 
     if ((settled || billing.bounded) && result.source.mode === "graph") {
       ledger.cache[hash] = { expires: Date.now() + HOUR_MS, sealed: sealCache(result, hash, apiKey) };
     }
+  });
+}
+
+// Only local evaluation operators can reconcile a completed run against the OpenServ Usage console.
+export async function reconcileLocalGraphCharge(runId: string, upperMicros: number, apiKey: string) {
+  if (budgetAccount() !== "expansion" || process.env.VERCEL === "1" || redisConfig() ||
+      !/^[\w-]{1,100}$/.test(runId) || !nonnegativeInteger(upperMicros) || upperMicros === 0 || !apiKey.trim()) {
+    throw new Error("Local expansion graph charge reconciliation requires a provider run ID and a positive verified upper bound.");
+  }
+  return withLocalLedger(ledger => {
+    const bounded = ledger.records.filter(record => record.requestedModel === GRAPH_BUDGET_MODEL && record.accounting === "bounded");
+    let matching = bounded.filter(record => record.providerRunIds?.length === 1 && record.providerRunIds[0] === runId);
+    if (!matching.length) {
+      // Older receipts did not persist run IDs on the ledger record. Recover only an unambiguous match.
+      const cachedGraph = Object.entries(ledger.cache).some(([hash, entry]) => {
+        if (!("sealed" in entry)) return false;
+        try {
+          const result = openCache(entry.sealed, hash, apiKey) as GraphReview;
+          return result.source?.mode === "graph" && result.source.graph.responsesComplete &&
+            result.source.graph.executions.length === 1 && result.source.graph.executions[0].executionId === runId;
+        } catch {
+          return false;
+        }
+      });
+      if (cachedGraph) matching = bounded.filter(record => !record.providerRunIds);
+    }
+    if (matching.length !== 1) throw new Error("A single completed graph reservation could not be verified for that run.");
+    const [record] = matching;
+    const previousMicros = Math.round(record.estimatedConservativeUsd * 1_000_000);
+    if (record.providerChargeUpperMicros !== undefined) {
+      if (record.providerChargeUpperMicros !== upperMicros) throw new Error("This provider run already has a verified charge bound.");
+      return { spendMicros: ledger.spendMicros, upperMicros };
+    }
+    if (upperMicros > previousMicros || previousMicros > ledger.spendMicros) throw new Error("The observed charge cannot reconcile the booked reservation.");
+    ledger.spendMicros -= previousMicros - upperMicros;
+    record.providerRunIds = [runId];
+    record.providerChargeUpperMicros = upperMicros;
+    record.providerChargeVerifiedAt = new Date().toISOString();
+    return { spendMicros: ledger.spendMicros, upperMicros };
   });
 }
 

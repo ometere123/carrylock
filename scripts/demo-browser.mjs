@@ -220,7 +220,10 @@ async function verifyCompetitionPages() {
     await target.getByRole("link", { name: "See measured proof" }).click();
     await target.getByRole("heading", { name: "Measure the review." }).waitFor();
     await target.getByRole("cell", { name: "24 / 24", exact: true }).first().waitFor();
-    await target.getByText("Metered runs pending", { exact: true }).waitFor();
+    const graphReport = JSON.parse(await readFile(new URL("../docs/graph-live-results.json", import.meta.url), "utf8"));
+    const savedRuns = graphReport.cases.filter(row => row.source !== "graph_test_double" && row.graph.attempted && !row.cacheHit);
+    if (savedRuns.length === 0) await target.getByText("Metered runs pending", { exact: true }).waitFor();
+    else await target.getByText(new RegExp("Graph results include " + savedRuns.length + " uncached attempt")).waitFor();
     const judgeToProofMs = Date.now() - started;
     await visit(target, "/break", "Try to break the advisory.");
     const checks = target.getByRole("button", { name: /Run check for/ });
