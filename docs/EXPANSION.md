@@ -42,9 +42,13 @@ The original live report retains a strict-scoring miss. The local guard incorrec
 
 `npm run eval:graph:live` stores results under `.carrylock/`. The `--all` option runs the same 12 cases as the proof page and stops on an unsafe false clear, unavailable execution or unresolved accounting. Review the native entry point, deployed prompt, model limits, node wiring and total charge against the saved graph before enabling the public demo.
 
+On December 4, the provider Usage page associated 11 billed model events with the first run and reported less than one cent total. The local expansion ledger retained the original $1.50 reservation in its audit record and applied a verified conservative charge of $0.01. The local-only `npm run eval:graph:reconcile -- RUN_ID UPPER_MICROS` command requires a completed, identifiable run and an upper bound verified against OpenServ Usage. Rounded console charges are kept separate from exact billable cost fields.
+
+The second live case verified closure with authorized reinstatement evidence. It matched both expected evidence items and returned the expected `NO_CONFLICT_FOUND` with no issues. CarryLock received HTTP 200 in 14.424 seconds and 34,618 reported tokens. Its $1.50 reservation remains counted while its provider charge is unverified. [Closure run](https://console.openserv.ai/graphs?graph=6b11e244e160a7cb115e48f0&run=b770cce8-85dc-4201-ac59-62c91b11ae01)
+
 ## Demo and account isolation
 
-The judge walkthrough opens on the missing PSV-204 reinstatement. `/break` executes fixed synthetic faults against the deterministic reviewer. `/proof` shows the latest-shift baseline, both recorded direct v2.2 runs on the 12-case dataset, and the one-case live graph smoke. The baseline matched 4 of 12 and yielded eight unsafe false clears. The historical direct path matched 24 of 24 strictly across two repeats, with zero unsafe false clears.
+The judge walkthrough opens on the missing PSV-204 reinstatement. `/break` executes fixed synthetic faults against the deterministic reviewer. `/proof` shows the latest-shift baseline, both recorded direct v2.2 runs on the 12-case dataset, and the live graph runs. The baseline matched 4 of 12 and yielded eight unsafe false clears. The historical direct path matched 24 of 24 strictly across two repeats, with zero unsafe false clears.
 
 Chrome reached proof from the judge page in 11.5 seconds during one local automated walkthrough. The six scripted adversarial checks passed, and the judge, proof and adversarial pages fit a 320 px viewport. Set `CARRYLOCK_CHECK_COMPETITION=1` to rerun those browser checks.
 

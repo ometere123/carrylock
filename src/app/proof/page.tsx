@@ -37,8 +37,9 @@ const liveMetrics = summarize(liveCases);
 const attributed = liveCases.filter(row => row.source === "graph" && row.graph.executions.some(run => run.response?.id));
 const liveLatency = attributed.map(row => row.graph.executions.reduce((ms, run) => ms + (run.response?.elapsedMs ?? 0), 0))
   .sort((a, b) => a - b);
-const liveCharges = liveCases.length && liveCases.every(row => row.providerChargeUsd !== null) ? liveCases.reduce((total, row) =>
-  total + (row.providerChargeUsd ?? 0), 0) / liveCases.length : null;
+const reportedCharges = liveCases.flatMap(row => row.providerChargeUsd === null ? [] : [row.providerChargeUsd]);
+const averageReportedCharge = reportedCharges.length
+  ? reportedCharges.reduce((total, charge) => total + charge, 0) / reportedCharges.length : null;
 const liveFailures = liveCases.filter(row => !strictMatch(row));
 const consoleTraces = liveCases.flatMap(row => row.providerConsole ? [row.providerConsole] : []);
 const livePercent = (value: number | null) => value === null ? "Unavailable" : percent(value);
@@ -47,7 +48,8 @@ const measuredGraph = [
   liveMetrics.fullStrictMatches + " / " + liveCases.length,
   String(liveMetrics.unsafeFalseClears), String(liveMetrics.falseHolds),
   livePercent(liveMetrics.groundedEventPrecision) + " / " + livePercent(liveMetrics.groundedEventRecall),
-  liveCharges === null ? "Provider charge unavailable" : "$" + liveCharges.toFixed(6) + " reported",
+  averageReportedCharge === null ? "Provider charge unavailable" :
+    "$" + averageReportedCharge.toFixed(6) + " reported for " + reportedCharges.length + " / " + liveCases.length,
   liveLatency.length ? [0.5, 0.95].map(p => liveLatency[Math.ceil(liveLatency.length * p) - 1].toLocaleString("en-US"))
     .join(" / ") + " ms" : "Unavailable",
   liveCases.flatMap(row => row.graph.executions).length + " recorded graph runs · step counts in console",
