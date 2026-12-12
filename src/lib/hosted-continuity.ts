@@ -12,8 +12,10 @@ export function compareHostedContinuity(candidate: unknown, local: Review) {
   const parsed = z.object({
     verdict: z.enum(["HOLD", "REVIEW_REQUIRED", "NO_CONFLICT_FOUND"]),
     obligations: z.array(hostedObligation).max(256),
+    issues: z.array(z.string().trim().min(1).max(500)).max(64).optional(),
+    rejectedEventIndices: z.array(z.number().int().nonnegative()).max(256).optional(),
   }).safeParse(candidate);
-  if (!parsed.success) return { verdictMatches: false, obligationsMatch: false, valid: false };
+  if (!parsed.success) return { valid: false } as const;
 
   const key = ({ equipmentId, permitId, type, state }: z.infer<typeof hostedObligation>) =>
     JSON.stringify([equipmentId, permitId, type, state]);
@@ -21,6 +23,8 @@ export function compareHostedContinuity(candidate: unknown, local: Review) {
     verdictMatches: parsed.data.verdict === local.verdict,
     obligationsMatch: JSON.stringify(parsed.data.obligations.map(key).sort()) ===
       JSON.stringify(local.obligations.map(key).sort()),
-    valid: true,
+    issues: parsed.data.issues ?? [],
+    rejectedEventIndices: parsed.data.rejectedEventIndices ?? [],
+    valid: true as const,
   };
 }

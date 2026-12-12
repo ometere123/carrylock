@@ -145,6 +145,13 @@ export class OpenServGraphClient implements GraphClient {
             else {
               if (!comparison.verdictMatches) reply.issues?.push("Hosted reconciliation disagrees with the local advisory.");
               if (!comparison.obligationsMatch) reply.issues?.push("Hosted reconciliation disagrees with local obligation identities or states.");
+              for (const issue of comparison.issues) {
+                if (!issues.includes(issue)) reply.issues?.push("Hosted reconciliation: " + issue);
+              }
+              if (comparison.rejectedEventIndices.length) {
+                reply.issues?.push("Hosted reconciliation rejected prepared evidence at indices " +
+                  comparison.rejectedEventIndices.join(", ") + ".");
+              }
             }
           } else reply.triage = output;
         } catch {
