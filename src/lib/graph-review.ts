@@ -30,13 +30,13 @@ function verifiedGraphConfiguration(localEvaluation: boolean): GraphConfiguratio
   if (!apiKey || !savedGraphId.test(evidenceId) || !validRevision.test(evidenceRevision) ||
       evidenceId === advisoryId || ((advisoryId || advisoryRevision) &&
         (!savedGraphId.test(advisoryId) || !validRevision.test(advisoryRevision))) ||
-      (advisoryInput !== "signals" && (advisoryInput !== "native-v1" || !advisoryId)) ||
+      (advisoryInput !== "signals" && (!advisoryId || (advisoryInput !== "native-v1" && advisoryInput !== "continuity-v1"))) ||
       !Number.isSafeInteger(maxModelCalls) || maxModelCalls < minimumCallBound ||
       !Number.isSafeInteger(reservationMicros) || reservationMicros <= 0 ||
       reservationMicros / 1_000_000 > Number(process.env.SERV_EXPANSION_MAX_SPEND_USD)) return null;
   const pins: GraphPins = { evidence: { id: evidenceId, version: evidenceRevision } };
   if (advisoryId) pins.advisory = {
-    id: advisoryId, version: advisoryRevision, ...(advisoryInput === "native-v1" ? { input: advisoryInput } : {}),
+    id: advisoryId, version: advisoryRevision, ...(advisoryInput !== "signals" ? { input: advisoryInput } : {}),
   };
   const client = localEvaluation
     ? new OpenServGraphClient(apiKey, globalThis.fetch, 105_000)

@@ -67,3 +67,9 @@ OpenServ Usage listed nine rounded closure charge lines, eight bypass charge lin
 The authenticated Graphs guide distinguishes generation from execution. It requires a positive organization balance for fresh generation and documents model rates for execution, including optional mapping and final-response calls. It does not quote a generation price or expose a per-generation limit. The Pricing page lists Graph Sharding as upcoming. CarryLock's local ledger cannot cap a Generate action made in the provider console.
 
 To verify a bounded commissioning run, run `npm run graph:assets` for the exact generation prompt, synthetic input and expected deterministic output. Inspect the generated source and bindings before invoking it. The parity test checks the bundled output for verdict, action dependencies, obligation identities and states, closure requirements, findings, and transitions against the local engine. This is local bundle evidence. It does not establish a hosted run or application integration.
+
+### Hosted continuity candidate
+
+OpenServ accepted one generation job for [CarryLock Obligation Continuity](https://console.openserv.ai/graphs?graph=6b1daffa2eead3c18bf9ec9e), model ID `gr_b880684b89de667e`. The application has an opt-in `continuity-v1` transport mode. It submits the prepared evidence and compares the hosted verdict and each equipment, permit, restriction type and state against the local engine. A malformed or disagreeing result adds a visible review issue. The locally computed advisory retains authority.
+
+During finalization, the generated node goal specified an empty closure-authority allowlist. That candidate can retain a restriction through omission but cannot establish valid verified closure under that goal. The generated candidate must pass the positive closure control as well as the hold cases before it is pinned for release.

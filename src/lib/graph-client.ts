@@ -40,7 +40,7 @@ const executionSchema = z.strictObject({
 export type GraphNode = z.infer<typeof nodeSchema>;
 export type GraphExecution = Omit<z.infer<typeof executionSchema>, "nodes"> & { nodes: GraphNode[] };
 type GraphPin = { id: string; version: string };
-export type GraphPins = { evidence: GraphPin; advisory?: GraphPin & { input?: "native-v1" } };
+export type GraphPins = { evidence: GraphPin; advisory?: GraphPin & { input?: "native-v1" | "continuity-v1" } };
 type NodeRole = z.infer<typeof nodeRole>;
 
 type ExtractionRequest = ReturnType<typeof buildExtractionRequest>;
@@ -184,7 +184,8 @@ function inspectTrace(
 }
 
 function inspectResponsesTrace(executions: GraphExecution[], pins: GraphPins, triageNeeded: boolean) {
-  const expected = triageNeeded && pins.advisory ? ["evidence", "advisory"] : ["evidence"];
+  const expected = pins.advisory && (triageNeeded || pins.advisory.input === "continuity-v1")
+    ? ["evidence", "advisory"] : ["evidence"];
   const matching = expected.length === executions.length &&
     new Set(executions.map(run => run.executionId)).size === executions.length &&
     executions.every((run, index) => {
@@ -266,7 +267,7 @@ export async function runGraphReview(
     : inspectTrace(executions, request.pins, needsTriage(baseline), request.input);
   const { review, guard, issues } = guardGraphAdvisory(
     request.input, events, extractionIssues, [...executionIssues, ...trace.issues], reply?.triage,
-    !responses || Boolean(request.pins.advisory),
+    !responses || Boolean(request.pins.advisory && request.pins.advisory.input !== "continuity-v1"),
   );
   const rejectedEvidence = review.findings.some(({ code }) => code === "EVIDENCE_REJECTED");
   const status = !executions.length ? "unavailable" : issues.length || extractionIssues.length || rejectedEvidence ? "partial" : "completed";

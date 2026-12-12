@@ -46,6 +46,20 @@ function response(model: string, text: string, id: string, fields = {}) {
   }, { headers: { "x-openserv-request-id": "run_" + id } });
 }
 
+test("composed reconciliation records disagreement and cannot weaken a local hold", async () => {
+  const fetchResponse: typeof fetch = async (_url, init) => {
+    const payload = JSON.parse(String(init?.body));
+    if (payload.model === evidence.id) return response(evidence.id, modelOutput(hold.input, hold.events), "evidence");
+    assert.equal(JSON.parse(payload.instructions).input.shifts.length, hold.input.shifts.length);
+    return response(advisory.id, JSON.stringify({ verdict: "NO_CONFLICT_FOUND", obligations: [] }), "continuity");
+  };
+  const pins = { evidence, advisory: { ...advisory, input: "continuity-v1" as const } };
+  const review = await runGraphReview(new OpenServGraphClient("test-only", fetchResponse), graphRequest(hold.input, pins));
+  assert.equal(review.review.verdict, "HOLD");
+  assert.equal(review.source.graph.executions.length, 2);
+  assert.match(review.source.graph.issues.join(" "), /disagrees with local obligation/);
+});
+
 test("saved-graph Responses sends the exact v2.2 input to the graph and records only attributable provider metadata", async t => {
   const fetchResponse = t.mock.fn<typeof fetch>(async (url, init) => {
     assert.equal(url, "https://inference-api.openserv.ai/v1/responses");

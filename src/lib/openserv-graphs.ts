@@ -2,6 +2,7 @@ import { z } from "zod";
 import { reconcile } from "./engine";
 import type { GraphClient, GraphExecution, GraphReply, GraphPins } from "./graph-client";
 import { advisorySignals } from "./graph-native";
+import { compareHostedContinuity } from "./hosted-continuity";
 import { MAX_EXTRACTION_LENGTH, needsTriage, prepareGraphEvidence, uncoveredRestrictionIssues } from "./graph-steps";
 
 const endpoint = "https://inference-api.openserv.ai/v1/responses";
@@ -125,9 +126,9 @@ export class OpenServGraphClient implements GraphClient {
       const prepared = prepareGraphEvidence(request.input, evidence.content);
       const issues = [...prepared.issues, ...uncoveredRestrictionIssues(request.input, prepared.events)];
       const review = reconcile(request.input, prepared.events, { issues });
-      if (needsTriage(review)) {
+      if (advisoryPin.input === "continuity-v1" || needsTriage(review)) {
         // In a native deployment the Script sees this evidence; the Decision only receives the signals.
-        const instructions = JSON.stringify(advisoryPin.input === "native-v1"
+        const instructions = JSON.stringify(advisoryPin.input
           ? { input: request.input, events: prepared.events, issues }
           : advisorySignals(review));
         const advisory = await this.invoke("advisory", advisoryPin, instructions, signal).catch(() => null);
@@ -137,7 +138,15 @@ export class OpenServGraphClient implements GraphClient {
           return reply;
         }
         try {
-          reply.triage = JSON.parse(advisory.content);
+          const output: unknown = JSON.parse(advisory.content);
+          if (advisoryPin.input === "continuity-v1") {
+            const comparison = compareHostedContinuity(output, review);
+            if (!comparison.valid) reply.issues?.push("Hosted reconciliation returned an invalid advisory or obligation list.");
+            else {
+              if (!comparison.verdictMatches) reply.issues?.push("Hosted reconciliation disagrees with the local advisory.");
+              if (!comparison.obligationsMatch) reply.issues?.push("Hosted reconciliation disagrees with local obligation identities or states.");
+            }
+          } else reply.triage = output;
         } catch {
           reply.issues?.push("The advisory graph returned invalid JSON.");
           return reply;
