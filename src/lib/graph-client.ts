@@ -279,7 +279,10 @@ export async function runGraphReview(
         ...provenance(request.extractionRequest), status, attempted: true, cacheHit: false, accounting: null,
         executions, guard, issues: [...extractionIssues, ...issues], traceIntegrity: trace.integrity,
         traceComplete: executionMetadataComplete && trace.complete,
-        ...(responses ? { responsesComplete: executionMetadataComplete && trace.issues.length === 0 } : {}),
+        ...(responses ? {
+          responsesComplete: evidence !== null && trace.issues.length === 0 &&
+            executions.length > 0 && executions.every(run => run.response?.completed === true),
+        } : {}),
         evidence: evidence && {
           candidateCount: evidence.candidateCount, rejectedCandidateIndices: evidence.rejectedCandidateIndices,
           rejectedGroundingIndices: evidence.rejectedGroundingIndices,

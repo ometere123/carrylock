@@ -57,7 +57,23 @@ test("composed reconciliation records disagreement and cannot weaken a local hol
   const review = await runGraphReview(new OpenServGraphClient("test-only", fetchResponse), graphRequest(hold.input, pins));
   assert.equal(review.review.verdict, "HOLD");
   assert.equal(review.source.graph.executions.length, 2);
+  assert.equal(review.source.graph.responsesComplete, true);
   assert.match(review.source.graph.issues.join(" "), /disagrees with local obligation/);
+});
+
+test("composed reconciliation accepts a matching closure without delegating advisory authority", async () => {
+  const local = reconcile(verified.input, verified.events);
+  const fetchResponse: typeof fetch = async (_url, init) => {
+    const payload = JSON.parse(String(init?.body));
+    return payload.model === evidence.id
+      ? response(evidence.id, modelOutput(verified.input, verified.events), "evidence")
+      : response(advisory.id, JSON.stringify(reconciliationEvidence(local)), "continuity");
+  };
+  const pins = { evidence, advisory: { ...advisory, input: "continuity-v1" as const } };
+  const review = await runGraphReview(new OpenServGraphClient("offline", fetchResponse), graphRequest(verified.input, pins));
+  assert.equal(review.review.verdict, "NO_CONFLICT_FOUND");
+  assert.equal(review.source.graph.status, "completed");
+  assert.deepEqual(review.source.graph.issues, []);
 });
 
 test("saved-graph Responses sends the exact v2.2 input to the graph and records only attributable provider metadata", async t => {

@@ -420,13 +420,46 @@ export async function settleGraphCall(
     record.callUnits = chargedCalls;
     record.reportedUsd = billing.costMicros === null ? null : billing.costMicros / 1_000_000;
     record.accounting = settled ? "settled" : billing.bounded ? "bounded" : "unconfirmed";
-    if (billing.bounded) record.providerRunIds = result.source.graph.executions.map(run => run.executionId);
+    if (result.source.graph.executions.length) record.providerRunIds = result.source.graph.executions.map(run => run.executionId);
     if (settled || billing.bounded) delete ledger.pending[hash];
     else ledger.pending[hash] = { ...pending, reservedMicros: chargedMicros, callUnits: chargedCalls };
 
     if ((settled || billing.bounded) && result.source.mode === "graph") {
       ledger.cache[hash] = { expires: Date.now() + HOUR_MS, sealed: sealCache(result, hash, apiKey) };
     }
+  });
+}
+
+export async function reconcileLocalComposedCharge(hash: string | null, runIds: string[], upperMicros: number) {
+  if (budgetAccount() !== "expansion" || process.env.VERCEL === "1" || redisConfig() ||
+      (hash !== null && !/^[a-f0-9]{64}$/.test(hash)) || runIds.length !== 2 || new Set(runIds).size !== 2 ||
+      !runIds.every(id => /^[\w-]{1,100}$/.test(id)) || !Number.isSafeInteger(upperMicros) || upperMicros <= 0) {
+    throw new Error("Supply the local composed review hash, both provider run IDs and a verified charge bound.");
+  }
+  return withLocalLedger(ledger => {
+    const pending = hash ? ledger.pending[hash] : undefined;
+    const sameRuns = (entry: CallRecord) => JSON.stringify(entry.providerRunIds) === JSON.stringify(runIds);
+    const record = pending ? ledger.records.find(entry => entry.reservationId === pending.id) :
+      ledger.records.find(entry => entry.accounting === "bounded" && sameRuns(entry));
+    if (record?.providerChargeUpperMicros === upperMicros && sameRuns(record)) {
+      return { spendMicros: ledger.spendMicros, upperMicros };
+    }
+    const reserved = pending?.reservedMicros ?? Math.round((record?.estimatedConservativeUsd ?? 0) * 1_000_000);
+    if (!record || record.providerChargeUpperMicros !== undefined || record.requestedModel !== GRAPH_BUDGET_MODEL ||
+        (pending ? record.accounting !== "unconfirmed" || record.status !== "partial" : record.accounting !== "bounded") ||
+        (record.providerRunIds && !sameRuns(record)) ||
+        ledger.records.some(entry => entry !== record && entry.providerRunIds?.some(id => runIds.includes(id))) ||
+        reserved > ledger.spendMicros || upperMicros > reserved) {
+      throw new Error("The confirmed provider executions do not match one unsettled composed reservation.");
+    }
+    ledger.spendMicros -= reserved - upperMicros;
+    record.accounting = "bounded";
+    record.providerRunIds = runIds;
+    record.providerChargeUpperMicros = upperMicros;
+    record.providerChargeVerifiedAt = new Date().toISOString();
+    // Keep the original request fenced because its result failed review.
+    if (hash && pending) ledger.pending[hash] = { ...pending, reservedMicros: upperMicros };
+    return { spendMicros: ledger.spendMicros, upperMicros };
   });
 }
 

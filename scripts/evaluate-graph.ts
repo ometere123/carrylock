@@ -6,7 +6,7 @@ import { graphRequest, runGraphReview, type GraphReview } from "../src/lib/graph
 import { canRunLiveGraph, reviewGraphForEvaluation } from "../src/lib/graph-review";
 import { FakeGraphClient, fakePins } from "../tests/support/fake-graph-client";
 import { score, summarize } from "../src/lib/review-metrics";
-import { reconcileLocalGraphCharge } from "../src/lib/serv-budget";
+import { reconcileLocalComposedCharge, reconcileLocalGraphCharge } from "../src/lib/serv-budget";
 import { DATASET_VERSION, evaluationCases } from "./serv-cases";
 
 export type LiveGraphEvaluationRow = ReturnType<typeof score> & {
@@ -58,6 +58,13 @@ async function evaluateLive(args: string[]) {
 
 async function main() {
   const args = process.argv.slice(2);
+  if (args[0] === "--reconcile-composed-charge") {
+    if (args.length !== 4 || !/^\d+$/.test(args[3])) {
+      throw new Error("Supply both completed provider run IDs and their verified combined charge upper bound in USD micros.");
+    }
+    console.log(JSON.stringify(await reconcileLocalComposedCharge(null, args.slice(1, 3), Number(args[3]))));
+    return;
+  }
   if (args[0] === "--reconcile-charge") {
     if (args.length !== 3 || !/^\d+$/.test(args[2])) {
       throw new Error("Supply the completed run ID and its verified OpenServ Usage charge upper bound in USD micros.");
