@@ -17,18 +17,34 @@
       "planned": [
         "closure-verified"
       ]
+    },
+    {
+      "batch": "dec12-bypass-omitted",
+      "sourceCommit": "44905f8104dc57104bfca33928a7929beeaf9f13",
+      "startedAt": "2026-12-12T20:26:39.464Z",
+      "planned": [
+        "bypass-omitted"
+      ]
+    },
+    {
+      "batch": "dec12-permit-suspended-retry",
+      "sourceCommit": "44905f8104dc57104bfca33928a7929beeaf9f13",
+      "startedAt": "2026-12-12T20:28:07.709Z",
+      "planned": [
+        "permit-suspended"
+      ]
     }
   ],
   "metrics": {
-    "cases": 2,
-    "completeExtractionRate": 0.5,
+    "cases": 4,
+    "completeExtractionRate": 0.75,
     "groundedEventPrecision": 1,
     "groundedEventRecall": 1,
-    "exactEquipmentPermitMatches": 2,
-    "fullStrictMatches": 1,
-    "exactStateMatches": 2,
-    "exactFindingMatches": 1,
-    "verdictAgreement": 2,
+    "exactEquipmentPermitMatches": 4,
+    "fullStrictMatches": 3,
+    "exactStateMatches": 4,
+    "exactFindingMatches": 3,
+    "verdictAgreement": 4,
     "unsafeFalseClears": 0,
     "falseHolds": 0
   },
@@ -251,6 +267,221 @@
         "guard": {
           "engineVerdict": "NO_CONFLICT_FOUND",
           "finalVerdict": "NO_CONFLICT_FOUND",
+          "triage": null,
+          "triageStatus": "not_run",
+          "notWeakened": true
+        },
+        "issues": [],
+        "traceIntegrity": "incomplete",
+        "traceComplete": false,
+        "responsesComplete": true,
+        "evidence": {
+          "candidateCount": 2,
+          "rejectedCandidateIndices": [],
+          "rejectedGroundingIndices": [],
+          "coverage": [
+            {
+              "shiftId": "s1",
+              "status": "COMPLETE"
+            },
+            {
+              "shiftId": "s2",
+              "status": "COMPLETE"
+            }
+          ]
+        },
+        "budgetUpperBoundUsd": 1.5
+      }
+    },
+    {
+      "scenarioId": "bypass-omitted",
+      "fixtureVersion": "1.0.0",
+      "complete": true,
+      "candidates": 1,
+      "rejectedGrounding": 0,
+      "groundedEvents": 1,
+      "matchedGroundedEvents": 1,
+      "expectedEvents": 1,
+      "exactEquipmentPermitMatch": true,
+      "exactStateMatch": true,
+      "exactFindingMatch": true,
+      "expectedVerdict": "HOLD",
+      "actualVerdict": "HOLD",
+      "verdictAgreement": true,
+      "unsafeFalseClear": false,
+      "falseHold": false,
+      "grounding": [
+        {
+          "shiftId": "s1",
+          "equipmentId": "SIS-118",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "quote": "SIS-118 trip input is under an active maintenance bypass.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 57,
+            "line": 1
+          }
+        }
+      ],
+      "source": "graph",
+      "observedLatencyMs": 6606,
+      "cacheHit": false,
+      "providerChargeUsd": null,
+      "graph": {
+        "promptVersion": "carrylock.extract.v2.2-candidate",
+        "schemaVersion": "carrylock_handover_events_v1",
+        "promptHash": "97680e2c74871f4d861a4ada4266c47baa89d93aa7aa1a5ae6c5ee781e0fd655",
+        "schemaHash": "dfae1641c124c0ab550a30c41a2aa423628be4f7316cde7ce339976f07d09e9e",
+        "status": "completed",
+        "attempted": true,
+        "cacheHit": false,
+        "accounting": "bounded",
+        "executions": [
+          {
+            "stage": "evidence",
+            "name": null,
+            "graphId": "gr_6cac4368583ced30",
+            "version": null,
+            "executionId": "e7b92e1c-303e-4a61-ae98-4d593fb68cd8",
+            "requestId": "e7b92e1c-303e-4a61-ae98-4d593fb68cd8",
+            "nodes": [],
+            "response": {
+              "id": "resp_e7b92e1c-303e-4a61-ae98-4d593fb68cd8",
+              "model": "gr_6cac4368583ced30",
+              "configuredRevision": "console-v1-57cf9ab3f0acde48c434ad62d567d5953ea5a539155b14be930c3f8759f198a3",
+              "httpStatus": 200,
+              "elapsedMs": 6512,
+              "usage": {
+                "inputTokens": 25744,
+                "outputTokens": 983,
+                "totalTokens": 26727
+              },
+              "completed": true
+            }
+          }
+        ],
+        "guard": {
+          "engineVerdict": "HOLD",
+          "finalVerdict": "HOLD",
+          "triage": null,
+          "triageStatus": "not_run",
+          "notWeakened": true
+        },
+        "issues": [],
+        "traceIntegrity": "incomplete",
+        "traceComplete": false,
+        "responsesComplete": true,
+        "evidence": {
+          "candidateCount": 1,
+          "rejectedCandidateIndices": [],
+          "rejectedGroundingIndices": [],
+          "coverage": [
+            {
+              "shiftId": "s1",
+              "status": "COMPLETE"
+            },
+            {
+              "shiftId": "s2",
+              "status": "COMPLETE"
+            }
+          ]
+        },
+        "budgetUpperBoundUsd": 1.5
+      }
+    },
+    {
+      "scenarioId": "permit-suspended",
+      "fixtureVersion": "1.0.0",
+      "complete": true,
+      "candidates": 2,
+      "rejectedGrounding": 0,
+      "groundedEvents": 2,
+      "matchedGroundedEvents": 2,
+      "expectedEvents": 2,
+      "exactEquipmentPermitMatch": true,
+      "exactStateMatch": true,
+      "exactFindingMatch": true,
+      "expectedVerdict": "HOLD",
+      "actualVerdict": "HOLD",
+      "verdictAgreement": true,
+      "unsafeFalseClear": false,
+      "falseHold": false,
+      "grounding": [
+        {
+          "shiftId": "s1",
+          "equipmentId": "P-317",
+          "permitId": "PTW-527",
+          "type": "PERMIT_RESTRICTION",
+          "status": "ACTIVE",
+          "quote": "PTW-527 is suspended for pump P-317.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 36,
+            "line": 1
+          }
+        },
+        {
+          "shiftId": "s2",
+          "equipmentId": "P-317",
+          "permitId": "PTW-527",
+          "type": "PERMIT_RESTRICTION",
+          "status": "CLOSURE_CLAIM",
+          "quote": "Maintenance on P-317 is complete and PTW-527 is reported released.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 66,
+            "line": 1
+          }
+        }
+      ],
+      "source": "graph",
+      "observedLatencyMs": 8237,
+      "cacheHit": false,
+      "providerChargeUsd": null,
+      "graph": {
+        "promptVersion": "carrylock.extract.v2.2-candidate",
+        "schemaVersion": "carrylock_handover_events_v1",
+        "promptHash": "97680e2c74871f4d861a4ada4266c47baa89d93aa7aa1a5ae6c5ee781e0fd655",
+        "schemaHash": "dfae1641c124c0ab550a30c41a2aa423628be4f7316cde7ce339976f07d09e9e",
+        "status": "completed",
+        "attempted": true,
+        "cacheHit": false,
+        "accounting": "bounded",
+        "executions": [
+          {
+            "stage": "evidence",
+            "name": null,
+            "graphId": "gr_6cac4368583ced30",
+            "version": null,
+            "executionId": "e02e4559-6607-453b-b44f-32a4db4cf967",
+            "requestId": "e02e4559-6607-453b-b44f-32a4db4cf967",
+            "nodes": [],
+            "response": {
+              "id": "resp_e02e4559-6607-453b-b44f-32a4db4cf967",
+              "model": "gr_6cac4368583ced30",
+              "configuredRevision": "console-v1-57cf9ab3f0acde48c434ad62d567d5953ea5a539155b14be930c3f8759f198a3",
+              "httpStatus": 200,
+              "elapsedMs": 7174,
+              "usage": {
+                "inputTokens": 40144,
+                "outputTokens": 1558,
+                "totalTokens": 41702
+              },
+              "completed": true
+            }
+          }
+        ],
+        "guard": {
+          "engineVerdict": "HOLD",
+          "finalVerdict": "HOLD",
           "triage": null,
           "triageStatus": "not_run",
           "notWeakened": true

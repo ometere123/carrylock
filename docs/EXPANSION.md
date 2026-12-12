@@ -55,3 +55,9 @@ Chrome reached proof from the judge page in 11.5 seconds during one local automa
 The hackathon credential belongs to a different credit pool than the original credential. With `SERV_BUDGET_ACCOUNT=expansion`, the local path defaults to `.carrylock/serv-expansion-ledger.json` and its history starts at zero. Shared expansion storage uses its own Redis configuration and `carrylock:serv-budget:expansion:v1`. Keep previous account files, reservations and Redis keys intact. Both expansion ceilings default to zero. Leave live flags off until the account credential is installed and the applicable price and ceiling are confirmed.
 
 The expansion deadline is December 15, 2026 at 23:59 UTC, or December 16 at 00:59 in Lagos. [Expansion round](https://www.openserv.ai/hackathon-2-expansion-round) · [Submission form](https://openserv.typeform.com/to/jPamvEJA)
+
+### December 12 provider verification
+
+All four public synthetic scenarios now have completed Responses runs for the evidence graph. Advisory and obligation state matched in four of four. Three of four matched strictly, with the original missing-reinstatement failure retained. The suite recorded zero unsafe false clears and zero false holds. The first December 12 permit attempt was declined by CarryLock before any provider execution because its local call quota preserved five final-demo calls. The single retry raised only the local call-count limit and kept the $2 monetary cap.
+
+OpenServ Usage listed nine rounded closure charge lines, eight bypass charge lines and ten suspended-permit charge lines. Their displayed sums were below one cent each. The local ledger conservatively settled each for $0.01 and books $0.04 across the four verified runs. Rounded activity lines do not populate exact run-cost fields. The second graph has not been commissioned.
