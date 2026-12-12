@@ -32,7 +32,7 @@ export const persistenceVariations: Variation[] = [
 export const originalPersistenceEvidence = first.notes;
 export const reopeningHandover = { id: "s3", label: "Night shift", notes: "PSV-416 was taken out of service again for inspection." };
 
-export function runPersistenceVariation(variation: Variation) {
+export function persistenceReviewInput(variation: Variation) {
   const notes = { ...second, notes: variation.notes };
   const shifts = [first, notes];
   const observations = [active, ...(variation.observations ?? [])];
@@ -40,9 +40,11 @@ export function runPersistenceVariation(variation: Variation) {
     shifts.push(reopeningHandover);
     observations.push({ ...active, shiftId: reopeningHandover.id, quote: reopeningHandover.notes });
   }
-  const review = reconcile(
-    { ...seed.input, shifts, register: variation.records ?? [] },
-    observations,
-  );
+  return { input: { ...seed.input, shifts, register: variation.records ?? [] }, observations };
+}
+
+export function runPersistenceVariation(variation: Variation) {
+  const { input, observations } = persistenceReviewInput(variation);
+  const review = reconcile(input, observations);
   return { ...review, passed: variation.expected === review.verdict };
 }

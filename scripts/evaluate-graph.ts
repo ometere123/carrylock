@@ -7,6 +7,8 @@ import { canRunLiveGraph, reviewGraphForEvaluation } from "../src/lib/graph-revi
 import { FakeGraphClient, fakePins } from "../tests/support/fake-graph-client";
 import { score, summarize } from "../src/lib/review-metrics";
 import { reconcileLocalComposedCharge, reconcileLocalGraphCharge } from "../src/lib/serv-budget";
+import { persistenceReviewInput, persistenceVariations } from "../src/lib/persistence-challenge";
+import type { Fixture } from "../src/lib/fixtures";
 import { DATASET_VERSION, evaluationCases } from "./serv-cases";
 
 export type LiveGraphEvaluationRow = ReturnType<typeof score> & {
@@ -14,6 +16,22 @@ export type LiveGraphEvaluationRow = ReturnType<typeof score> & {
   providerChargeUsd: number | null; graph: GraphReview["source"]["graph"];
   providerConsole?: { url: string; durationMs: number; agentVisits: number; decisionVisits: number; scriptVisits: number };
 };
+
+const persistenceCases = ([
+  { id: "persistence-omission", variation: persistenceVariations[0], finding: "OMITTED_FROM_HANDOVER" },
+  { id: "persistence-missing-record", variation: persistenceVariations[3], finding: "UNVERIFIED_CLOSURE" },
+] as const).map<Fixture>(({ id, variation, finding }) => {
+  const { input, observations: events } = persistenceReviewInput(variation);
+  return {
+    id, version: DATASET_VERSION, title: variation.title, summary: "Synthetic PSV-416 challenge variant.",
+    input, events, expected: {
+      verdict: "HOLD",
+      obligations: [{ equipmentId: "PSV-416", type: "RELIEF_BARRIER", permitId: null, state: "OPEN" }],
+      findingCodes: [finding],
+      omittedShiftIds: id === "persistence-omission" ? ["s2"] : [],
+    },
+  };
+});
 
 async function evaluateLive(args: string[]) {
   const { values } = parseArgs({ args, options: {
@@ -25,7 +43,7 @@ async function evaluateLive(args: string[]) {
   }
   if (!canRunLiveGraph() || process.env.VERCEL === "1") throw new Error("Local metered Graph Sharding is not configured.");
   const cases = values.all ? evaluationCases :
-    evaluationCases.filter(fixture => fixture.id === (values.case ?? "relief-reinstatement"));
+    [...evaluationCases, ...persistenceCases].filter(fixture => fixture.id === (values.case ?? "relief-reinstatement"));
   if (!cases.length) throw new Error("Select a scenario from the versioned evaluation suite.");
   const output = resolve(".carrylock", "graph-eval-" + batch + ".json");
   await mkdir(resolve(".carrylock"), { recursive: true });

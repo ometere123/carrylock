@@ -60,7 +60,7 @@ The expansion deadline is December 15, 2026 at 23:59 UTC, or December 16 at 00:5
 
 All four public synthetic scenarios now have completed Responses runs for the evidence graph. Advisory and obligation state matched in four of four. Three of four matched strictly, with the original missing-reinstatement failure retained. The suite recorded zero unsafe false clears and zero false holds. The first December 12 permit attempt was declined by CarryLock before any provider execution because its local call quota preserved five final-demo calls. The single retry raised only the local call-count limit and kept the $2 monetary cap.
 
-OpenServ Usage listed nine rounded closure charge lines, eight bypass charge lines and ten suspended-permit charge lines. Their displayed sums were below one cent each. The local ledger conservatively settled each for $0.01 and books $0.04 across the four verified runs. Rounded activity lines do not populate exact run-cost fields. The second graph has not been commissioned.
+OpenServ Usage listed nine rounded closure charge lines, eight bypass charge lines and ten suspended-permit charge lines. Their displayed sums were below one cent each. The local ledger conservatively settled each for $0.01 and books $0.04 across the four verified runs. Rounded activity lines do not populate exact run-cost fields. The continuity graph was commissioned in the subsequent revisions below.
 
 ### Reconciliation commissioning check
 

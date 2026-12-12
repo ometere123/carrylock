@@ -48,7 +48,7 @@ export function JudgeReview({ scenarioId }: { scenarioId: string }) {
         onClick={() => run("graph")}>Run live graph</button>
     </div>
     <p className="field-intro">Offline review replays curated observations. {ready ? "Live graph runs use the raw synthetic notes." :
-      ready === false ? "Live Graph Sharding is unavailable on this deployment." : "Checking live graph availability…"}</p>
+      ready === false ? "Live Graph Sharding is unavailable on this deployment. The proof page includes saved genuine executions." : "Checking live graph availability…"}</p>
     {running && <p role="status">Reconciling the handover…</p>}
     {error && <p role="alert">The review could not run. Try again.</p>}
     {result && <>

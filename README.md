@@ -2,9 +2,11 @@
 
 **A hazard doesn’t end because a shift does.**
 
-CARRYLOCK reconciles safety obligations across industrial shift handovers. It shows where a restriction was mentioned, where it dropped out, which records disagree, and what still blocks a proposed action. Built as a new standalone submission for the SERV Hackathon 02 Open Track.
+CARRYLOCK reconciles safety obligations across industrial shift handovers. A restriction can survive a missing handover line, a conflicting permit update, or a maintenance-complete claim. Closure requires the matching register evidence and confirmation authority.
 
-[Public workspace](https://carrylock.vercel.app/app) · [Methodology](https://carrylock.vercel.app/methodology) · [Evaluation](docs/EVALUATION.md)
+The SERV Hackathon 02 Expansion implementation composes two hosted OpenServ graphs. Evidence Extraction (`gr_6cac4368583ced30`) reads the raw notes. CarryLock grounds the observations against the source and passes them into Obligation Continuity v3 (`gr_7c0f9c491a267ad6`), which reconciles the obligation history in one deterministic Script. The local engine independently checks the hosted advisory and obligation states. Disagreement stays visible and cannot weaken the local advisory.
+
+[Start the judge demo](https://carrylock.vercel.app/judge) · [Measured proof](https://carrylock.vercel.app/proof) · [Judge guide](JUDGES.md)
 
 ![Carrylock landing page](evidence/browser/landing-share.png)
 
@@ -19,13 +21,13 @@ Open the workspace and choose any of four one-click synthetic scenarios. Click a
 | C · Permit still suspended | Completed maintenance does not release a suspended permit | HOLD |
 | D · Closure supported | A matching release record and named confirmation support closure | NO CONFLICT FOUND |
 
-The four shortcuts replay curated synthetic annotations and make no OpenServ requests. Custom review can call OpenServ when the credential and budget storage are configured and quota is available. All provider failures and incomplete reads remain visible in the receipt. The public demo contains no real plant information or equipment connection.
+The four shortcuts replay curated synthetic annotations and make no OpenServ requests. The public judge path includes saved genuine graph runs and their execution IDs. Public paid graph execution is disabled while the production expansion ledger and abuse controls are unverified. All provider failures and incomplete reads remain visible in the receipt. The public demo uses synthetic data.
 
 ## How it works
 
 1. The Next.js server validates ordered shifts, known identifiers and aliases, optional register records, and the proposed action.
-2. Live extraction sends the shift notes and equipment directory to the OpenServ chat completions endpoint. A versioned prompt and strict JSON schema ask `gpt-5.4-mini` to extract and normalize equivalent observations. The server independently validates the shape, known equipment and permit identity, and verbatim quotation from the source. Coverage gaps and uncertainty are handled conservatively.
-3. The deterministic engine keys obligations by equipment, type and permit. It replays shifts oldest first, preserves open obligations through omissions, and requires a matching register record with the configured evidence type, a reference and a named confirmer with the configured role to record closure.
+2. The composed path calls the two saved graphs through OpenServ Responses. The first graph uses the v2.2 extraction prompt and schema. The server checks shape, equipment and permit identity, verbatim quotations and missing coverage before handing observations to the second graph.
+3. The hosted Script and local verifier independently key obligations by equipment, type and permit. They replay shifts oldest first, preserve open obligations through omissions, and require matching register evidence and confirmation authority for closure.
 4. The engine compares the proposed action's dependencies with remaining obligations. Active restrictions and conflicts can produce `HOLD`; incomplete evidence can produce `REVIEW_REQUIRED`. `NO_CONFLICT_FOUND` is scoped to the supplied evidence. Qualified personnel retain decision authority.
 
 The engine cannot recover history that was never entered, authenticate register signers, access underlying evidence documents, or distinguish multiple same-category obligations sharing a single equipment/permit key. An incomplete extraction can miss an obligation; results from the synthetic suite do not measure production safety or live model accuracy. This prototype does not certify safety, approve permits, or operate equipment.
@@ -39,7 +41,7 @@ npm ci
 npm run dev
 ```
 
-To use live extraction, add `SERV_API_KEY` to a Git-ignored `.env.local`. Use synthetic or de-identified notes. Custom notes are sent to OpenServ when live extraction is used; register records and the action are processed locally on the server. The content-addressed cache encrypts extracted quotations and may retain them for an hour. Downloaded receipts contain evidence quotations; share them accordingly.
+For metered evaluation, configure the expansion credential, graph IDs and a verified spend reservation in a Git-ignored `.env.local`. The composed path sends notes and equipment to the extraction graph, then sends the synthetic review input, register, action and grounded observations to the continuity graph. The historical direct SERV path sends notes and equipment and reconciles locally. Downloaded receipts contain evidence quotations. [Configuration and reproduction](docs/EXPANSION.md)
 
 ```sh
 npm run lint

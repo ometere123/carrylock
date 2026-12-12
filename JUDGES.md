@@ -14,7 +14,7 @@ Run npm ci, npm test, npm run eval:graph -- --repeat 3, then npm run dev. Open /
 
 ## Execution boundary
 
-The recorded graph is **gr_6cac4368583ced30**. It handles language extraction. The application checks exact quotations, reconciles obligations and retains final advisory authority. A hosted, independently verified second reconciliation graph is still pending. The existing Script bundle can be checked locally with the automated tests. Actual execution records and known metering gaps are documented in the live receipts.
+Evidence Extraction **gr_6cac4368583ced30** reads the raw handover. After CarryLock checks evidence grounding, Obligation Continuity v3 **gr_7c0f9c491a267ad6** reconciles the obligation history using one Script node. CarryLock independently checks the hosted verdict and obligation states before publishing its advisory. Public paid live graph execution stays disabled while production shared accounting and abuse controls are unverified. Saved genuine executions and offline challenge runs remain available without sign-in.
 
 ## One-minute recording sequence
 
@@ -28,3 +28,5 @@ Draft X copy for review: “A hazard doesn’t end because a shift does. CarryLo
 The [official entry page](https://www.openserv.ai/hackathon-2-expansion-round) requires showing the console and graph submission in the X post and then sending the form. Confirm production routes and capture a console recording before using the draft.
 
 [Hosted continuity v3 receipts](docs/graph-continuity-v3-live-results.json) show four strict passes across the final attempts, with both incomplete attempts preserved. The verified-closure control returned NO_CONFLICT_FOUND. The suspended-permit control retained HOLD with a CONFLICT obligation. The OpenServ paths are linked from /proof.
+
+For the complete 12-case equivalent comparison, the two genuine persistence variants and the console inventory, see [Final expansion evidence](FINAL-EVIDENCE.md). The X draft and recording sequence are in the [submission package](EXPANSION-SUBMISSION.md).

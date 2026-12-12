@@ -8,6 +8,7 @@ import type { LiveGraphEvaluationRow } from "../../../scripts/evaluate-graph";
 import recovery from "../../../docs/serv-recovery-results.json";
 import graphReport from "../../../docs/graph-live-results.json";
 import continuityReport from "../../../docs/graph-continuity-v3-live-results.json";
+import challengeReport from "../../../docs/graph-persistence-live-results.json";
 
 export const metadata: Metadata = { title: "Measured proof" };
 const evidenceUrl = "https://github.com/ometere123/carrylock/blob/main/docs/serv-recovery-results.json";
@@ -108,7 +109,7 @@ export default function ProofPage() {
     </ul>}
     <section className="judge-step">
       <h2>Hosted reconciliation</h2>
-      <p>{continuityMetrics.fullStrictMatches} of {latestContinuity.length} scenarios passed their latest attempts. The report retains all {continuityCases.length} attempts and records {continuityReport.metrics.unsafeFalseClears} unsafe false clears.</p>
+      <p>Saved genuine executions. {continuityReport.firstMetrics.fullStrictMatches} of {latestContinuity.length} scenarios passed on their first attempt and {continuityMetrics.fullStrictMatches} of {latestContinuity.length} passed on their latest attempt. Across all {continuityCases.length} attempts there were {continuityReport.metrics.unsafeFalseClears} unsafe false clears.</p>
       <p>The hosted continuity graph runs one Script after the extraction graph. CarryLock compares the hosted advisory and obligation states with its local engine.</p>
       <ul>{continuityCases.map((row, index) => {
         const runId = row.graph.executions.find(run => run.stage === "advisory")?.executionId;
@@ -118,6 +119,18 @@ export default function ProofPage() {
         </li>;
       })}</ul>
       <p><a className="text-link" href="https://github.com/ometere123/carrylock/blob/main/docs/graph-continuity-v3-live-results.json">Inspect composed execution receipts ↗</a></p>
+      <p><a className="text-link" href="https://github.com/ometere123/carrylock/blob/main/docs/FINAL-EVIDENCE.md">Compare equivalent cases and inspect console evidence ↗</a></p>
+    </section>
+    <section className="judge-step">
+      <h2>Hosted obligation persistence</h2>
+      <p>Both variants start with PSV-416 out for inspection. The saved hosted runs use the modified raw notes. The verified-closure control supplies the matching supervisor record.</p>
+      <ul>{challengeReport.batches.flatMap(batch => batch.cases).map(row => {
+        const run = row.graph.executions.find(item => item.stage === "advisory");
+        const label = row.scenarioId === "persistence-omission" ? "Restriction omitted" : "Reinstatement claimed without a register record";
+        return <li key={row.scenarioId}>{label} · {verdict(row.actualVerdict)}
+          {run && <> · <a href={continuityConsole + "&run=" + encodeURIComponent(run.executionId)}>Saved hosted trace</a></>}</li>;
+      })}</ul>
+      <p><a className="text-link" href="https://github.com/ometere123/carrylock/blob/main/docs/graph-persistence-live-results.json">Inspect both challenge receipts ↗</a></p>
     </section>
     <section className="judge-step">
       <h2>Offline graph verification</h2>
