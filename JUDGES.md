@@ -26,3 +26,5 @@ The recorded graph is **gr_6cac4368583ced30**. It handles language extraction. T
 Draft X copy for review: “A hazard doesn’t end because a shift does. CarryLock keeps unresolved restrictions visible through handover changes. In our expansion demo, OpenServ Graph Sharding extracts evidence and CarryLock checks the source quotes and closure record. Watch the graph run and try removing the reinstatement evidence yourself.”
 
 The [official entry page](https://www.openserv.ai/hackathon-2-expansion-round) requires showing the console and graph submission in the X post and then sending the form. Confirm production routes and capture a console recording before using the draft.
+
+[Hosted continuity v3 receipts](docs/graph-continuity-v3-live-results.json) show four strict passes across the final attempts, with both incomplete attempts preserved. The verified-closure control returned NO_CONFLICT_FOUND. The suspended-permit control retained HOLD with a CONFLICT obligation. The OpenServ paths are linked from /proof.

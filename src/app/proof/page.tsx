@@ -7,6 +7,7 @@ import { strictMatch, summarize } from "@/lib/review-metrics";
 import type { LiveGraphEvaluationRow } from "../../../scripts/evaluate-graph";
 import recovery from "../../../docs/serv-recovery-results.json";
 import graphReport from "../../../docs/graph-live-results.json";
+import continuityReport from "../../../docs/graph-continuity-v3-live-results.json";
 
 export const metadata: Metadata = { title: "Measured proof" };
 const evidenceUrl = "https://github.com/ometere123/carrylock/blob/main/docs/serv-recovery-results.json";
@@ -41,6 +42,10 @@ const reportedCharges = liveCases.flatMap(row => row.providerChargeUsd === null 
 const averageReportedCharge = reportedCharges.length
   ? reportedCharges.reduce((total, charge) => total + charge, 0) / reportedCharges.length : null;
 const liveFailures = liveCases.filter(row => !strictMatch(row));
+const continuityCases = continuityReport.cases as LiveGraphEvaluationRow[];
+const latestContinuity = [...new Map(continuityCases.map(row => [row.scenarioId, row])).values()];
+const continuityMetrics = summarize(latestContinuity);
+const continuityConsole = "https://console.openserv.ai/graphs?graph=6b1db4f62eead3c18bf9ecce";
 const consoleTraces = liveCases.flatMap(row => row.providerConsole ? [row.providerConsole] : []);
 const livePercent = (value: number | null) => value === null ? "Unavailable" : percent(value);
 const measuredGraph = [
@@ -101,6 +106,19 @@ export default function ProofPage() {
         <a href={trace.url} target="_blank" rel="noreferrer">OpenServ run trace ↗</a>
       </li>)}
     </ul>}
+    <section className="judge-step">
+      <h2>Hosted reconciliation</h2>
+      <p>{continuityMetrics.fullStrictMatches} of {latestContinuity.length} scenarios passed their latest attempts. The report retains all {continuityCases.length} attempts and records {continuityReport.metrics.unsafeFalseClears} unsafe false clears.</p>
+      <p>The hosted continuity graph runs one Script after the extraction graph. CarryLock compares the hosted advisory and obligation states with its local engine.</p>
+      <ul>{continuityCases.map((row, index) => {
+        const runId = row.graph.executions.find(run => run.stage === "advisory")?.executionId;
+        return <li key={row.scenarioId + index}>
+          {row.scenarioId} · {verdict(row.actualVerdict)} · {strictMatch(row) ? "Strict pass" : "Incomplete or differing"}
+          {runId && <> · <a href={continuityConsole + "&run=" + encodeURIComponent(runId)}>OpenServ trace</a></>}
+        </li>;
+      })}</ul>
+      <p><a className="text-link" href="https://github.com/ometere123/carrylock/blob/main/docs/graph-continuity-v3-live-results.json">Inspect composed execution receipts ↗</a></p>
+    </section>
     <section className="judge-step">
       <h2>Offline graph verification</h2>
       <p>36 of 36 strict matches across three scripted repetitions. Zero unsafe false clears. These runs exercised local guards and trace checks with test doubles.</p>
