@@ -1,0 +1,164 @@
+{
+  "mode": "openserv_responses_evaluation",
+  "dataset": "carrylock.serv-eval.v2.0.0",
+  "batch": "dec12-continuity-v2-closure",
+  "sourceCommit": "4d7e7368d1e9865dbe56253ff8eb5ab0a8e6424c",
+  "startedAt": "2026-12-12T20:50:48.920Z",
+  "planned": [
+    "closure-verified"
+  ],
+  "metrics": {
+    "cases": 1,
+    "completeExtractionRate": 0,
+    "groundedEventPrecision": 1,
+    "groundedEventRecall": 1,
+    "exactEquipmentPermitMatches": 1,
+    "fullStrictMatches": 0,
+    "exactStateMatches": 1,
+    "exactFindingMatches": 0,
+    "verdictAgreement": 0,
+    "unsafeFalseClears": 0,
+    "falseHolds": 0
+  },
+  "cases": [
+    {
+      "scenarioId": "closure-verified",
+      "fixtureVersion": "1.0.0",
+      "complete": false,
+      "candidates": 2,
+      "rejectedGrounding": 0,
+      "groundedEvents": 2,
+      "matchedGroundedEvents": 2,
+      "expectedEvents": 2,
+      "exactEquipmentPermitMatch": true,
+      "exactStateMatch": true,
+      "exactFindingMatch": false,
+      "expectedVerdict": "NO_CONFLICT_FOUND",
+      "actualVerdict": "REVIEW_REQUIRED",
+      "verdictAgreement": false,
+      "unsafeFalseClear": false,
+      "falseHold": false,
+      "grounding": [
+        {
+          "shiftId": "s1",
+          "equipmentId": "PSV-416",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "quote": "PSV-416 was removed for inspection and is awaiting a reinstatement record.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 74,
+            "line": 1
+          }
+        },
+        {
+          "shiftId": "s2",
+          "equipmentId": "PSV-416",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "CLOSURE_CLAIM",
+          "quote": "PSV-416 reinstatement was recorded on RI-416-09.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 48,
+            "line": 1
+          }
+        }
+      ],
+      "source": "graph",
+      "observedLatencyMs": 8600,
+      "cacheHit": false,
+      "providerChargeUsd": null,
+      "graph": {
+        "promptVersion": "carrylock.extract.v2.2-candidate",
+        "schemaVersion": "carrylock_handover_events_v1",
+        "promptHash": "97680e2c74871f4d861a4ada4266c47baa89d93aa7aa1a5ae6c5ee781e0fd655",
+        "schemaHash": "dfae1641c124c0ab550a30c41a2aa423628be4f7316cde7ce339976f07d09e9e",
+        "status": "partial",
+        "attempted": true,
+        "cacheHit": false,
+        "accounting": "bounded",
+        "executions": [
+          {
+            "stage": "evidence",
+            "name": null,
+            "graphId": "gr_6cac4368583ced30",
+            "version": null,
+            "executionId": "f9da3d29-696c-459e-aa40-b5e53ff08bcf",
+            "requestId": "f9da3d29-696c-459e-aa40-b5e53ff08bcf",
+            "nodes": [],
+            "response": {
+              "id": "resp_f9da3d29-696c-459e-aa40-b5e53ff08bcf",
+              "model": "gr_6cac4368583ced30",
+              "configuredRevision": "console-v1-57cf9ab3f0acde48c434ad62d567d5953ea5a539155b14be930c3f8759f198a3",
+              "httpStatus": 200,
+              "elapsedMs": 7774,
+              "usage": {
+                "inputTokens": 33034,
+                "outputTokens": 1544,
+                "totalTokens": 34578
+              },
+              "completed": true
+            }
+          },
+          {
+            "stage": "advisory",
+            "name": null,
+            "graphId": "gr_d9fb1b5937045d73",
+            "version": null,
+            "executionId": "bc06d65a-5d70-4c5c-af73-4ea0245ee05c",
+            "requestId": "bc06d65a-5d70-4c5c-af73-4ea0245ee05c",
+            "nodes": [],
+            "response": {
+              "id": "resp_bc06d65a-5d70-4c5c-af73-4ea0245ee05c",
+              "model": "gr_d9fb1b5937045d73",
+              "configuredRevision": "console-policy-v2",
+              "httpStatus": 200,
+              "elapsedMs": 719,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "totalTokens": 0
+              },
+              "completed": true
+            }
+          }
+        ],
+        "guard": {
+          "engineVerdict": "NO_CONFLICT_FOUND",
+          "finalVerdict": "REVIEW_REQUIRED",
+          "triage": null,
+          "triageStatus": "not_run",
+          "notWeakened": true
+        },
+        "issues": [
+          "Hosted reconciliation disagrees with the local advisory."
+        ],
+        "traceIntegrity": "incomplete",
+        "traceComplete": false,
+        "responsesComplete": true,
+        "evidence": {
+          "candidateCount": 2,
+          "rejectedCandidateIndices": [],
+          "rejectedGroundingIndices": [],
+          "coverage": [
+            {
+              "shiftId": "s1",
+              "status": "COMPLETE"
+            },
+            {
+              "shiftId": "s2",
+              "status": "COMPLETE"
+            }
+          ]
+        },
+        "budgetUpperBoundUsd": 1.5
+      }
+    }
+  ]
+}

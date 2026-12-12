@@ -76,6 +76,7 @@
 .judge-comparison strong{margin-left:5px;color:var(--accent)}
 .adversarial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .adversarial-card li,.proof-details li{margin-bottom:6px;overflow-wrap:anywhere}
+#persistence-variation{max-width:100%}
 .proof-table{margin:14px 0;overflow:auto}
 .proof-table table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
 .proof-table caption{padding:10px 12px;color:var(--secondary);text-align:left}
