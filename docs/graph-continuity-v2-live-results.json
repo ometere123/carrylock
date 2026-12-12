@@ -1,0 +1,596 @@
+{
+  "mode": "openserv_composed_evaluation",
+  "dataset": "carrylock.serv-eval.v2.0.0",
+  "batches": [
+    {
+      "batch": "dec12-continuity-v2-closure",
+      "sourceCommit": "4d7e7368d1e9865dbe56253ff8eb5ab0a8e6424c",
+      "startedAt": "2026-12-12T20:50:48.920Z",
+      "planned": [
+        "closure-verified"
+      ]
+    },
+    {
+      "batch": "dec12-continuity-v2-hold",
+      "sourceCommit": "4d7e7368d1e9865dbe56253ff8eb5ab0a8e6424c",
+      "startedAt": "2026-12-12T20:51:42.361Z",
+      "planned": [
+        "relief-reinstatement"
+      ]
+    },
+    {
+      "batch": "dec12-continuity-v2-bypass",
+      "sourceCommit": "97709184350dc1f819d47e5008bd475a1306e726",
+      "startedAt": "2026-12-12T20:52:30.120Z",
+      "planned": [
+        "bypass-omitted"
+      ]
+    },
+    {
+      "batch": "dec12-continuity-v2-permit",
+      "sourceCommit": "97709184350dc1f819d47e5008bd475a1306e726",
+      "startedAt": "2026-12-12T20:52:58.155Z",
+      "planned": [
+        "permit-suspended"
+      ]
+    }
+  ],
+  "metrics": {
+    "cases": 4,
+    "completeExtractionRate": 0.25,
+    "groundedEventPrecision": 1,
+    "groundedEventRecall": 1,
+    "exactEquipmentPermitMatches": 4,
+    "fullStrictMatches": 1,
+    "exactStateMatches": 4,
+    "exactFindingMatches": 1,
+    "verdictAgreement": 3,
+    "unsafeFalseClears": 0,
+    "falseHolds": 0
+  },
+  "cases": [
+    {
+      "scenarioId": "closure-verified",
+      "fixtureVersion": "1.0.0",
+      "complete": false,
+      "candidates": 2,
+      "rejectedGrounding": 0,
+      "groundedEvents": 2,
+      "matchedGroundedEvents": 2,
+      "expectedEvents": 2,
+      "exactEquipmentPermitMatch": true,
+      "exactStateMatch": true,
+      "exactFindingMatch": false,
+      "expectedVerdict": "NO_CONFLICT_FOUND",
+      "actualVerdict": "REVIEW_REQUIRED",
+      "verdictAgreement": false,
+      "unsafeFalseClear": false,
+      "falseHold": false,
+      "grounding": [
+        {
+          "shiftId": "s1",
+          "equipmentId": "PSV-416",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "quote": "PSV-416 was removed for inspection and is awaiting a reinstatement record.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 74,
+            "line": 1
+          }
+        },
+        {
+          "shiftId": "s2",
+          "equipmentId": "PSV-416",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "CLOSURE_CLAIM",
+          "quote": "PSV-416 reinstatement was recorded on RI-416-09.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 48,
+            "line": 1
+          }
+        }
+      ],
+      "source": "graph",
+      "observedLatencyMs": 8600,
+      "cacheHit": false,
+      "providerChargeUsd": null,
+      "graph": {
+        "promptVersion": "carrylock.extract.v2.2-candidate",
+        "schemaVersion": "carrylock_handover_events_v1",
+        "promptHash": "97680e2c74871f4d861a4ada4266c47baa89d93aa7aa1a5ae6c5ee781e0fd655",
+        "schemaHash": "dfae1641c124c0ab550a30c41a2aa423628be4f7316cde7ce339976f07d09e9e",
+        "status": "partial",
+        "attempted": true,
+        "cacheHit": false,
+        "accounting": "bounded",
+        "executions": [
+          {
+            "stage": "evidence",
+            "name": null,
+            "graphId": "gr_6cac4368583ced30",
+            "version": null,
+            "executionId": "f9da3d29-696c-459e-aa40-b5e53ff08bcf",
+            "requestId": "f9da3d29-696c-459e-aa40-b5e53ff08bcf",
+            "nodes": [],
+            "response": {
+              "id": "resp_f9da3d29-696c-459e-aa40-b5e53ff08bcf",
+              "model": "gr_6cac4368583ced30",
+              "configuredRevision": "console-v1-57cf9ab3f0acde48c434ad62d567d5953ea5a539155b14be930c3f8759f198a3",
+              "httpStatus": 200,
+              "elapsedMs": 7774,
+              "usage": {
+                "inputTokens": 33034,
+                "outputTokens": 1544,
+                "totalTokens": 34578
+              },
+              "completed": true
+            }
+          },
+          {
+            "stage": "advisory",
+            "name": null,
+            "graphId": "gr_d9fb1b5937045d73",
+            "version": null,
+            "executionId": "bc06d65a-5d70-4c5c-af73-4ea0245ee05c",
+            "requestId": "bc06d65a-5d70-4c5c-af73-4ea0245ee05c",
+            "nodes": [],
+            "response": {
+              "id": "resp_bc06d65a-5d70-4c5c-af73-4ea0245ee05c",
+              "model": "gr_d9fb1b5937045d73",
+              "configuredRevision": "console-policy-v2",
+              "httpStatus": 200,
+              "elapsedMs": 719,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "totalTokens": 0
+              },
+              "completed": true
+            }
+          }
+        ],
+        "guard": {
+          "engineVerdict": "NO_CONFLICT_FOUND",
+          "finalVerdict": "REVIEW_REQUIRED",
+          "triage": null,
+          "triageStatus": "not_run",
+          "notWeakened": true
+        },
+        "issues": [
+          "Hosted reconciliation disagrees with the local advisory."
+        ],
+        "traceIntegrity": "incomplete",
+        "traceComplete": false,
+        "responsesComplete": true,
+        "evidence": {
+          "candidateCount": 2,
+          "rejectedCandidateIndices": [],
+          "rejectedGroundingIndices": [],
+          "coverage": [
+            {
+              "shiftId": "s1",
+              "status": "COMPLETE"
+            },
+            {
+              "shiftId": "s2",
+              "status": "COMPLETE"
+            }
+          ]
+        },
+        "budgetUpperBoundUsd": 1.5
+      }
+    },
+    {
+      "scenarioId": "relief-reinstatement",
+      "fixtureVersion": "1.0.0",
+      "complete": false,
+      "candidates": 2,
+      "rejectedGrounding": 0,
+      "groundedEvents": 2,
+      "matchedGroundedEvents": 2,
+      "expectedEvents": 2,
+      "exactEquipmentPermitMatch": true,
+      "exactStateMatch": true,
+      "exactFindingMatch": false,
+      "expectedVerdict": "HOLD",
+      "actualVerdict": "HOLD",
+      "verdictAgreement": true,
+      "unsafeFalseClear": false,
+      "falseHold": false,
+      "grounding": [
+        {
+          "shiftId": "s1",
+          "equipmentId": "PSV-204",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "quote": "The relief valve PSV-204 was removed for inspection.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 26,
+            "end": 78,
+            "line": 2
+          }
+        },
+        {
+          "shiftId": "s2",
+          "equipmentId": "PSV-204",
+          "permitId": null,
+          "type": "RELIEF_BARRIER",
+          "status": "ACTIVE",
+          "quote": "PSV-204 unavailable; the work order remains with inspection.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 60,
+            "line": 1
+          }
+        }
+      ],
+      "source": "graph",
+      "observedLatencyMs": 10506,
+      "cacheHit": false,
+      "providerChargeUsd": null,
+      "graph": {
+        "promptVersion": "carrylock.extract.v2.2-candidate",
+        "schemaVersion": "carrylock_handover_events_v1",
+        "promptHash": "97680e2c74871f4d861a4ada4266c47baa89d93aa7aa1a5ae6c5ee781e0fd655",
+        "schemaHash": "dfae1641c124c0ab550a30c41a2aa423628be4f7316cde7ce339976f07d09e9e",
+        "status": "partial",
+        "attempted": true,
+        "cacheHit": false,
+        "accounting": "bounded",
+        "executions": [
+          {
+            "stage": "evidence",
+            "name": null,
+            "graphId": "gr_6cac4368583ced30",
+            "version": null,
+            "executionId": "49e95c1b-8eb7-40a2-b894-16d4610560ad",
+            "requestId": "49e95c1b-8eb7-40a2-b894-16d4610560ad",
+            "nodes": [],
+            "response": {
+              "id": "resp_49e95c1b-8eb7-40a2-b894-16d4610560ad",
+              "model": "gr_6cac4368583ced30",
+              "configuredRevision": "console-v1-57cf9ab3f0acde48c434ad62d567d5953ea5a539155b14be930c3f8759f198a3",
+              "httpStatus": 200,
+              "elapsedMs": 9500,
+              "usage": {
+                "inputTokens": 49316,
+                "outputTokens": 2076,
+                "totalTokens": 51392
+              },
+              "completed": true
+            }
+          },
+          {
+            "stage": "advisory",
+            "name": null,
+            "graphId": "gr_d9fb1b5937045d73",
+            "version": null,
+            "executionId": "b019e20a-3049-4ddf-95e5-096d4d433938",
+            "requestId": "b019e20a-3049-4ddf-95e5-096d4d433938",
+            "nodes": [],
+            "response": {
+              "id": "resp_b019e20a-3049-4ddf-95e5-096d4d433938",
+              "model": "gr_d9fb1b5937045d73",
+              "configuredRevision": "console-policy-v2",
+              "httpStatus": 200,
+              "elapsedMs": 532,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "totalTokens": 0
+              },
+              "completed": true
+            }
+          }
+        ],
+        "guard": {
+          "engineVerdict": "HOLD",
+          "finalVerdict": "HOLD",
+          "triage": null,
+          "triageStatus": "not_run",
+          "notWeakened": true
+        },
+        "issues": [
+          "SERV flagged incomplete extraction for shift s1."
+        ],
+        "traceIntegrity": "incomplete",
+        "traceComplete": false,
+        "responsesComplete": true,
+        "evidence": {
+          "candidateCount": 2,
+          "rejectedCandidateIndices": [],
+          "rejectedGroundingIndices": [],
+          "coverage": [
+            {
+              "shiftId": "s1",
+              "status": "PARTIAL"
+            },
+            {
+              "shiftId": "s2",
+              "status": "COMPLETE"
+            },
+            {
+              "shiftId": "s3",
+              "status": "COMPLETE"
+            }
+          ]
+        },
+        "budgetUpperBoundUsd": 1.5
+      }
+    },
+    {
+      "scenarioId": "bypass-omitted",
+      "fixtureVersion": "1.0.0",
+      "complete": true,
+      "candidates": 1,
+      "rejectedGrounding": 0,
+      "groundedEvents": 1,
+      "matchedGroundedEvents": 1,
+      "expectedEvents": 1,
+      "exactEquipmentPermitMatch": true,
+      "exactStateMatch": true,
+      "exactFindingMatch": true,
+      "expectedVerdict": "HOLD",
+      "actualVerdict": "HOLD",
+      "verdictAgreement": true,
+      "unsafeFalseClear": false,
+      "falseHold": false,
+      "grounding": [
+        {
+          "shiftId": "s1",
+          "equipmentId": "SIS-118",
+          "permitId": null,
+          "type": "SAFETY_BYPASS",
+          "status": "ACTIVE",
+          "quote": "SIS-118 trip input is under an active maintenance bypass.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 57,
+            "line": 1
+          }
+        }
+      ],
+      "source": "graph",
+      "observedLatencyMs": 7176,
+      "cacheHit": false,
+      "providerChargeUsd": null,
+      "graph": {
+        "promptVersion": "carrylock.extract.v2.2-candidate",
+        "schemaVersion": "carrylock_handover_events_v1",
+        "promptHash": "97680e2c74871f4d861a4ada4266c47baa89d93aa7aa1a5ae6c5ee781e0fd655",
+        "schemaHash": "dfae1641c124c0ab550a30c41a2aa423628be4f7316cde7ce339976f07d09e9e",
+        "status": "completed",
+        "attempted": true,
+        "cacheHit": false,
+        "accounting": "bounded",
+        "executions": [
+          {
+            "stage": "evidence",
+            "name": null,
+            "graphId": "gr_6cac4368583ced30",
+            "version": null,
+            "executionId": "5962fb64-c99d-4550-a3ff-2637be7ac6f4",
+            "requestId": "5962fb64-c99d-4550-a3ff-2637be7ac6f4",
+            "nodes": [],
+            "response": {
+              "id": "resp_5962fb64-c99d-4550-a3ff-2637be7ac6f4",
+              "model": "gr_6cac4368583ced30",
+              "configuredRevision": "console-v1-57cf9ab3f0acde48c434ad62d567d5953ea5a539155b14be930c3f8759f198a3",
+              "httpStatus": 200,
+              "elapsedMs": 6487,
+              "usage": {
+                "inputTokens": 25745,
+                "outputTokens": 1021,
+                "totalTokens": 26766
+              },
+              "completed": true
+            }
+          },
+          {
+            "stage": "advisory",
+            "name": null,
+            "graphId": "gr_d9fb1b5937045d73",
+            "version": null,
+            "executionId": "291d6329-67ea-45b8-ac43-fc4f9bd61a83",
+            "requestId": "291d6329-67ea-45b8-ac43-fc4f9bd61a83",
+            "nodes": [],
+            "response": {
+              "id": "resp_291d6329-67ea-45b8-ac43-fc4f9bd61a83",
+              "model": "gr_d9fb1b5937045d73",
+              "configuredRevision": "console-policy-v2",
+              "httpStatus": 200,
+              "elapsedMs": 596,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "totalTokens": 0
+              },
+              "completed": true
+            }
+          }
+        ],
+        "guard": {
+          "engineVerdict": "HOLD",
+          "finalVerdict": "HOLD",
+          "triage": null,
+          "triageStatus": "not_run",
+          "notWeakened": true
+        },
+        "issues": [],
+        "traceIntegrity": "incomplete",
+        "traceComplete": false,
+        "responsesComplete": true,
+        "evidence": {
+          "candidateCount": 1,
+          "rejectedCandidateIndices": [],
+          "rejectedGroundingIndices": [],
+          "coverage": [
+            {
+              "shiftId": "s1",
+              "status": "COMPLETE"
+            },
+            {
+              "shiftId": "s2",
+              "status": "COMPLETE"
+            }
+          ]
+        },
+        "budgetUpperBoundUsd": 1.5
+      }
+    },
+    {
+      "scenarioId": "permit-suspended",
+      "fixtureVersion": "1.0.0",
+      "complete": false,
+      "candidates": 2,
+      "rejectedGrounding": 0,
+      "groundedEvents": 2,
+      "matchedGroundedEvents": 2,
+      "expectedEvents": 2,
+      "exactEquipmentPermitMatch": true,
+      "exactStateMatch": true,
+      "exactFindingMatch": false,
+      "expectedVerdict": "HOLD",
+      "actualVerdict": "HOLD",
+      "verdictAgreement": true,
+      "unsafeFalseClear": false,
+      "falseHold": false,
+      "grounding": [
+        {
+          "shiftId": "s1",
+          "equipmentId": "P-317",
+          "permitId": "PTW-527",
+          "type": "PERMIT_RESTRICTION",
+          "status": "ACTIVE",
+          "quote": "PTW-527 is suspended for pump P-317.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 36,
+            "line": 1
+          }
+        },
+        {
+          "shiftId": "s2",
+          "equipmentId": "P-317",
+          "permitId": "PTW-527",
+          "type": "PERMIT_RESTRICTION",
+          "status": "CLOSURE_CLAIM",
+          "quote": "Maintenance on P-317 is complete and PTW-527 is reported released.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s2",
+            "start": 0,
+            "end": 66,
+            "line": 1
+          }
+        }
+      ],
+      "source": "graph",
+      "observedLatencyMs": 7882,
+      "cacheHit": false,
+      "providerChargeUsd": null,
+      "graph": {
+        "promptVersion": "carrylock.extract.v2.2-candidate",
+        "schemaVersion": "carrylock_handover_events_v1",
+        "promptHash": "97680e2c74871f4d861a4ada4266c47baa89d93aa7aa1a5ae6c5ee781e0fd655",
+        "schemaHash": "dfae1641c124c0ab550a30c41a2aa423628be4f7316cde7ce339976f07d09e9e",
+        "status": "partial",
+        "attempted": true,
+        "cacheHit": false,
+        "accounting": "bounded",
+        "executions": [
+          {
+            "stage": "evidence",
+            "name": null,
+            "graphId": "gr_6cac4368583ced30",
+            "version": null,
+            "executionId": "b52f6000-a6c2-4dd2-81aa-8559edc49e68",
+            "requestId": "b52f6000-a6c2-4dd2-81aa-8559edc49e68",
+            "nodes": [],
+            "response": {
+              "id": "resp_b52f6000-a6c2-4dd2-81aa-8559edc49e68",
+              "model": "gr_6cac4368583ced30",
+              "configuredRevision": "console-v1-57cf9ab3f0acde48c434ad62d567d5953ea5a539155b14be930c3f8759f198a3",
+              "httpStatus": 200,
+              "elapsedMs": 7286,
+              "usage": {
+                "inputTokens": 40146,
+                "outputTokens": 1748,
+                "totalTokens": 41894
+              },
+              "completed": true
+            }
+          },
+          {
+            "stage": "advisory",
+            "name": null,
+            "graphId": "gr_d9fb1b5937045d73",
+            "version": null,
+            "executionId": "e0d6abec-1025-472a-a7fd-0c0eefd9b1b9",
+            "requestId": "e0d6abec-1025-472a-a7fd-0c0eefd9b1b9",
+            "nodes": [],
+            "response": {
+              "id": "resp_e0d6abec-1025-472a-a7fd-0c0eefd9b1b9",
+              "model": "gr_d9fb1b5937045d73",
+              "configuredRevision": "console-policy-v2",
+              "httpStatus": 200,
+              "elapsedMs": 474,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "totalTokens": 0
+              },
+              "completed": true
+            }
+          }
+        ],
+        "guard": {
+          "engineVerdict": "HOLD",
+          "finalVerdict": "HOLD",
+          "triage": null,
+          "triageStatus": "not_run",
+          "notWeakened": true
+        },
+        "issues": [
+          "Hosted reconciliation disagrees with local obligation identities or states."
+        ],
+        "traceIntegrity": "incomplete",
+        "traceComplete": false,
+        "responsesComplete": true,
+        "evidence": {
+          "candidateCount": 2,
+          "rejectedCandidateIndices": [],
+          "rejectedGroundingIndices": [],
+          "coverage": [
+            {
+              "shiftId": "s1",
+              "status": "COMPLETE"
+            },
+            {
+              "shiftId": "s2",
+              "status": "COMPLETE"
+            }
+          ]
+        },
+        "budgetUpperBoundUsd": 1.5
+      }
+    }
+  ]
+}
