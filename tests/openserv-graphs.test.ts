@@ -10,7 +10,7 @@ import { GET, POST } from "../src/app/api/review/route";
 import { getFixture } from "../src/lib/fixtures";
 import { reconcile } from "../src/lib/engine";
 import { graphRequest, runGraphReview } from "../src/lib/graph-client";
-import { advisorySignals } from "../src/lib/graph-native";
+import { advisorySignals, reconciliationEvidence } from "../src/lib/graph-native";
 import { OpenServGraphClient } from "../src/lib/openserv-graphs";
 import { reconcileLocalGraphCharge } from "../src/lib/serv-budget";
 import { modelOutput } from "./support/fake-graph-client";
@@ -25,9 +25,14 @@ test("the optional native Script bundle reproduces local decisions without Node 
   const bundled = runInNewContext(source + "\nCarryLockAdvisory", {}, { timeout: 1000 });
   for (const { input, events, id } of evaluationCases) {
     const issues = ["Synthetic coverage issue"];
+    const localReview = reconcile(input, events, { issues });
     assert.deepEqual(
       JSON.parse(JSON.stringify(bundled.reconcileForDecision({ input, events, issues }))),
-      advisorySignals(reconcile(input, events, { issues })), id,
+      advisorySignals(localReview), id,
+    );
+    assert.deepEqual(
+      JSON.parse(JSON.stringify(bundled.reconcileForVerification({ input, events, issues }))),
+      reconciliationEvidence(localReview), id,
     );
   }
 });
