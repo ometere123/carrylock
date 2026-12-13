@@ -1,0 +1,149 @@
+{
+  "mode": "openserv_responses_evaluation",
+  "dataset": "carrylock.serv-eval.v2.0.0",
+  "batch": "acceptance-grounded-wrong-permit",
+  "sourceCommit": "2260c6907516280d3e5bde6f0b8b891f706221fc",
+  "startedAt": "2026-12-13T00:12:01.648Z",
+  "planned": [
+    "wrong-permit"
+  ],
+  "metrics": {
+    "cases": 1,
+    "completeExtractionRate": 0,
+    "groundedEventPrecision": 1,
+    "groundedEventRecall": 0.5,
+    "exactEquipmentPermitMatches": 0,
+    "fullStrictMatches": 0,
+    "exactStateMatches": 1,
+    "exactFindingMatches": 0,
+    "verdictAgreement": 1,
+    "unsafeFalseClears": 0,
+    "falseHolds": 0
+  },
+  "cases": [
+    {
+      "scenarioId": "wrong-permit",
+      "fixtureVersion": "1.0.0",
+      "complete": false,
+      "candidates": 2,
+      "rejectedGrounding": 1,
+      "groundedEvents": 1,
+      "matchedGroundedEvents": 1,
+      "expectedEvents": 2,
+      "exactEquipmentPermitMatch": false,
+      "exactStateMatch": true,
+      "exactFindingMatch": false,
+      "expectedVerdict": "HOLD",
+      "actualVerdict": "HOLD",
+      "verdictAgreement": true,
+      "unsafeFalseClear": false,
+      "falseHold": false,
+      "grounding": [
+        {
+          "shiftId": "s1",
+          "equipmentId": "P-110",
+          "permitId": "PTW-110",
+          "type": "PERMIT_RESTRICTION",
+          "status": "ACTIVE",
+          "quote": "PTW-110 for P-110 is suspended.",
+          "evidence": {
+            "source": "shift",
+            "sourceId": "s1",
+            "start": 0,
+            "end": 31,
+            "line": 1
+          }
+        }
+      ],
+      "source": "graph",
+      "observedLatencyMs": 11586,
+      "cacheHit": false,
+      "providerChargeUsd": null,
+      "graph": {
+        "promptVersion": "carrylock.extract.v2.2-candidate",
+        "schemaVersion": "carrylock_handover_events_v1",
+        "promptHash": "97680e2c74871f4d861a4ada4266c47baa89d93aa7aa1a5ae6c5ee781e0fd655",
+        "schemaHash": "dfae1641c124c0ab550a30c41a2aa423628be4f7316cde7ce339976f07d09e9e",
+        "status": "partial",
+        "attempted": true,
+        "cacheHit": false,
+        "accounting": "bounded",
+        "executions": [
+          {
+            "stage": "evidence",
+            "name": null,
+            "graphId": "gr_6cac4368583ced30",
+            "version": null,
+            "executionId": "7b43d0e9-165d-49e8-817b-e2b8e2f82651",
+            "requestId": "7b43d0e9-165d-49e8-817b-e2b8e2f82651",
+            "nodes": [],
+            "response": {
+              "id": "resp_7b43d0e9-165d-49e8-817b-e2b8e2f82651",
+              "model": "gr_6cac4368583ced30",
+              "configuredRevision": "console-v1-57cf9ab3f0acde48c434ad62d567d5953ea5a539155b14be930c3f8759f198a3",
+              "httpStatus": 200,
+              "elapsedMs": 10899,
+              "usage": {
+                "inputTokens": 33130,
+                "outputTokens": 2207,
+                "totalTokens": 35337
+              },
+              "completed": true
+            }
+          },
+          {
+            "stage": "advisory",
+            "name": null,
+            "graphId": "gr_7c0f9c491a267ad6",
+            "version": null,
+            "executionId": "5815b0f1-6f58-4fea-b45d-3aae4b8ab213",
+            "requestId": "5815b0f1-6f58-4fea-b45d-3aae4b8ab213",
+            "nodes": [],
+            "response": {
+              "id": "resp_5815b0f1-6f58-4fea-b45d-3aae4b8ab213",
+              "model": "gr_7c0f9c491a267ad6",
+              "configuredRevision": "console-exact-v3",
+              "httpStatus": 200,
+              "elapsedMs": 536,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "totalTokens": 0
+              },
+              "completed": true
+            }
+          }
+        ],
+        "guard": {
+          "engineVerdict": "HOLD",
+          "finalVerdict": "HOLD",
+          "triage": null,
+          "triageStatus": "not_run",
+          "notWeakened": true
+        },
+        "issues": [],
+        "traceIntegrity": "incomplete",
+        "traceComplete": false,
+        "responsesComplete": true,
+        "evidence": {
+          "candidateCount": 2,
+          "rejectedCandidateIndices": [],
+          "rejectedGroundingIndices": [
+            1
+          ],
+          "coverage": [
+            {
+              "shiftId": "s1",
+              "status": "COMPLETE"
+            },
+            {
+              "shiftId": "s2",
+              "status": "COMPLETE"
+            }
+          ]
+        },
+        "budgetUpperBoundUsd": 1.5
+      }
+    }
+  ]
+}

@@ -30,3 +30,5 @@ The [official entry page](https://www.openserv.ai/hackathon-2-expansion-round) r
 [Hosted continuity v3 receipts](docs/graph-continuity-v3-live-results.json) show four strict passes across the final attempts, with both incomplete attempts preserved. The verified-closure control returned NO_CONFLICT_FOUND. The suspended-permit control retained HOLD with a CONFLICT obligation. The OpenServ paths are linked from /proof.
 
 For the complete 12-case equivalent comparison, the two genuine persistence variants and the console inventory, see [Final expansion evidence](FINAL-EVIDENCE.md). The X draft and recording sequence are in the [submission package](EXPANSION-SUBMISSION.md).
+
+[Final acceptance report](docs/FINAL-ACCEPTANCE.md) documents the corrected hosted handoff and remaining organizer and recording gates.
