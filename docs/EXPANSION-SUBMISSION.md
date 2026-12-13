@@ -1,39 +1,31 @@
-# Expansion submission package
+# Expansion round submission
 
-- [Judging entry](https://carrylock.vercel.app/judge)
-- [Public proof and run receipts](https://carrylock.vercel.app/proof)
-- [Repository](https://github.com/ometere123/carrylock)
-- [Benchmark and console evidence](FINAL-EVIDENCE.md)
-- [Official expansion instructions](https://www.openserv.ai/hackathon-2-expansion-round)
+[Official form](https://openserv.typeform.com/to/jPamvEJA) · [Organizer instructions](https://www.openserv.ai/hackathon-2-expansion-round)
 
-## X draft
+## X post
 
-> A hazard doesn’t end because a shift does. CarryLock uses two @openservai graphs to ground shift evidence and reconcile obligations in a zero-token Script. Omit the reinstatement record and the hold survives. Try the judge demo: https://carrylock.vercel.app/judge
+Attach the [MP4](https://carrylock.vercel.app/media/carrylock.mp4) directly to the post so the console footage plays on X.
 
-Attach a video showing both OpenServ canvases and at least one actual run. OpenServ requires the X post to show the console and graph submission before sending the form. The [official expansion form](https://openserv.typeform.com/to/jPamvEJA) identifies itself as Hackathon 02 Expansion Round and has 17 questions. The first two request full name and email. Remaining fields require progression through the form. The draft has not been posted or submitted.
+> A valve disappears from the shift notes. Can the next crew restart? CarryLock still says HOLD. Two @openservai graphs split the work: agents and Jev read the notes; a deterministic Script checks closure evidence. Watch the zero-token closure run. https://carrylock.vercel.app/judge
 
-## 75-second recording sequence
+## Form answers in display order
 
-| Time | Screen and voiceover |
-| --- | --- |
-| 0–10 s | Open /judge. “A hazard doesn’t end because a shift does. This valve is unavailable. The next handover omits it.” |
-| 10–20 s | Run the offline walkthrough and show HOLD on the three-shift timeline. Say that this first view uses synthetic fixture annotations. |
-| 20–34 s | Open the extraction canvas and the passing closure trace. Point to the Luna, Jev and Script stages and the actual visit list. |
-| 34–48 s | Open continuity v3 on its saved omission run. Show the one deterministic Script and the unresolved PSV-416 state. |
-| 48–63 s | Switch to the saved matching closure run. Show the supervisor record, one Script visit and OPEN → CLOSED_VERIFIED. |
-| 63–75 s | Open /proof. Show the first-attempt and retry columns, the preserved misses, zero unsafe clears in the synthetic suite and the receipt links. |
+1. **Full name** — Enter the entrant name from the original submission.
+2. **Email** — Use the address where you received the expansion invitation.
+3. **Track** — Open Track.
+4. **Original project name** — CARRYLOCK.
+5. **Original submission email or X handle** — Use your original entrant email or handle.
+6. **Current project name** — CARRYLOCK.
+7. **How did you use Graph Sharding?** — We split shift-handover review into two hosted graphs. In Evidence Extraction, Agents read synthetic shift notes, Jev Decisions classify candidate observations and coverage, and Scripts check literal grounding and assemble the structured result. CarryLock independently checks quotations and equipment identities before passing observations to Obligation Continuity v3. Its single deterministic Script carries restrictions across omitted handovers, checks register evidence and confirmation authority, and returns obligation states and an advisory. A separate local engine checks those results. The recorded verified-closure run completed in one hosted step, 82 ms, with zero model tokens for reconciliation. Across 12 synthetic cases, strict agreement was 7/12 on first attempts and 9/12 using latest attempts, with zero unsafe false clears across 14 attempts. Qualified personnel retain operating authority.
+8. **GitHub** — https://github.com/ometere123/carrylock
+9. **OpenServ organization name** — Dele Alufe's Workspace
+10. **Project URL** — https://carrylock.vercel.app/judge
+11. **X post URL** — Paste the public status URL after posting the attached video.
+12. **Additional project URL** — https://carrylock.vercel.app/proof
+13. **Graph screenshot** — Upload [the actual completed continuity run](../public/media/continuity-run.jpg).
+14. **Data collection** — No for the public synthetic judge demo. If the question refers to an OpenServ organization-level data-sharing setting, answer from that setting. The public app's behavior does not establish the organization's setting.
+15. **Experience with SERV Graph Sharding** — The useful split was giving language interpretation to the extraction graph and closure policy to a hosted Script. The console let us trace 24 node visits in one extraction, then see the verified-closure reconciliation finish in one step with zero model tokens. Extraction was the bottleneck. Graph runs had lower strict agreement and higher median latency than our historical direct SERV runs. A documented per-node trace export and clearer pre-run reservation estimates would make this easier to diagnose and budget.
+16. **Permission to quote feedback** — Entrant's choice.
+17. **OpenServ updates** — Entrant's choice.
 
-Use the exact traces from [console observations](FINAL-EVIDENCE.md#authenticated-console-observations). The recording sequence is ready for capture. An authenticated console-inclusive video is still outstanding.
-
-## Organizer verification and capture handoff
-
-OpenServ announced December 15 as the closing date. The official expansion page confirms the X post must show OpenServ's console and the submitted graph. The closing time, time zone, direct expansion form URL and the form's field list remain unverified. Use the expansion link from the organizer's invitation. [Official event](https://www.openserv.ai/hackathon-2-expansion-round) · [Organizer post, mirrored](https://teapaw.org/openservai) · [Deadline listing](https://hacklist-omega.vercel.app/hackathon/616881bd-cae7-4931-ada2-b8b934da8c34)
-
-**Form description**. CarryLock tracks unresolved safety obligations across synthetic industrial shift handovers. An OpenServ extraction graph reads the raw notes, then a deterministic hosted Script reconciles independently grounded observations against the evidence register. The local engine checks hosted advisories and states. The public walkthrough and receipts show omissions, conflicting permit records and verified closure.
-
-**Recording controls**. In a signed-in browser, open the four links below in separate tabs. Open Snipping Tool, select Record, and click New. Select only the browser content region so the capture excludes the desktop, account menu and bookmarks. Start recording, then switch tabs in order. Save the result as a 75–90 second MP4. For two stills, use Snipping Tool's screenshot mode to capture each canvas with its node types visible. Do not open the API Keys page during the capture.
-
-1. [Public judge walkthrough](https://carrylock.vercel.app/judge). Run the offline review and show the missing handover line with the resulting HOLD.
-2. [Extraction canvas and saved run](https://console.openserv.ai/graphs?graph=6b11e244e160a7cb115e48f0&run=3618bd11-4b9b-4be1-9490-050849aeba7b). Use Fit view, then show the run panel with 24 visits.
-3. [Continuity omission trace](https://console.openserv.ai/graphs?graph=6b1db4f62eead3c18bf9ecce&run=6b725838-6c53-4629-8150-b863d1b61191). Show the single Script and HOLD.
-4. [Continuity verified-closure trace](https://console.openserv.ai/graphs?graph=6b1db4f62eead3c18bf9ecce&run=a9ea91e1-1182-45fa-a7ca-8d1dd054c357). Show the same equipment, supervisor evidence, state transition and the distinct advisory. End on [public proof](https://carrylock.vercel.app/proof).
+The announced closing date is December 15, 2026. Closing time and time zone remain unconfirmed. Publish the X post first and use its real URL in the form.

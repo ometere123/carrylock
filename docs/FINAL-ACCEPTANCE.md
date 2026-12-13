@@ -37,7 +37,7 @@ A compact graph would need an authenticated, bounded generation path and a new c
 | Public paid graph execution | Disabled pending shared production ledger and abuse verification. |
 | Deadline | Organizer announced December 15. Exact time and time zone remain unverified. |
 | Direct expansion form and fields | Blocked on organizer link. The official public page gives only the X and form sequence. |
-| Console evidence and recording | Canvases and traces inspected. Repository screenshots and MP4 need manual recording because authenticated browser export was unavailable. [Exact sequence](EXPANSION-SUBMISSION.md#organizer-verification-and-capture-handoff) |
+| Console evidence and recording | [Recorded demonstration](https://carrylock.vercel.app/media/carrylock.mp4) shows both canvases. [Continuity screenshot](../public/media/continuity-run.jpg) shows the completed single-Script run. |
 | X submission and feedback | [X draft](EXPANSION-SUBMISSION.md) and [feedback](OPENSERV-FEEDBACK.md) prepared. No external submission made. |
 
 ## Acceptance reruns

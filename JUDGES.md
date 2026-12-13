@@ -2,6 +2,8 @@
 
 CarryLock checks whether industrial restrictions survive a shift change. A missing handover line or a maintenance-complete claim cannot satisfy a closure requirement. CarryLock provides an advisory for qualified reviewers using synthetic data.
 
+[Watch the recorded console demonstration](https://carrylock.vercel.app/media/carrylock.mp4) or [inspect the completed continuity run](public/media/continuity-run.jpg).
+
 | Claim | Reproduce | Measured evidence |
 | --- | --- | --- |
 | An unresolved restriction survives a rewritten handover | Open /break, select a variation for PSV-416, and run the persistence check. Compare omission, wrong permit and verified closure. | The local engine evaluates the expected advisory and displays actual state transitions. See [challenge inputs](src/lib/persistence-challenge.ts) and [regression test](tests/persistence-challenge.test.ts). |

@@ -6,7 +6,7 @@ CARRYLOCK reconciles safety obligations across industrial shift handovers. A res
 
 The SERV Hackathon 02 Expansion implementation composes two hosted OpenServ graphs. Evidence Extraction (`gr_6cac4368583ced30`) reads the raw notes. CarryLock grounds the observations against the source and passes them into Obligation Continuity v3 (`gr_7c0f9c491a267ad6`), which reconciles the obligation history in one deterministic Script. The local engine independently checks the hosted advisory and obligation states. Disagreement stays visible and cannot weaken the local advisory.
 
-[Start the judge demo](https://carrylock.vercel.app/judge) · [Measured proof](https://carrylock.vercel.app/proof) · [Judge guide](JUDGES.md)
+[Watch the 82-second graph demonstration](https://carrylock.vercel.app/media/carrylock.mp4) · [Start the judge demo](https://carrylock.vercel.app/judge) · [Measured proof](https://carrylock.vercel.app/proof) · [Judge guide](JUDGES.md)
 
 ![Carrylock landing page](evidence/browser/landing-share.png)
 
