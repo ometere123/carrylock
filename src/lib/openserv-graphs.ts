@@ -3,6 +3,7 @@ import { reconcile } from "./engine";
 import type { GraphClient, GraphExecution, GraphReply, GraphPins } from "./graph-client";
 import { advisorySignals } from "./graph-native";
 import { compareHostedContinuity } from "./hosted-continuity";
+import { groundedShiftEvent } from "./grounding";
 import { MAX_EXTRACTION_LENGTH, needsTriage, prepareGraphEvidence, uncoveredRestrictionIssues } from "./graph-steps";
 
 const endpoint = "https://inference-api.openserv.ai/v1/responses";
@@ -128,8 +129,17 @@ export class OpenServGraphClient implements GraphClient {
       const review = reconcile(request.input, prepared.events, { issues });
       if (advisoryPin.input === "continuity-v1" || needsTriage(review)) {
         // In a native deployment the Script sees this evidence; the Decision only receives the signals.
+        const hostedEvents = advisoryPin.input === "continuity-v1"
+          ? prepared.events.flatMap(event => {
+            const grounded = groundedShiftEvent(request.input, event);
+            return grounded ? [{ ...event, equipmentId: grounded.equipmentId, permitId: grounded.permitId }] : [];
+          })
+          : prepared.events;
+        const hostedIssues = hostedEvents.length < prepared.events.length
+          ? [...issues, "One or more observations failed independent source grounding."]
+          : issues;
         const instructions = JSON.stringify(advisoryPin.input
-          ? { input: request.input, events: prepared.events, issues }
+          ? { input: request.input, events: hostedEvents, issues: hostedIssues }
           : advisorySignals(review));
         const advisory = await this.invoke("advisory", advisoryPin, instructions, signal).catch(() => null);
         if (advisory?.execution) reply.executions.push(advisory.execution);
@@ -146,7 +156,7 @@ export class OpenServGraphClient implements GraphClient {
               if (!comparison.verdictMatches) reply.issues?.push("Hosted reconciliation disagrees with the local advisory.");
               if (!comparison.obligationsMatch) reply.issues?.push("Hosted reconciliation disagrees with local obligation identities or states.");
               for (const issue of comparison.issues) {
-                if (!issues.includes(issue)) reply.issues?.push("Hosted reconciliation: " + issue);
+                if (!hostedIssues.includes(issue)) reply.issues?.push("Hosted reconciliation: " + issue);
               }
               if (comparison.rejectedEventIndices.length) {
                 reply.issues?.push("Hosted reconciliation rejected prepared evidence at indices " +

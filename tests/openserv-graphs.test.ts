@@ -76,6 +76,27 @@ test("composed reconciliation accepts a matching closure without delegating advi
   assert.deepEqual(review.source.graph.issues, []);
 });
 
+test("continuity receives canonical grounded observations and retains rejected cross-permit claims", async () => {
+  const fixture = getFixture("wrong-permit")!;
+  const claimed = fixture.events.find(event => event.status === "CLOSURE_CLAIM")!;
+  const active = fixture.events.find(event => event.status === "ACTIVE")!;
+  const events = [{ ...active, equipmentId: "p-110", permitId: "ptw-110" }, { ...claimed, permitId: null }];
+  const fetchResponse: typeof fetch = async (_url, init) => {
+    const payload = JSON.parse(String(init?.body));
+    if (payload.model === evidence.id) return response(evidence.id, modelOutput(fixture.input, events), "evidence");
+    const sent = JSON.parse(payload.instructions);
+    assert.deepEqual(sent.events, [active]);
+    assert.match(sent.issues.join(" "), /independent source grounding/);
+    return response(advisory.id, JSON.stringify(reconciliationEvidence(reconcile(fixture.input, events))), "continuity");
+  };
+  const pins = { evidence, advisory: { ...advisory, input: "continuity-v1" as const } };
+  const result = await runGraphReview(new OpenServGraphClient("offline", fetchResponse), graphRequest(fixture.input, pins));
+  assert.equal(result.review.verdict, "HOLD");
+  assert.ok(result.review.findings.some(finding => finding.code === "EVIDENCE_REJECTED"));
+  assert.deepEqual(result.source.graph.evidence?.rejectedGroundingIndices, [1]);
+  assert.ok(!result.source.graph.issues.some(issue => issue.includes("disagrees")));
+});
+
 test("saved-graph Responses sends the exact v2.2 input to the graph and records only attributable provider metadata", async t => {
   const fetchResponse = t.mock.fn<typeof fetch>(async (url, init) => {
     assert.equal(url, "https://inference-api.openserv.ai/v1/responses");

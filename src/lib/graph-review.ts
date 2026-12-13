@@ -94,7 +94,7 @@ export async function reviewMeteredGraph(
   if (request.signal.aborted) return graphUnavailable(input, "The graph review was cancelled before execution started.");
   const execution = graphRequest(input, config.pins);
   const hash = hashInput([
-    "carrylock.graph.review.v2", execution.pins, execution.promptHash, execution.extractionRequest.response_format,
+    "carrylock.graph.review.v3", execution.pins, execution.promptHash, execution.extractionRequest.response_format,
     input, evaluationRunId ?? null,
   ]);
   const budget = await reserveGraphCall(
