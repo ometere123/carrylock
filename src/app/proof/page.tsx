@@ -120,6 +120,7 @@ export default function ProofPage() {
       })}</ul>
       <p><a className="text-link" href="https://github.com/ometere123/carrylock/blob/main/docs/graph-continuity-v3-live-results.json">Inspect composed execution receipts ↗</a></p>
       <p><a className="text-link" href="https://github.com/ometere123/carrylock/blob/main/docs/FINAL-EVIDENCE.md">Compare equivalent cases and inspect console evidence ↗</a></p>
+      <p><a className="text-link" href="https://github.com/ometere123/carrylock/blob/main/docs/FINAL-ACCEPTANCE.md">See the corrected permit handoff and closure controls ↗</a></p>
     </section>
     <section className="judge-step">
       <h2>Hosted obligation persistence</h2>
