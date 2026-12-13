@@ -10,7 +10,7 @@
 
 > A hazard doesn’t end because a shift does. CarryLock uses two @openservai graphs to ground shift evidence and reconcile obligations in a zero-token Script. Omit the reinstatement record and the hold survives. Try the judge demo: https://carrylock.vercel.app/judge
 
-Attach a video showing both OpenServ canvases and at least one actual run. OpenServ requires the X post to show the console and graph submission before sending the form. The official expansion page did not expose a verified direct expansion form URL in the inspected public content. The original-round form is separate. Use the organizer’s expansion link and enter the published X post, project URL, repository and project description if requested. The draft has not been posted or submitted.
+Attach a video showing both OpenServ canvases and at least one actual run. OpenServ requires the X post to show the console and graph submission before sending the form. The [official expansion form](https://openserv.typeform.com/to/jPamvEJA) identifies itself as Hackathon 02 Expansion Round and has 17 questions. The first two request full name and email. Remaining fields require progression through the form. The draft has not been posted or submitted.
 
 ## 75-second recording sequence
 
